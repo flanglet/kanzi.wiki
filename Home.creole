@@ -271,7 +271,7 @@ https://code.google.com/p/kanzi/wiki/BlockCodec
 
 https://code.google.com/p/kanzi/wiki/SnappyCodec
 
-== Other examples ==
+== Video filter examples ==
 
 
 
