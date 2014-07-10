@@ -1,9 +1,9 @@
 = Overview=
 
 This project offers Java & Go code for manipulation and compression of data and images.
-The goal is to provide clean APIs and really fast implementation.
-It includes lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ), color model transforms, resampling, wavelet, DCT, Hadamard transform, bit stream manipulation, Burrows-Wheeler (BWT), Distance Coding and Move-To-Front transform, run length coding, etc ...
-It also provides video filters including fast Gaussian filter, Sobel filter and constant time bilateral filter.
+Kanzi contains the most versatile all-purpose data compressor for Java and Go (and the fastest block compressor in Java).
+Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ), color model transforms, resampling, wavelet, DCT, Hadamard transform, bit stream manipulation, Burrows-Wheeler (BWT) and Move-To-Front transform, run length coding, etc ...
+It also provides video filters such as fast Gaussian filter, Sobel filter and constant time bilateral filter.
 
 == Package hierarchy ==
 
@@ -35,7 +35,7 @@ kanzi
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Wavelet, Discrete Cosine, Walsh-Hadamard, Burrows-Wheeler
-  * util: misc. utility classes, MurMurHash, xxHash           
+  * util: utility classes, MurMurHash, xxHash, suffix array algorithms, ...             
   * util/color: color space mapping utilities (RGB and several YUV implementations)
   * util/sampling: implementation of several fast image resampling classes
   * util/sort: implementation of the most common sorting algorithms: QuickSort, Radix, MergeSort, BucketSort, etc...
