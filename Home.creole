@@ -30,7 +30,7 @@ kanzi
   * entropy: implementation of several common entropy codecs (process bits)
   * filter: pre/post processing filter on image data
   * filter/seam: a filter that allows context based image resizing
-  * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZLT, LZ4, Snappy
+  * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZRLT, LZ4, Snappy
   * function/wavelet: utility functions for Wavelet transforms
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
