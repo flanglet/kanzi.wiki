@@ -251,7 +251,7 @@ Throughput (KB/s): 107724
 
 }}}
 
-*Silesia corpus compression tests*
+**Silesia corpus compression tests**
 
 
 Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia)
@@ -287,15 +287,15 @@ The compression ratio is the size of the compressed file divided by the size of 
 
 Full results: https://code.google.com/p/kanzi/wiki/SilesiaPerfs
 
-*See more details about the block transform*
+**See more details about the block transform**
 
 https://code.google.com/p/kanzi/wiki/BlockCodec
 
-*Performance of the Snappy and LZ4 codecs in Kanzi*
+**Performance of the Snappy and LZ4 codecs in Kanzi**
 
 https://code.google.com/p/kanzi/wiki/SnappyCodec
 
-*Stream and block header formats*
+**Stream and block header formats**
 {{{
 Stream Header
    stream type: 32 bits, value "KANZ"
