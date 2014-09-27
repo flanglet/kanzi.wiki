@@ -101,7 +101,7 @@ java -cp kanzi.jar kanzi.app.BlockDecompressor -help
 
 All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK7.
 
-With block transform and Huffman codec, no checksum and block of 4000000 bytes
+With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
 
 {{{
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
@@ -114,7 +114,7 @@ Ratio:             0.26955488
 Throughput (KB/s): 9215
 }}}
 
-With block transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
+With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
 
 {{{
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
