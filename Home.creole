@@ -56,7 +56,7 @@ To decompress, use kanzi.app.BlockDecompressor / BlockDecompressor.go
 
 The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 64MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
 
-As a first step, it applies a transform (default is block codec) to turn the block into a smaller number of bytes (byte transform). The supported transforms include Snappy, LZ4, BWT and BWTS. If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTF). If so, the BWT(s) and the selected GST are automatically followed by a ZRLT (to remove the runs of 0). As a second step, it applies an entropy coder (to turn the block into a smaller number of bits).
+As a first step, it applies a transform (default is BWT+MTF) to turn the block into a smaller number of bytes (byte transform). The supported transforms include Snappy, LZ4, BWT and BWTS. If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTF). If so, the BWT(s) and the selected GST are automatically followed by a ZRLT (to remove the runs of 0). As a second step, it applies an entropy coder (to turn the block into a smaller number of bits).
 As a second step, it applies an entropy coder (to turn the block into a smaller number of bits).
 
 Each step can be bypassed based on command line options. 
