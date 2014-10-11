@@ -2,7 +2,7 @@
 
 This project offers Java & Go code for manipulation and compression of data and images.
 Kanzi contains the most versatile all-purpose data compressor for Java and Go (and the fastest block compressor in Java).
-Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ), color model transforms, resampling, wavelet, DCT, Hadamard transform, bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
+Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ, ANS), color model transforms, resampling, wavelet, DCT, Hadamard transform, bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
 It also provides video filters such as fast Gaussian filter, Sobel filter and constant time bilateral filter.
 
 == Package hierarchy ==
@@ -77,12 +77,12 @@ java -cp kanzi.jar kanzi.app.BlockCompressor -help
 -input=<inputName>   : mandatory name of the input file to encode
 -output=<outputName> : optional name of the output file (defaults to <input.knz>)
 -block=<size>        : size of the input blocks (max 64MB - 4 / min 1KB / default 1MB)
--entropy=<codec>     : entropy codec to use [None|Huffman*|Range|PAQ|FPAQ]
+-entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ]
 -transform=<codec>   : transform to use [None|BWT|BWTS|Snappy|LZ4|RLT]
                        for BWT(S), a GST can be provided: [MTF|RANK|TIMESTAMP]
                        EG: BWT+RANK or BWTS+MTF
 -checksum            : enable block checksum
--jobs=<jobs>         : number of parallel jobs
+-jobs=<jobs>         : number of concurrent jobs
 
 EG. java -cp kanzi.jar kanzi.app.BlockCompressor -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTF -block=4m -entropy=FPAQ -verbose -jobs=4
 
@@ -94,7 +94,7 @@ java -cp kanzi.jar kanzi.app.BlockDecompressor -help
 -silent              : silent mode, no output (except warnings and errors)
 -input=<inputName>   : mandatory name of the input file to decode
 -output=<outputName> : optional name of the output file
--jobs=<jobs>         : number of parallel jobs
+-jobs=<jobs>         : number of concurrent jobs
 }}}
 
 *Testing the compressor*
@@ -107,11 +107,11 @@ With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
 Encoding ...
 
-Encoding:          6359 ms
+Encoding:          6210 ms
 Input size:        60008624
-Output size:       16175618
-Ratio:             0.26955488
-Throughput (KB/s): 9215
+Output size:       16175625
+Ratio:             0.269555
+Throughput (KB/s): 9436
 }}}
 
 With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
@@ -120,11 +120,11 @@ With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
 Encoding ...
 
-Encoding:          8364 ms
+Encoding:          8045 ms
 Input size:        60008624
-Output size:       15528506
-Ratio:             0.25877124
-Throughput (KB/s): 7006
+Output size:       15528558
+Ratio:             0.2587721
+Throughput (KB/s): 7284
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Slow but best compression ratio.
@@ -133,11 +133,11 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Sl
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          28021 ms
+Encoding:          21703 ms
 Input size:        60008624
-Output size:       14140938
-Ratio:             0.23564842
-Throughput (KB/s): 2091
+Output size:       14140986
+Ratio:             0.23564923
+Throughput (KB/s): 2700
 }}}
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Lower compression ratio but very fast.
@@ -266,20 +266,26 @@ Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index
 
 || Encoder/Decoder || Compression || Compression ||  || Decompression ||  || Compression ||
 || Version || Type || Time (ms) || Throughput (KB/s) || Time (ms) || Throughput (KB/s) || Ratio ||
-|| Java 9/14 || RANGE || 30579 || 6768 || 18264 || 11332 || 25.67% ||
-|| Java 9/14+flags || RANGE || 29462 || 7025 || 17991 || 11504 || 25.67% ||
-|| Go 9/14 || RANGE || 33396 || 6197 || 22990 || 9003 || 25.67% ||
-|| Java 9/14 || PAQ || 61092 || 3388 || 47403 || 4366 || 23.98% ||
-|| Java 9/14+flags || PAQ || 52763 || 3923 || 39863 || 5192 || 23.98% ||
-|| Go 9/14 || PAQ || 77295 || 2678 || 66042 || 3134 || 23.98% ||
-|| Java 9/14 || HUFFMAN || 26900 || 7694 || 11887 || 17412 || 25.75% ||
-|| Java 9/14+flags || HUFFMAN || 25966 || 7971 || 11634 || 17790 || 25.75% ||
-|| Go 9/14 || HUFFMAN || 28058 || 7377 || 13474 || 15361 || 25.75% ||
-|| Java 9/14 || FPAQ || 34662 || 5971 || 21502 || 9626 || 24.51% ||
-|| Java 9/14+flags || FPAQ || 34029 || 6082 || 21153 || 9784 || 24.51% ||
-|| Go 9/14 || FPAQ || 46092 || 4490 || 33995 || 6088 || 24.51% ||
+|| Java 10/14 || RANGE || 28621 || 7231 || 18022 || 11484 || 25.67% ||
+|| Java 10/14+flags || RANGE || 28304 || 7312 || 17880 || 11576 || 25.67% ||
+|| Go 10/14 || RANGE || 33477 || 6182 || 23106 || 8957 || 25.67% ||
+|| Java 10/14 || ANS || 26740 || 7740 || 11875 || 17429 || 25.62% ||
+|| Java 10/14+flags || ANS || 25810 || 8019 || 11812 || 17522 || 25.62% ||
+|| Go 10/14 || ANS || 29272 || 7071 || 13939 || 14848 || 25.62% ||
+|| Java 10/14 || PAQ || 48884 || 4234 || 36038 || 5743 || 23.98% ||
+|| Java 10/14+flags || PAQ || 47519 || 4356 || 35481 || 5833 || 23.98% ||
+|| Go 10/14 || PAQ || 77377 || 2675 || 66088 || 3132 || 23.98% ||
+|| Java 10/14 || HUFFMAN || 25202 || 8212 || 11788 || 17558 || 25.75% ||
+|| Java 10/14+flags || HUFFMAN || 24554 || 8429 || 11737 || 17634 || 25.75% ||
+|| Go 10/14 || HUFFMAN || 28089 || 7368 || 13565 || 15258 || 25.75% ||
+|| Java 10/14 || FPAQ || 31981 || 6472 || 20457 || 10117 || 24.51% ||
+|| Java 10/14+flags || FPAQ || 31540 || 6562 || 20463 || 10114 || 24.51% ||
+|| Go 10/14 || FPAQ || 46306 || 4470 || 34000 || 6087 || 24.51% ||
 
-The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK7 (1.7.0_40) for Kanzi 3/13, 9/13, 1/14 and Oracle JDK7 (1.7.0_45) for 7/14. Kanzi 9/13 running with Go 1.1, Kanzi 1/14 running with Go 1.2 and Kanzi 7/14 running with Go 1.3.
+The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK7 (1.7.0_40) for Kanzi 3/13, 9/13, 1/14, Oracle JDK7 (1.7.0_45) for 7/14 and Oracle JDK8 (1.8.0_20) for 10/14. 
+
+Kanzi 9/13 running with Go 1.1, Kanzi 1/14 running with Go 1.2 and Kanzi 7/14 running with Go 1.3.
+
 As of 7/14, the BWT uses DivSufSort instead of SA-IS to compute the suffix array, resulting in a speed boost around 15% during compression.
 
 Average of median 3 (of 5) tests used.
