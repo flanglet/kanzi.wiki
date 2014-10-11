@@ -78,7 +78,7 @@ java -cp kanzi.jar kanzi.app.BlockCompressor -help
 -output=<outputName> : optional name of the output file (defaults to <input.knz>)
 -block=<size>        : size of the input blocks (max 64MB - 4 / min 1KB / default 1MB)
 -entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ]
--transform=<codec>   : transform to use [None|BWT|BWTS|Snappy|LZ4|RLT]
+-transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT]
                        for BWT(S), a GST can be provided: [MTF|RANK|TIMESTAMP]
                        EG: BWT+RANK or BWTS+MTF
 -checksum            : enable block checksum
@@ -97,7 +97,7 @@ java -cp kanzi.jar kanzi.app.BlockDecompressor -help
 -jobs=<jobs>         : number of concurrent jobs
 }}}
 
-*Testing the compressor*
+*Testing the compressor
 
 All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK7.
 
