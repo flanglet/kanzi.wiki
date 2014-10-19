@@ -71,16 +71,17 @@ See some examples below:
 java -cp kanzi.jar kanzi.app.BlockCompressor -help
 
 -help                : display this message
--verbose             : display the block size at each stage (in bytes, floor rounding if fractional)
+-verbose             : display the block size at each stage (in bytes, floor rou
+nding if fractional)
 -silent              : silent mode, no output (except warnings and errors)
 -overwrite           : overwrite the output file if it already exists
 -input=<inputName>   : mandatory name of the input file to encode
--output=<outputName> : optional name of the output file (defaults to <input.knz>)
--block=<size>        : size of the input blocks (max 64MB - 4 / min 1KB / default 1MB)
+-output=<outputName> : optional name of the output file (defaults to <input.knz>) or 'none' for dry-run
+-block=<size>        : size of the input blocks, multiple of 8, max 512 MB (depends on transform), min 1KB, default 1MB
 -entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ]
 -transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT]
-                       for BWT(S), a GST can be provided: [MTF|RANK|TIMESTAMP]
-                       EG: BWT+RANK or BWTS+MTF
+                       for BWT(S), an optional GST can be provided: [MTF|RANK|TIMESTAMP]
+                       EG: BWT+RANK or BWTS+MTF (default is BWT+MTF)
 -checksum            : enable block checksum
 -jobs=<jobs>         : number of concurrent jobs
 
@@ -93,8 +94,10 @@ java -cp kanzi.jar kanzi.app.BlockDecompressor -help
 -overwrite           : overwrite the output file if it already exists
 -silent              : silent mode, no output (except warnings and errors)
 -input=<inputName>   : mandatory name of the input file to decode
--output=<outputName> : optional name of the output file
+-output=<outputName> : optional name of the output file or 'none' for dry-run
 -jobs=<jobs>         : number of concurrent jobs
+
+EG. java -cp kanzi.jar kanzi.app.BlockDecompressor -input=foo.knz -overwrite -verbose -jobs=2
 }}}
 
 *Testing the compressor
@@ -255,7 +258,6 @@ Decoding:          544 ms
 Input size:        24286699
 Output size:       60008624
 Throughput (KB/s): 107724
-
 }}}
 
 **Silesia corpus compression tests**
@@ -266,9 +268,9 @@ Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index
 
 || Encoder/Decoder || Compression || Compression ||  || Decompression ||  || Compression ||
 || Version || Type || Time (ms) || Throughput (KB/s) || Time (ms) || Throughput (KB/s) || Ratio ||
-|| Java 10/14 || RANGE || 28621 || 7231 || 18022 || 11484 || 25.67% ||
-|| Java 10/14+flags || RANGE || 28304 || 7312 || 17880 || 11576 || 25.67% ||
-|| Go 10/14 || RANGE || 33477 || 6182 || 23106 || 8957 || 25.67% ||
+|| Java 10/14 || RANGE || 25950 || 7976 || 13919 || 14870 || 24.89% ||
+|| Java 10/14+flags || RANGE || 25332 || 8170 || 13837 || 14958 || 24.89% ||
+|| Go 10/14 || RANGE || 28434 || 7279 || 15586 || 13279 || 24.89% ||
 || Java 10/14 || ANS || 26740 || 7740 || 11875 || 17429 || 25.62% ||
 || Java 10/14+flags || ANS || 25810 || 8019 || 11812 || 17522 || 25.62% ||
 || Go 10/14 || ANS || 29272 || 7071 || 13939 || 14848 || 25.62% ||
@@ -286,11 +288,9 @@ The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Orac
 
 Kanzi 9/13 running with Go 1.1, Kanzi 1/14 running with Go 1.2 and Kanzi 7/14 running with Go 1.3.
 
-As of 7/14, the BWT uses DivSufSort instead of SA-IS to compute the suffix array, resulting in a speed boost around 15% during compression.
-
 Average of median 3 (of 5) tests used.
 
-The block transform was used for all tests. No checksum.
+The BWT+MTF transform was used for all tests. No checksum.
 
 Java optimized flags: -Xms1024M -XX:-UseCompressedOops -XX:+UseTLAB -XX:+AggressiveOpts -XX:+UseFastAccessorMethods 
 
@@ -314,9 +314,9 @@ Stream Header
    stream type: 32 bits, value "KANZ"
    stream format version: 7 bits
    checksum present: 1 bit (boolean)
-   entropy codec code: 7 bits
-   transform codec: 7 bits
-   block size: 26 bits, but valid range is [1024, 67108860[
+   entropy codec code: 5 bits
+   transform codec: 5 bits
+   block size: (divided by 8) 30 bits, but valid size range is [1024, 512*1024*1024[
 
 Block Header (8 bits to 64 bits) 
    mode: 8 bits  
