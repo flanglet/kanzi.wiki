@@ -316,7 +316,8 @@ Stream Header
    checksum present: 1 bit (boolean)
    entropy codec code: 5 bits
    transform codec: 5 bits
-   block size: (divided by 8) 30 bits, but valid size range is [1024, 512*1024*1024[
+   block size: (divided by 8) 26 bits, valid size range is [1024, 512*1024*1024[
+   reserved for future extension: 4 bits
 
 Block Header (8 bits to 64 bits) 
    mode: 8 bits  
