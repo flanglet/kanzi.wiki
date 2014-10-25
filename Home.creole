@@ -136,11 +136,11 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Sl
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          21703 ms
+Encoding:          21786 ms
 Input size:        60008624
-Output size:       14140986
-Ratio:             0.23564923
-Throughput (KB/s): 2700
+Output size:       14083174
+Ratio:             0.23468584
+Throughput (KB/s): 2689
 }}}
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Lower compression ratio but very fast.
@@ -274,9 +274,9 @@ Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index
 || Java 10/14 || ANS || 26740 || 7740 || 11875 || 17429 || 25.62% ||
 || Java 10/14+flags || ANS || 25810 || 8019 || 11812 || 17522 || 25.62% ||
 || Go 10/14 || ANS || 29272 || 7071 || 13939 || 14848 || 25.62% ||
-|| Java 10/14 || PAQ || 48884 || 4234 || 36038 || 5743 || 23.98% ||
-|| Java 10/14+flags || PAQ || 47519 || 4356 || 35481 || 5833 || 23.98% ||
-|| Go 10/14 || PAQ || 77377 || 2675 || 66088 || 3132 || 23.98% ||
+|| Java 10/14 || PAQ || 48884 || 4234 || 36038 || 5743 || 23.90% ||
+|| Java 10/14+flags || PAQ || 47519 || 4356 || 35481 || 5833 || 23.90% ||
+|| Go 10/14 || PAQ || 77377 || 2675 || 66088 || 3132 || 23.90% ||
 || Java 10/14 || HUFFMAN || 25202 || 8212 || 11788 || 17558 || 25.75% ||
 || Java 10/14+flags || HUFFMAN || 24554 || 8429 || 11737 || 17634 || 25.75% ||
 || Go 10/14 || HUFFMAN || 28089 || 7368 || 13565 || 15258 || 25.75% ||
