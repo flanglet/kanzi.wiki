@@ -2,7 +2,7 @@
 
 This project offers Java & Go code for manipulation and compression of data and images.
 Kanzi contains the most versatile all-purpose data compressor for Java and Go (and the fastest block compressor in Java).
-Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ, ANS), color model transforms, resampling, wavelet, DCT, Hadamard transform, bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
+Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ, Asymmetric Numeral System, Context Model), color model transforms, resampling, wavelet, DCT, Hadamard transform, bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
 It also provides video filters such as fast Gaussian filter, Sobel filter and constant time bilateral filter.
 
 == Package hierarchy ==
