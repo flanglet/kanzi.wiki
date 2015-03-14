@@ -41,6 +41,74 @@ kanzi
   * util/sort: implementation of the most common sorting algorithms: QuickSort, Radix, MergeSort, BucketSort, etc...
            
 There are no static dependencies to other jar files but jna.jar can be provided in case video filters are implemented via JNI calls.
+{{{
+jdeps kanzi.jar
+
+   kanzi (kanzi.jar)
+      -> java.lang
+   kanzi.app (kanzi.jar)
+      -> java.io
+      -> java.lang
+      -> java.util
+      -> java.util.concurrent
+   kanzi.bitstream (kanzi.jar)
+      -> java.io
+      -> java.lang
+   kanzi.entropy (kanzi.jar)
+      -> java.lang
+      -> java.util
+   kanzi.filter (kanzi.jar)
+      -> java.lang
+      -> java.lang.reflect
+      -> java.util
+      -> java.util.concurrent
+   kanzi.filter.seam (kanzi.jar)
+      -> java.lang
+      -> java.util.concurrent
+   kanzi.function (kanzi.jar)
+      -> java.lang
+      -> java.nio
+   kanzi.function.wavelet (kanzi.jar)
+      -> java.lang
+   kanzi.io (kanzi.jar)
+      -> java.io
+      -> java.lang
+      -> java.util
+      -> java.util.concurrent
+      -> java.util.concurrent.atomic
+      -> java.util.concurrent.locks
+   kanzi.prediction (kanzi.jar)
+      -> java.io
+      -> java.lang
+      -> java.util
+      -> java.util.concurrent
+   kanzi.quantization (kanzi.jar)
+      -> java.lang
+      -> java.util
+   kanzi.test (kanzi.jar)
+      -> java.awt
+      -> java.awt.event
+      -> java.awt.image
+      -> java.io
+      -> java.lang
+      -> java.util
+      -> java.util.concurrent
+      -> javax.swing
+   kanzi.transform (kanzi.jar)
+      -> java.lang
+   kanzi.util (kanzi.jar)
+      -> java.io
+      -> java.lang
+      -> java.lang.management
+      -> java.util
+   kanzi.util.color (kanzi.jar)
+      -> java.lang
+   kanzi.util.sampling (kanzi.jar)
+      -> java.lang
+   kanzi.util.sort (kanzi.jar)
+      -> java.lang
+      -> java.util.concurrent
+}}}
 
 Java 7 is required (only for kanzi.test.TestSort and kanzi.util.sort.ForkJoinParallelSort). 
            
