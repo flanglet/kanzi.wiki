@@ -110,11 +110,11 @@ With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
 Encoding ...
 
-Encoding:          6210 ms
+Encoding:          6154 ms
 Input size:        60008624
 Output size:       16175625
 Ratio:             0.269555
-Throughput (KB/s): 9436
+Throughput (KB/s): 9522
 }}}
 
 With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
@@ -123,11 +123,25 @@ With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
 Encoding ...
 
-Encoding:          8045 ms
+Encoding:          7792 ms
 Input size:        60008624
-Output size:       15528558
-Ratio:             0.2587721
-Throughput (KB/s): 7284
+Output size:       15527934
+Ratio:             0.2587617
+Throughput (KB/s): 7520
+}}}
+
+With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
+
+{{{
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
+Encoding ...
+
+Encoding:          13332 ms
+Input size:        60008624
+Output size:       14014782
+Ratio:             0.23354614
+Throughput (KB/s): 4395
+
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Slow but best compression ratio.
@@ -136,11 +150,11 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Sl
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          21786 ms
+Encoding:          21893 ms
 Input size:        60008624
-Output size:       14083174
-Ratio:             0.23468584
-Throughput (KB/s): 2689
+Output size:       14082338
+Ratio:             0.2346719
+Throughput (KB/s): 2676
 }}}
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Lower compression ratio but very fast.
@@ -268,25 +282,26 @@ Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index
 
 || Encoder/Decoder || Compression || Compression ||  || Decompression ||  || Compression ||
 || Version || Type || Time (ms) || Throughput (KB/s) || Time (ms) || Throughput (KB/s) || Ratio ||
-|| Java 10/14 || RANGE || 25950 || 7976 || 13919 || 14870 || 24.89% ||
-|| Java 10/14+flags || RANGE || 25332 || 8170 || 13837 || 14958 || 24.89% ||
-|| Go 10/14 || RANGE || 28434 || 7279 || 15586 || 13279 || 24.89% ||
-|| Java 10/14 || ANS || 26740 || 7740 || 11875 || 17429 || 25.62% ||
-|| Java 10/14+flags || ANS || 25810 || 8019 || 11812 || 17522 || 25.62% ||
-|| Go 10/14 || ANS || 29272 || 7071 || 13939 || 14848 || 25.62% ||
-|| Java 10/14 || PAQ || 48884 || 4234 || 36038 || 5743 || 23.90% ||
-|| Java 10/14+flags || PAQ || 47519 || 4356 || 35481 || 5833 || 23.90% ||
-|| Go 10/14 || PAQ || 77377 || 2675 || 66088 || 3132 || 23.90% ||
-|| Java 10/14 || HUFFMAN || 25202 || 8212 || 11788 || 17558 || 25.75% ||
-|| Java 10/14+flags || HUFFMAN || 24554 || 8429 || 11737 || 17634 || 25.75% ||
-|| Go 10/14 || HUFFMAN || 28089 || 7368 || 13565 || 15258 || 25.75% ||
-|| Java 10/14 || FPAQ || 31981 || 6472 || 20457 || 10117 || 24.51% ||
-|| Java 10/14+flags || FPAQ || 31540 || 6562 || 20463 || 10114 || 24.51% ||
-|| Go 10/14 || FPAQ || 46306 || 4470 || 34000 || 6087 || 24.51% ||
+|| Java 3/15 || CM || 38688 || 5350 || 26950 || 7680 || 24.05% || 
+|| Java 3/15+flags || CM || 36371 || 5691 || 25884 || 7996 || 24.05% || 
+|| Go 3/15 || CM || 55957 || 3699 || 42922 || 4822 || 24.05% || 
+|| Java 3/15 || RANGE || 25390 || 8152 || 13966 || 14820 || 25.62% || 
+|| Java 3/15+flags || RANGE || 24449 || 8465 || 13870 || 14922 || 25.62% || 
+|| Go 3/15 || RANGE || 29145 || 7101 || 15194 || 13622 || 25.62% || 
+|| Java 3/15 || ANS || 26701 || 7751 || 12663 || 16345 || 25.62% || 
+|| Java 3/15+flags || ANS || 25594 || 8087 || 12625 || 16394 || 25.62% || 
+|| Go 3/15 || ANS || 30045 || 6889 || 13595 || 15224 || 25.62% || 
+|| Java 3/15 || PAQ || 50750 || 4078 || 39081 || 5296 || 23.90% || 
+|| Java 3/15+flags || PAQ || 48208 || 4293 || 37577 || 5508 || 23.90% || 
+|| Go 3/15 || PAQ || 78791 || 2627 || 66148 || 3129 || 23.90% || 
+|| Java 3/15 || HUFFMAN || 25202 || 8212 || 11788 || 17558 || 25.75% || 
+|| Java 3/15+flags || HUFFMAN || 24554 || 8429 || 11737 || 17634 || 25.75% || 
+|| Go 3/15 || HUFFMAN || 28089 || 7368 || 13565 || 15258 || 25.75% || 
+|| Java 3/15 || FPAQ || 30892 || 6700 || 20928 || 9890 || 24.51% || 
+|| Java 3/15+flags || FPAQ || 30141 || 6867 || 20676 || 10010 || 24.51% || 
+|| Go 3/15 || FPAQ || 46216 || 4478 || 32851 || 6300 || 24.51% || 
 
-The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK7 (1.7.0_40) for Kanzi 3/13, 9/13, 1/14, Oracle JDK7 (1.7.0_45) for 7/14 and Oracle JDK8 (1.8.0_20) for 10/14. 
-
-Kanzi 9/13 running with Go 1.1, Kanzi 1/14 running with Go 1.2 and Kanzi 7/14 running with Go 1.3.
+The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_31) and Google Go 1.4.
 
 Average of median 3 (of 5) tests used.
 
