@@ -111,7 +111,15 @@ jdeps kanzi.jar
 }}}
 
 Java 7 is required (only for kanzi.test.TestSort and kanzi.util.sort.ForkJoinParallelSort). 
-           
+In order to build only the block compressor/decompressor, only the following packages are required:
+   * kanzi
+   * kanzi.app
+   * kanzi.bitstream           
+   * kanzi.entropy
+   * kanzi.function
+   * kanzi.entropy
+   * kanzi.util
+   * kanzi.util.sort
 
 
 == Block compressor examples ==
