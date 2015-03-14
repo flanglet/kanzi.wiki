@@ -144,7 +144,7 @@ Throughput (KB/s): 4395
 
 }}}
 
-With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Slow but best compression ratio.
+With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Slow but (usually) best compression ratio. See results on the Silesia corpus below.
 
 {{{
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
