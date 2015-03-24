@@ -139,7 +139,7 @@ Each step can be bypassed based on command line options.
 
 The decompressor extracts all necessary information from the header of the bitstream (input file) such as entropy type, transform type, block size, checksum enabled/disabled, etc... before applying appropriate entropy decoder followed by the inverse transform for each block. Optionally, a checksum is computed and checked against the one stored in the bitstream (based on original data).
 
-The 2 step process allows either very fast compression/decompression (Snappy/LZ4+no entropy or Snappy/LZ4+Huffman) or high compression ratio (BWT(S) + PAQ or FPAQ + block size > 1MB). 
+The 2 step process allows either very fast compression/decompression (Snappy/LZ4+no entropy or Snappy/LZ4+Huffman) or high compression ratio (BWT(S) + CM or PAQ or FPAQ + block size > 1MB). 
 
 See some examples below:
 
