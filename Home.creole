@@ -199,11 +199,11 @@ With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
 Encoding ...
 
-Encoding:          7792 ms
+Encoding:          7702 ms
 Input size:        60008624
 Output size:       15527934
 Ratio:             0.2587617
-Throughput (KB/s): 7520
+Throughput (KB/s): 7608
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
