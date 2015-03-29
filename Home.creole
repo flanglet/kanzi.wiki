@@ -285,7 +285,7 @@ Throughput (KB/s): 59074
 
 Decode with verbose mode (Go then Java):
 {{{
-go run BlockDecompressor.go -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose
+go run BlockDecompressor.go -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
 Input file name set to 'c:\temp\rt.knz'
 Output file name set to 'c:\temp\rt.jar'
 Verbose set to true
