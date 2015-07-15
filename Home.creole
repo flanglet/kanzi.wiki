@@ -536,7 +536,7 @@ The default strength is 10%.
 
 
 TestColorModel lets you see how changing color spaces affects an image.
-Several color model tranformations are performed (RGB to YCbCr442, YCbCr444,YSbSr442, YSbSr444 and a reversible YUV).
+Several color model tranformations are performed (RGB to YCbCr442, YCbCr444, YSbSr442, YSbSr444, YcoCg444 and another reversible YUV).
 
 The PSNR of the result of the round trip transform is provided.
 
