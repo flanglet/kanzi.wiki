@@ -241,11 +241,11 @@ With LZ4 transform,no entropy, no checksum and block of 8 MB. Lower compression 
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
 Encoding ...
 
-Encoding:          476 ms
+Encoding:          530 ms
 Input size:        60008624
-Output size:       28359864
-Ratio:             0.47259647
-Throughput (KB/s): 123113
+Output size:       28357151
+Ratio:             0.4725513
+Throughput (KB/s): 110570
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
