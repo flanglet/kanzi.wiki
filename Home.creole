@@ -547,50 +547,70 @@ java -cp kanzi.jar  kanzi.test.TestColorModel c:\temp\lena.jpg
 512x512
 ================ Test round trip RGB -> YXX -> RGB ================
 
-YCbCr - four taps - 420
-PSNR : 46.598633
+XYZ - 444
+PSNR : 47.160156
 Speed test
-Elapsed [ms] (1000 iterations): 6559
+Elapsed [ms] (1000 iterations): 4136
+
+YCbCr - four taps - 420
+PSNR : 46.589844
+Speed test
+Elapsed [ms] (1000 iterations): 6326
 
 YCbCr - bilinear - 420
-PSNR : 47.38086
+PSNR : 47.36035
 Speed test
-Elapsed [ms] (1000 iterations): 3595
+Elapsed [ms] (1000 iterations): 3545
+
+YCbCr - DWT - 420
+PSNR : 45.34082
+Speed test
+Elapsed [ms] (1000 iterations): 35589
 
 YCbCr - built-in (bilinear) - 420
-PSNR : 47.38086
+PSNR : 47.35742
 Speed test
-Elapsed [ms] (1000 iterations): 2897
+Elapsed [ms] (1000 iterations): 3485
 
 YCbCr - 444
 PSNR : 52.078125
 Speed test
-Elapsed [ms] (1000 iterations): 3040
+Elapsed [ms] (1000 iterations): 3060
 
 YSbSr - four taps - 420
-PSNR : 48.253906
+PSNR : 48.39453
 Speed test
-Elapsed [ms] (1000 iterations): 6445
+Elapsed [ms] (1000 iterations): 6115
 
 YSbSr - bilinear - 420
-PSNR : 49.296875
+PSNR : 49.48535
 Speed test
-Elapsed [ms] (1000 iterations): 3470
+Elapsed [ms] (1000 iterations): 3373
+
+YSbSr - DWT - 420
+PSNR : 49.805664
+Speed test
+Elapsed [ms] (1000 iterations): 35488
 
 YSbSr - built-in (bilinear) - 420
-PSNR : 48.353516
+PSNR : 49.532227
 Speed test
-Elapsed [ms] (1000 iterations): 2759
+Elapsed [ms] (1000 iterations): 3048
 
 YSbSr - 444
-PSNR : 59.22168
+PSNR : 65.41406
 Speed test
-Elapsed [ms] (1000 iterations): 2936
+Elapsed [ms] (1000 iterations): 2867
+
+YCoCg - 444
+PSNR : Infinite
+Speed test
+Elapsed [ms] (1000 iterations): 1278
 
 Reversible YUV - 444
 PSNR : Infinite
 Speed test
-Elapsed [ms] (1000 iterations): 1754
+Elapsed [ms] (1000 iterations): 1303
 }}}
 
 TestColorModel takes the image file as unique command line argument.
