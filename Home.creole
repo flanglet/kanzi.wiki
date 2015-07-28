@@ -202,11 +202,11 @@ With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
 Encoding ...
 
-Encoding:          7702 ms
+Encoding:          7493 ms
 Input size:        60008624
-Output size:       15527934
-Ratio:             0.2587617
-Throughput (KB/s): 7608
+Output size:       15471162
+Ratio:             0.25781563
+Throughput (KB/s): 7820
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
@@ -228,11 +228,11 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Sl
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          21893 ms
+Encoding:          22564 ms
 Input size:        60008624
-Output size:       14082338
-Ratio:             0.2346719
-Throughput (KB/s): 2676
+Output size:       14027430
+Ratio:             0.2337569
+Throughput (KB/s): 2597
 }}}
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Lower compression ratio but very fast.
