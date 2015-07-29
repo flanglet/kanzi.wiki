@@ -215,11 +215,12 @@ With raw BWT transform and CM codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          12201 ms
+Encoding:          11748 ms
 Input size:        60008624
 Output size:       14014782
 Ratio:             0.23354614
-Throughput (KB/s): 4803
+Throughput (KB/s): 4988
+
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Slow but (usually) best compression ratio. See results on the Silesia corpus below.
