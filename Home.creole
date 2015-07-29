@@ -279,11 +279,11 @@ Block 13: 4194304 => 2348021 => 1984271 (47%)  [8b38b0c6]
 Block 14: 4194304 => 2218619 => 1880501 (44%)  [fa1cc886]
 Block 15: 1288368 => 416802 => 357200 (27%)  [40559fcc]
 
-Encoding:          992 ms
+Encoding:          973 ms
 Input size:        60008624
 Output size:       24286699
 Ratio:             0.404720
-Throughput (KB/s): 59074
+Throughput (KB/s): 60228
 }}}
 
 Decode with verbose mode (Go then Java):
