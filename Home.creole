@@ -189,11 +189,12 @@ With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
 Encoding ...
 
-Encoding:          6154 ms
+Encoding:          6015 ms
 Input size:        60008624
 Output size:       16175625
 Ratio:             0.269555
-Throughput (KB/s): 9522
+Throughput (KB/s): 9742
+
 }}}
 
 With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
