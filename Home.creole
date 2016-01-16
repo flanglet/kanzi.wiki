@@ -212,7 +212,8 @@ md5sum -b rt.jar.bak
 
 == Compression examples ==
 
-See
+See here: https://github.com/flanglet/kanzi/wiki/Compression-examples
+
 == Video filter examples ==
 
 See here: https://github.com/flanglet/kanzi/wiki/Video-Examples
