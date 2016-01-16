@@ -223,7 +223,7 @@ Throughput (KB/s): 4988
 
 }}}
 
-With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes. Slow but (usually) best compression ratio. See results on the Silesia corpus below.
+With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
 
 {{{
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
@@ -234,6 +234,20 @@ Input size:        60008624
 Output size:       14027430
 Ratio:             0.2337569
 Throughput (KB/s): 2597
+}}}
+
+With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
+
+{{{
+
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
+Encoding ...
+
+Encoding:          60231 ms
+Input size:        60008624
+Output size:       11768642
+Ratio:             0.19611585
+Throughput (KB/s): 972
 }}}
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Lower compression ratio but very fast.
@@ -393,6 +407,16 @@ The block size was set arbitrarily to 4000000 bytes. Bigger sizes yield better c
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
 Full results: https://code.google.com/p/kanzi/wiki/SilesiaPerfs
+
+Max compression results for Silesia (block size is 40 MB):
+Original:        211,938,580
+BWT+MTF+Huffman:  53,039,077  (33 sec)
+BWT+MTF+Range:    52,743,063  (33 sec)
+BWT+MTF+ANS:      52,742,897  (34 sec)
+BWT+MTF+FPAQ:     50,434,465  (38 sec)
+BWT+PAQ:          46,644,815  (96 sec) 
+TPAQ:             42,788,039 (200 sec)
+
 
 **See more details about the block transform**
 
