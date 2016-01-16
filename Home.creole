@@ -162,6 +162,31 @@ java -cp kanzi.jar kanzi.app.BlockDecompressor -help
 -input=<inputName>   : mandatory name of the input file to decode
 -output=<outputName> : optional name of the output file or 'none' for dry-run
 -jobs=<jobs>         : number of concurrent jobs
+
+EG. java -cp kanzi.jar kanzi.app.BlockDecompressor -input=foo.knz -overwrite -verbose=2 -jobs=2
+}}}
+
+{{{
+go run BlockCompressor.go -help
+-help                : display this message
+-verbose=<level>     : set the verbosity level [0..4]
+                       0=silent, 1=default, 2=display block size (byte rounded)
+                       3=display timings, 4=display extra information
+-overwrite           : overwrite the output file if it already exists
+-input=<inputName>   : mandatory name of the input file to encode
+-output=<outputName> : optional name of the output file (defaults to <input.knz>
+) or 'none' for dry-run
+-block=<size>        : size of the input blocks, multiple of 16, max 1 GB (trans
+form dependent), min 1 KB, default 1 MB
+-entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ|TPAQ|CM]
+-transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT]
+                       for BWT(S), an optional GST can be provided: [MTF|RANK|TIMESTAMP]
+                       EG: BWT+RANK or BWTS+MTF (default is BWT+MTF)
+-checksum            : enable block checksum
+-jobs=<jobs>         : number of concurrent jobs
+
+EG. go run BlockCompressor -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTF -block=4m -entropy=FPAQ -verbose=2 -jobs=4
+
 }}}
 
 The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 64MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
