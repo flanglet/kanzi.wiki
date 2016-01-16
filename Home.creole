@@ -408,7 +408,7 @@ The compression ratio is the size of the compressed file divided by the size of 
 
 Full results: https://code.google.com/p/kanzi/wiki/SilesiaPerfs
 
-Max compression results for Silesia (block size is 40 MB):
+Max compression results for Silesia (block size is 40 MB). Encoding times are for java:
 
 {{{
 Original:        211,938,580
@@ -416,6 +416,7 @@ BWT+MTF+Huffman:  53,039,077  (33 sec)
 BWT+MTF+Range:    52,743,063  (33 sec)
 BWT+MTF+ANS:      52,742,897  (34 sec)
 BWT+MTF+FPAQ:     50,434,465  (38 sec)
+BWT+CM:           46,675,899  (53 sec)
 BWT+PAQ:          46,644,815  (96 sec) 
 TPAQ:             42,788,039 (200 sec)
 }}}
