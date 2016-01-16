@@ -124,7 +124,7 @@ In order to build the block compressor/decompressor, only the following packages
 To build the compressor code only, go to the root of the java hierarchy and run ant. The build.xml file contains a target to build a jar file with all the required the block codec related classes.
 
 
-== Block compressor examples ==
+== Block compressor ==
 
 How to use the block compressor/decompressor from the command line:
 
@@ -210,7 +210,7 @@ md5sum -b rt.jar.bak
 
 }}}
 
-== Compression examples ==
+== Compression examples and results ==
 
 See here: https://github.com/flanglet/kanzi/wiki/Compression-examples
 
