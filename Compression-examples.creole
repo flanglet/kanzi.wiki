@@ -1,9 +1,4 @@
 = Block compression examples =
-See some examples below:
-
-
-EG. java -cp kanzi.jar kanzi.app.BlockDecompressor -input=foo.knz -overwrite -verbose=2 -jobs=2
-}}}
 
 *Testing the compressor
 
@@ -245,4 +240,37 @@ BWT+MTF+FPAQ:     50,434,465  (38 sec)
 BWT+CM:           46,675,899  (53 sec)
 BWT+PAQ:          46,644,815  (96 sec) 
 TPAQ:             42,788,039 (200 sec)
+}}}
+
+Compression running on the BeagleBone Black
+
+{{{
+ubuntu@arm:~$ java -version
+java version "1.7.0_55"
+Java(TM) SE Embedded Runtime Environment (build 1.7.0_55-b13, headless)
+Java HotSpot(TM) Embedded Server VM (build 24.55-b03, mixed mode)
+
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=rt.jar -output=rt.knz -overwrite -block=256k -transform=bwt+mtf -entropy=huffman
+Encoding ...
+
+Encoding:          91717 ms
+Input size:        60008624
+Output size:       18076012
+Ratio:             0.30122358
+Throughput (KB/s): 638
+
+java -cp kanzi.jar kanzi.app.BlockDecompressor -input=rt.knz -output=rt.jar.bak -overwrite
+Decoding ...
+
+Decoding:          32765 ms
+Input size:        18076012
+Output size:       60008624
+Throughput (KB/s): 1788
+
+md5sum -b rt.jar
+0805b8c7ee9559a4fd57393b53486f46 *rt.jar
+
+md5sum -b rt.jar.bak
+0805b8c7ee9559a4fd57393b53486f46 *rt.jar.bak
+
 }}}
