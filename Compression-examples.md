@@ -12,7 +12,7 @@ java -cp kanzi.jar kanzi.app.BlockCompressor -help
 -input=<inputName>   : mandatory name of the input file to encode
 -output=<outputName> : optional name of the output file (defaults to <input.knz>) or 'none' for dry-run
 -block=<size>        : size of the input blocks, multiple of 16, max 1 GB (transform dependent), min 1 KB, default 1 MB
--entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ|CM]
+-entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ|TPAQ|CM]
 -transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT]
                        for BWT(S), an optional GST can be provided: [MTF|RANK|TIMESTAMP]
                        EG: BWT+RANK or BWTS+MTF (default is BWT+MTF)
