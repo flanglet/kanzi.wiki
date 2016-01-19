@@ -261,8 +261,6 @@ Output size:       18075957
 Ratio:             0.30122265
 Throughput (KB/s): 626
 
-
-
 java -cp kanzi.jar kanzi.app.BlockDecompressor -input=rt.knz -output=rt.jar.bak -overwrite
 Decoding ...
 
