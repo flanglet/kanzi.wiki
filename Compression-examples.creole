@@ -4,6 +4,19 @@
 
 All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK7.
 
+With LZ4 transform,no entropy, no checksum and block of 8 MB. Low compression ratio but very fast.
+
+{{{
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
+Encoding ...
+
+Encoding:          530 ms
+Input size:        60008624
+Output size:       28357151
+Ratio:             0.4725513
+Throughput (KB/s): 110570
+}}}
+
 With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
 
 {{{
@@ -69,19 +82,6 @@ Input size:        60008624
 Output size:       11768642
 Ratio:             0.19611585
 Throughput (KB/s): 972
-}}}
-
-With LZ4 transform,no entropy, no checksum and block of 8 MB. Lower compression ratio but very fast.
-
-{{{
-java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
-Encoding ...
-
-Encoding:          530 ms
-Input size:        60008624
-Output size:       28357151
-Ratio:             0.4725513
-Throughput (KB/s): 110570
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
