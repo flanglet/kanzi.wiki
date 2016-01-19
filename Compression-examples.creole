@@ -91,7 +91,7 @@ go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrit
 Input file name set to 'c:\temp\rt.jar'
 Output file name set to 'c:\temp\rt.knz'
 Block size set to 4194304 bytes
-Verbose set to true
+Verbosity set to 2
 Overwrite set to true
 Checksum set to true
 Using SNAPPY transform (stage 1)
@@ -126,7 +126,7 @@ Decode with verbose mode (Go then Java):
 go run BlockDecompressor.go -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
 Input file name set to 'c:\temp\rt.knz'
 Output file name set to 'c:\temp\rt.jar'
-Verbose set to true
+Verbosity set to 2
 Overwrite set to true
 Using 1 job
 Decoding ...
