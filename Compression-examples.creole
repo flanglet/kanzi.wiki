@@ -1,6 +1,6 @@
 = Block compression examples =
 
-*Testing the compressor
+**Testing the compressor**
 
 All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK7.
 
