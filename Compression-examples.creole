@@ -255,24 +255,26 @@ Java HotSpot(TM) Embedded Server VM (build 24.55-b03, mixed mode)
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=rt.jar -output=rt.knz -overwrite -block=256k -transform=bwt+mtf -entropy=huffman
 Encoding ...
 
-Encoding:          91717 ms
+Encoding:          93522 ms
 Input size:        60008624
-Output size:       18076012
-Ratio:             0.30122358
-Throughput (KB/s): 638
+Output size:       18075957
+Ratio:             0.30122265
+Throughput (KB/s): 626
+
+
 
 java -cp kanzi.jar kanzi.app.BlockDecompressor -input=rt.knz -output=rt.jar.bak -overwrite
 Decoding ...
 
-Decoding:          32765 ms
-Input size:        18076012
+Decoding:          32688 ms
+Input size:        18075957
 Output size:       60008624
-Throughput (KB/s): 1788
+Throughput (KB/s): 1792
 
-md5sum -b rt.jar
+ubuntu@arm:~$ md5sum -b rt.jar
 0805b8c7ee9559a4fd57393b53486f46 *rt.jar
 
-md5sum -b rt.jar.bak
+ubuntu@arm:~$ md5sum -b rt.jar.bak
 0805b8c7ee9559a4fd57393b53486f46 *rt.jar.bak
 
 }}}
