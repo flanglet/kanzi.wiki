@@ -74,14 +74,14 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 
 {{{
 
-java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
+java -Xms2048m -Xmx2048m -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          60231 ms
+Encoding:          57451 ms
 Input size:        60008624
 Output size:       11768642
 Ratio:             0.19611585
-Throughput (KB/s): 972
+Throughput (KB/s): 1020
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
