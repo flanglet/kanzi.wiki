@@ -227,8 +227,6 @@ The block size was set arbitrarily to 4000000 bytes. Bigger sizes yield better c
 
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
-Full results: https://code.google.com/p/kanzi/wiki/SilesiaPerfs
-
 Max compression results for Silesia (block size is 40 MB). Encoding times are for java:
 
 {{{
