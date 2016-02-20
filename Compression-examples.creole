@@ -98,11 +98,11 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          22982 ms
+Encoding:          23003 ms
 Input size:        60008624
-Output size:       14015606
-Ratio:             0.23355986
-Throughput (KB/s): 2549
+Output size:       14020454
+Ratio:             0.23364066
+Throughput (KB/s): 2547
 
 Encoding:          40922 ms
 Input size:        60008624
