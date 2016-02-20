@@ -15,6 +15,15 @@ Input size:        60008624
 Output size:       28357151
 Ratio:             0.4725513
 Throughput (KB/s): 110570
+
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
+Encoding ...
+
+Encoding:          571 ms
+Input size:        60008624
+Output size:       28357151
+Ratio:             0.472551
+Throughput (KB/s): 102630
 }}}
 
 With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
@@ -23,11 +32,20 @@ With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
 Encoding ...
 
-Encoding:          5880 ms
+Encoding:          5827 ms
 Input size:        60008624
-Output size:       16175625
+Output size:       16175615
+Ratio:             0.26955485
+Throughput (KB/s): 10057
+
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
+Encoding ...
+
+Encoding:          8154 ms
+Input size:        60008624
+Output size:       16175615
 Ratio:             0.269555
-Throughput (KB/s): 9966
+Throughput (KB/s): 7186
 }}}
 
 With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
@@ -36,11 +54,20 @@ With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
 Encoding ...
 
-Encoding:          7128 ms
+Encoding:          7196 ms
 Input size:        60008624
-Output size:       15470922
-Ratio:             0.25781164
-Throughput (KB/s): 8221
+Output size:       15469902
+Ratio:             0.25779465
+Throughput (KB/s): 8143
+
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
+Encoding ...
+
+Encoding:          11485 ms
+Input size:        60008624
+Output size:       15469902
+Ratio:             0.257795
+Throughput (KB/s): 5102
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
@@ -55,6 +82,14 @@ Output size:       14014782
 Ratio:             0.23354614
 Throughput (KB/s): 4988
 
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
+Encoding ...
+
+Encoding:          23755 ms
+Input size:        60008624
+Output size:       14014782
+Ratio:             0.233546
+Throughput (KB/s): 2466
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
@@ -68,6 +103,12 @@ Input size:        60008624
 Output size:       14015606
 Ratio:             0.23355986
 Throughput (KB/s): 2549
+
+Encoding:          40922 ms
+Input size:        60008624
+Output size:       14020454
+Ratio:             0.233641
+Throughput (KB/s): 1432
 }}}
 
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
@@ -77,12 +118,20 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 java -Xms2048m -Xmx2048m -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Throughput (KB/s): 1020
-Encoding:          58593 ms
+Encoding:          56901 ms
 Input size:        60008624
 Output size:       11772722
 Ratio:             0.19618383
-Throughput (KB/s): 1000
+Throughput (KB/s): 1029
+
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
+Encoding ...
+
+Encoding:          120113 ms
+Input size:        60008624
+Output size:       11772722
+Ratio:             0.196184
+Throughput (KB/s): 487
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
