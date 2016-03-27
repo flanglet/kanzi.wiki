@@ -104,6 +104,8 @@ Output size:       14020454
 Ratio:             0.23364066
 Throughput (KB/s): 2547
 
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
+
 Encoding:          40922 ms
 Input size:        60008624
 Output size:       14020454
@@ -115,23 +117,23 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 
 {{{
 
-java -Xms2048m -Xmx2048m -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          56901 ms
+Encoding:          48634 ms
 Input size:        60008624
 Output size:       11772722
 Ratio:             0.19618383
-Throughput (KB/s): 1029
+Throughput (KB/s): 1204
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          120113 ms
+Encoding:          95372 ms
 Input size:        60008624
 Output size:       11772722
 Ratio:             0.196184
-Throughput (KB/s): 487
+Throughput (KB/s): 614
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
@@ -289,7 +291,7 @@ BWT+MTF+ANS:      52,742,897  (34 sec)
 BWT+MTF+FPAQ:     50,434,465  (38 sec)
 BWT+CM:           46,675,899  (53 sec)
 BWT+PAQ:          46,644,815  (96 sec) 
-TPAQ:             42,787,315 (200 sec)
+TPAQ:             42,787,315 (166 sec)
 }}}
 
 Compression running on the BeagleBone Black
