@@ -98,19 +98,19 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          23003 ms
+Encoding:          23297 ms
 Input size:        60008624
-Output size:       14020454
-Ratio:             0.23364066
-Throughput (KB/s): 2547
+Output size:       14006250
+Ratio:             0.23340395
+Throughput (KB/s): 2515
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
 
-Encoding:          40922 ms
+Encoding:          41203 ms
 Input size:        60008624
-Output size:       14020454
-Ratio:             0.233641
-Throughput (KB/s): 1432
+Output size:       14006250
+Ratio:             0.233404
+Throughput (KB/s): 1422
 }}}
 
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
@@ -290,7 +290,7 @@ BWT+MTF+Range:    52,743,063  (33 sec)
 BWT+MTF+ANS:      52,742,897  (34 sec)
 BWT+MTF+FPAQ:     50,434,465  (38 sec)
 BWT+CM:           46,675,899  (53 sec)
-BWT+PAQ:          46,644,815  (96 sec) 
+BWT+PAQ:          46,627,515  (95 sec) 
 TPAQ:             42,556,639 (178 sec)
 }}}
 
