@@ -294,7 +294,9 @@ BWT+PAQ:          46,627,515  (95 sec)
 TPAQ:             42,556,639 (178 sec)
 }}}
 
-Using stdin and stdout to create a sequence of piped codec invocations. In the example below, we run a round-trip BWT forward/reverse and display the results on screen (notice that verbosity is set to 0 automatically when the output is 'stdout'). The first invocation outputs the BWT computation of the text from hosts.txt (plus the Kanzi header). The second invocation reverts to the original text and displays the result on screen.
+Using stdin and stdout to create a sequence of piped codec invocations. 
+
+In the example below, we run a round-trip BWT forward/reverse and display the results on screen (notice that verbosity is set to 0 automatically when the output is 'stdout'). The first invocation outputs the BWT computation of the text from hosts.txt (plus the Kanzi header). The second invocation reverts to the original text and displays the result on screen.
 
 {{{
 type hosts.txt | java -cp kanzi.jar kanzi.app.BlockCompressor -input=stdin -output=stdout -transform=bwt -entropy=none | java -cp kanzi.jar kanzi.app.BlockDecompressor -input=stdin -output=stdout 
