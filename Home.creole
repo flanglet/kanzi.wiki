@@ -206,7 +206,7 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 * Huffman: The codec is a fast canonical Huffman implementation. Both encoder and decoder use tables to compute code lengths and values instead of a tree (for speed purpose).
 * Range: A fast implementation that uses pre-computed block statistics.
-* ANS: Based on Range Asymmetric Numeral Systems by Jarek Duda (see implmentation here by Fabian Giesen: https://github.com/rygorous/ryg_rans). Works in a similar fashion to the Range encoder but uses only 1 state (instead of bottom and range) and does encoding in reverse byte order.
+* ANS: Based on Range Asymmetric Numeral Systems by Jarek Duda (specifically an implementation by Fabian Giesen). Works in a similar fashion to the Range encoder but uses only 1 state (instead of bottom and range) and does encoding in reverse byte order.
 * FPAQ: A binary arithmetic codec based on FPAQ1 by Matt Mahoney. Uses a simple, adaptive order 0 predictor based on frequencies. Fast and compact code.
 * CM: A binary arithmetic codec based on BCM by Ilya Muravyov. Uses context mixing of counters to generate a prediction. Efficient and decently fast.
 * PAQ: A binary arithmetic codec based on an old PAQ version by Matt Mahoney. The number of post processing steps (Adaptive Probability Maps) has been reduced for speed purpose. Slow.
