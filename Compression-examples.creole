@@ -32,20 +32,20 @@ With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
 Encoding ...
 
-Encoding:          5827 ms
+Encoding:          5832 ms
 Input size:        60008624
 Output size:       16175615
 Ratio:             0.26955485
-Throughput (KB/s): 10057
+Throughput (KB/s): 10048
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
 Encoding ...
 
-Encoding:          8154 ms
+Encoding:          8130 ms
 Input size:        60008624
 Output size:       16175615
 Ratio:             0.269555
-Throughput (KB/s): 7186
+Throughput (KB/s): 7208
 }}}
 
 With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
@@ -54,20 +54,20 @@ With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
 Encoding ...
 
-Encoding:          7196 ms
+Encoding:          7154 ms
 Input size:        60008624
-Output size:       15469902
-Ratio:             0.25779465
-Throughput (KB/s): 8143
+Output size:       15469898
+Ratio:             0.2577946
+Throughput (KB/s): 8191
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
 Encoding ...
 
-Encoding:          11485 ms
+Encoding:          11494 ms
 Input size:        60008624
-Output size:       15469902
+Output size:       15469898
 Ratio:             0.257795
-Throughput (KB/s): 5102
+Throughput (KB/s): 5098
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
@@ -76,20 +76,20 @@ With raw BWT transform and CM codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          11748 ms
+Encoding:          11566 ms
 Input size:        60008624
-Output size:       14014782
-Ratio:             0.23354614
-Throughput (KB/s): 4988
+Output size:       14013466
+Ratio:             0.2335242
+Throughput (KB/s): 5066
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          23755 ms
+Encoding:          23907 ms
 Input size:        60008624
-Output size:       14014782
-Ratio:             0.233546
-Throughput (KB/s): 2466
+Output size:       14013466
+Ratio:             0.233524
+Throughput (KB/s): 2451
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
@@ -98,19 +98,19 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          23297 ms
+Encoding:          23276 ms
 Input size:        60008624
-Output size:       14006250
-Ratio:             0.23340395
-Throughput (KB/s): 2515
+Output size:       14006238
+Ratio:             0.23340376
+Throughput (KB/s): 2517
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
 
-Encoding:          41203 ms
+Encoding:          41007 ms
 Input size:        60008624
-Output size:       14006250
+Output size:       14006238
 Ratio:             0.233404
-Throughput (KB/s): 1422
+Throughput (KB/s): 1429
 }}}
 
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
@@ -120,20 +120,20 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          51924 ms
+Encoding:          51835 ms
 Input size:        60008624
-Output size:       11737934
-Ratio:             0.19560412
-Throughput (KB/s): 1128
+Output size:       11737902
+Ratio:             0.19560358
+Throughput (KB/s): 1130
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          106789 ms
+Encoding:          102979 ms
 Input size:        60008624
-Output size:       11737934
+Output size:       11737902
 Ratio:             0.195604
-Throughput (KB/s): 548
+Throughput (KB/s): 569
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
@@ -286,7 +286,7 @@ Original:        211,938,580
 LZ4:             101,631,409 (3.5 sec)
 Snappy:          101,285,935 (3.5 sec)
 BWT+MTF+Huffman:  53,039,077  (33 sec)
-BWT+MTF+Range:    52,743,063  (33 sec)
+BWT+MTF+Range:    52,742,944  (32 sec)
 BWT+MTF+ANS:      52,742,897  (34 sec)
 BWT+MTF+FPAQ:     50,434,465  (38 sec)
 BWT+CM:           46,675,899  (53 sec)
