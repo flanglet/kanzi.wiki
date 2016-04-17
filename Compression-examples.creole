@@ -166,11 +166,11 @@ Block 13: 4194304 => 2348021 => 1984271 (47%)  [8b38b0c6]
 Block 14: 4194304 => 2218619 => 1880501 (44%)  [fa1cc886]
 Block 15: 1288368 => 416802 => 357200 (27%)  [40559fcc]
 
-Encoding:          869 ms
+Encoding:          863 ms
 Input size:        60008624
 Output size:       24286701
 Ratio:             0.404720
-Throughput (KB/s): 67436
+Throughput (KB/s): 67905
 }}}
 
 Decode with verbose mode (Go then Java):
@@ -234,10 +234,10 @@ Block 13: 1984271 => 2348021 => 4194304  [8b38b0c6]
 Block 14: 1880501 => 2218619 => 4194304  [fa1cc886]
 Block 15: 357200 => 416802 => 1288368  [40559fcc]
 
-Decoding:          529 ms
+Decoding:          552 ms
 Input size:        24286701
 Output size:       60008624
-Throughput (KB/s): 110779
+Throughput (KB/s): 106163
 }}}
 
 **Silesia corpus compression tests**
