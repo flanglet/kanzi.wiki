@@ -256,18 +256,18 @@ Max compression results for Silesia (block size is 40 MB). Times are for java, r
 {{{
                      Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:        211,938,580  100.00%
-LZ4:             101,631,409   47.95%     3.5          2.5
-Snappy:          101,285,935   47.79%     3.5          2.5
-BWT+MTF+Huffman:  53,039,077   25.03%    33.0         19.5 
-BWT+MTF+Range:    52,742,944   24.89%    32.5         21.0 
-BWT+MTF+ANS:      52,742,897   24.89%    33.0         19.5 
-BWT+MTF+FPAQ:     50,434,445   23.80%    37.5         29.0
-BWT+CM:           46,672,963   22.02%    52.0         43.5
-BWT+PAQ:          46,627,423   22.00%    97.0         87.5
-TPAQ:             42,556,523   20.08%   177.5        187.0
+LZ4:             101,631,409   47.95%      3.5          2.5
+Snappy:          101,285,935   47.79%      3.5          2.5
+BWT+MTF+Huffman:  53,039,077   25.03%     33.0         19.5 
+BWT+MTF+Range:    52,742,944   24.89%     32.5         21.0 
+BWT+MTF+ANS:      52,742,897   24.89%     33.0         19.5 
+BWT+MTF+FPAQ:     50,434,445   23.80%     37.5         29.0
+BWT+CM:           46,672,963   22.02%     52.0         43.5
+BWT+PAQ:          46,627,423   22.00%     97.0         87.5
+TPAQ:             42,556,523   20.08%    177.5        187.0
 }}}
 
-Using stdin and stdout to create a sequence of piped codec invocations. 
+**Using stdin and stdout to create a sequence of piped codec invocations** 
 
 In the example below, we run a round-trip BWT forward/reverse and display the results on screen (notice that verbosity is set to 0 automatically when the output is 'stdout'). The first invocation outputs the BWT computation of the text from hosts.txt (plus the Kanzi header). The second invocation reverts to the original text and displays the result on screen.
 
@@ -277,7 +277,7 @@ type hosts.txt | java -cp kanzi.jar kanzi.app.BlockCompressor -input=stdin -outp
 type hosts.txt | go run BlockCompressor.go -input=stdin -output=stdout -transform=bwt -entropy=none | go run BlockDecompressor.go -input=stdin -output=stdout 
 }}}
 
-Compression running on the BeagleBone Black
+**Compression running on the BeagleBone Black**
 
 {{{
 ubuntu@arm:~$ java -version
