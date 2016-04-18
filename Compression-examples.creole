@@ -247,7 +247,7 @@ Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index
 
 The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_66) and Google Go 1.6.
 
-Average of median 3 (of 5) tests used. No checksum. 1 thread only.
+Average of median 3 (of 5) tests used. All corpus files were processed sequentially. No checksum. 1 thread only.
 
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
@@ -265,6 +265,22 @@ BWT+MTF+FPAQ:     50,434,445   23.80%     37.5         29.0
 BWT+CM:           46,672,963   22.02%     52.0         43.5
 BWT+PAQ:          46,627,423   22.00%     97.0         87.5
 TPAQ:             42,556,523   20.08%    177.5        187.0
+}}}
+
+Java results for compression of enwik8 (with block size set to 100m):
+
+{{{
+                     Size      Ratio     Enc. (sec)   Dec. (sec)
+Original:        100,000,000  100.00%
+LZ4:              56,973,122   56.98%      0.9          0.4
+Snappy:           57,225,147   57.22%      1.1          0.7
+BWT+MTF+Huffman:  23,776,773   23.78%     16.8         10.8 
+BWT+MTF+Range:    23,607,773   23.61%     17.0         11.8 
+BWT+MTF+ANS:      23,604,741   23.60%     17.5         10.7 
+BWT+MTF+FPAQ:     23,209,263   23.21%     20.0         16.2
+BWT+CM:           20,791,867   20.79%     26.7         21.9
+BWT+PAQ:          20,837,511   20.84%     44.5         42.3
+TPAQ:             20,806,627   20.81%     87.8         92.2
 }}}
 
 **Using stdin and stdout to create a sequence of piped codec invocations** 
