@@ -287,11 +287,11 @@ LZ4:             101,631,409 (3.5 sec)
 Snappy:          101,285,935 (3.5 sec)
 BWT+MTF+Huffman:  53,039,077  (33 sec)
 BWT+MTF+Range:    52,742,944  (32 sec)
-BWT+MTF+ANS:      52,742,897  (34 sec)
-BWT+MTF+FPAQ:     50,434,465  (38 sec)
-BWT+CM:           46,675,899  (53 sec)
-BWT+PAQ:          46,627,515  (95 sec) 
-TPAQ:             42,556,639 (178 sec)
+BWT+MTF+ANS:      52,742,897  (33 sec)
+BWT+MTF+FPAQ:     50,434,445  (37 sec)
+BWT+CM:           46,672,963  (52 sec)
+BWT+PAQ:          46,627,423  (96 sec) 
+TPAQ:             42,556,523 (177 sec)
 }}}
 
 Using stdin and stdout to create a sequence of piped codec invocations. 
