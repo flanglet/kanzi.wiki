@@ -245,53 +245,26 @@ Throughput (KB/s): 106163
 
 Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia)
 
+The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_66) and Google Go 1.6.
 
-|| Encoder/Decoder || Compression || Compression ||  || Decompression ||  || Compression ||
-|| Version || Type || Time (ms) || Throughput (KB/s) || Time (ms) || Throughput (KB/s) || Ratio ||
-|| Java 3/15 || CM || 38688 || 5350 || 26950 || 7680 || 24.05% || 
-|| Java 3/15+flags || CM || 36371 || 5691 || 25884 || 7996 || 24.05% || 
-|| Go 3/15 || CM || 55957 || 3699 || 42922 || 4822 || 24.05% || 
-|| Java 3/15 || RANGE || 25390 || 8152 || 13966 || 14820 || 25.62% || 
-|| Java 3/15+flags || RANGE || 24449 || 8465 || 13870 || 14922 || 25.62% || 
-|| Go 3/15 || RANGE || 29145 || 7101 || 15194 || 13622 || 25.62% || 
-|| Java 3/15 || ANS || 26701 || 7751 || 12663 || 16345 || 25.62% || 
-|| Java 3/15+flags || ANS || 25594 || 8087 || 12625 || 16394 || 25.62% || 
-|| Go 3/15 || ANS || 30045 || 6889 || 13595 || 15224 || 25.62% || 
-|| Java 3/15 || PAQ || 50750 || 4078 || 39081 || 5296 || 23.90% || 
-|| Java 3/15+flags || PAQ || 48208 || 4293 || 37577 || 5508 || 23.90% || 
-|| Go 3/15 || PAQ || 78791 || 2627 || 66148 || 3129 || 23.90% || 
-|| Java 3/15 || HUFFMAN || 25202 || 8212 || 11788 || 17558 || 25.75% || 
-|| Java 3/15+flags || HUFFMAN || 24554 || 8429 || 11737 || 17634 || 25.75% || 
-|| Go 3/15 || HUFFMAN || 28089 || 7368 || 13565 || 15258 || 25.75% || 
-|| Java 3/15 || FPAQ || 30892 || 6700 || 20928 || 9890 || 24.51% || 
-|| Java 3/15+flags || FPAQ || 30141 || 6867 || 20676 || 10010 || 24.51% || 
-|| Go 3/15 || FPAQ || 46216 || 4478 || 32851 || 6300 || 24.51% || 
-
-The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_31) and Google Go 1.4.
-
-Average of median 3 (of 5) tests used.
-
-The BWT+MTF transform was used for all tests. No checksum. 1 thread only.
-
-Java optimized flags: -Xms1024M -XX:-UseCompressedOops -XX:+UseTLAB -XX:+AggressiveOpts -XX:+UseFastAccessorMethods 
-
-The block size was set arbitrarily to 4000000 bytes. Bigger sizes yield better compression ratios and smaller sizes yield better speed.
+Average of median 3 (of 5) tests used. No checksum. 1 thread only.
 
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
-Max compression results for Silesia (block size is 40 MB). Encoding times are for java:
+Max compression results for Silesia (block size is 40 MB). Times are for java, rounded to half second.
 
 {{{
-Original:        211,938,580
-LZ4:             101,631,409 (3.5 sec)
-Snappy:          101,285,935 (3.5 sec)
-BWT+MTF+Huffman:  53,039,077  (33 sec)
-BWT+MTF+Range:    52,742,944  (32 sec)
-BWT+MTF+ANS:      52,742,897  (33 sec)
-BWT+MTF+FPAQ:     50,434,445  (37 sec)
-BWT+CM:           46,672,963  (52 sec)
-BWT+PAQ:          46,627,423  (96 sec) 
-TPAQ:             42,556,523 (177 sec)
+                     Size      Ratio     Enc. (sec)   Dec. (sec)
+Original:        211,938,580  100.00%
+LZ4:             101,631,409   47.95%     3.5          2.5
+Snappy:          101,285,935   47.79%     3.5          2.5
+BWT+MTF+Huffman:  53,039,077   25.03%    33.0         19.5 
+BWT+MTF+Range:    52,742,944   24.89%    32.5         21.0 
+BWT+MTF+ANS:      52,742,897   24.89%    33.0         19.5 
+BWT+MTF+FPAQ:     50,434,445   23.80%    37.5         29.0
+BWT+CM:           46,672,963   22.02%    52.0         43.5
+BWT+PAQ:          46,627,423   22.00%    97.0         87.5
+TPAQ:             42,556,523   20.08%   177.5        187.0
 }}}
 
 Using stdin and stdout to create a sequence of piped codec invocations. 
