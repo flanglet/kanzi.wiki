@@ -293,6 +293,13 @@ type hosts.txt | java -cp kanzi.jar kanzi.app.BlockCompressor -input=stdin -outp
 type hosts.txt | go run BlockCompressor.go -input=stdin -output=stdout -transform=bwt -entropy=none | go run BlockDecompressor.go -input=stdin -output=stdout 
 }}}
 
+A round-trip using Java for compression and Go for decompression:
+
+{{{
+type book1 | java -cp kanzi.jar kanzi.app.BlockCompressor -input=stdin -output=stdout -transform=bwt -
+entropy=huffman| go run BlockDecompressor.go -input=stdin -output=stdout
+}}}
+
 **Compression running on the BeagleBone Black**
 
 {{{
