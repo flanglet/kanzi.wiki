@@ -120,20 +120,20 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          51835 ms
+Encoding:          51887 ms
 Input size:        60008624
-Output size:       11737902
-Ratio:             0.19560358
-Throughput (KB/s): 1130
+Output size:       11722626
+Ratio:             0.19534902
+Throughput (KB/s): 1129
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          102979 ms
+Encoding:          97595 ms
 Input size:        60008624
-Output size:       11737902
-Ratio:             0.195604
-Throughput (KB/s): 569
+Output size:       11722626
+Ratio:             0.195349
+Throughput (KB/s): 600
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
@@ -264,7 +264,7 @@ BWT+MTF+ANS:      52,742,897   24.89%     33.0         19.5
 BWT+MTF+FPAQ:     50,434,445   23.80%     37.5         29.0
 BWT+CM:           46,672,963   22.02%     52.0         43.5
 BWT+PAQ:          46,627,423   22.00%     97.0         87.5
-TPAQ:             42,556,523   20.08%    177.5        187.0
+TPAQ:             42,536,183   20.07%    177.5        187.0
 }}}
 
 Java results for compression of enwik8 (with block size set to 100m):
@@ -280,7 +280,7 @@ BWT+MTF+ANS:      23,604,741   23.60%     17.5         10.7
 BWT+MTF+FPAQ:     23,209,263   23.21%     20.0         16.2
 BWT+CM:           20,791,867   20.79%     26.7         21.9
 BWT+PAQ:          20,837,511   20.84%     44.5         42.3
-TPAQ:             20,806,627   20.81%     87.8         92.2
+TPAQ:             20,796,199   20.80%     87.5         92.2
 }}}
 
 **Using stdin and stdout to create a sequence of piped codec invocations** 
