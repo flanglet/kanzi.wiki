@@ -255,32 +255,32 @@ Max compression results for Silesia (block size is 40 MB). Times are for java, r
 
 {{{
                      Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:        211,938,580  100.00%
-LZ4:             101,631,409   47.95%      3.5          2.5
-Snappy:          101,285,935   47.79%      3.5          2.5
-BWT+MTF+Huffman:  53,039,077   25.03%     33.0         19.5 
-BWT+MTF+Range:    52,742,944   24.89%     32.5         21.0 
-BWT+MTF+ANS:      52,742,897   24.89%     33.0         19.5 
-BWT+MTF+FPAQ:     50,434,445   23.80%     37.5         29.0
-BWT+CM:           46,672,963   22.02%     52.0         43.5
-BWT+PAQ:          46,627,423   22.00%     97.0         87.5
-TPAQ:             42,536,183   20.07%    177.5        187.0
+Original:         211,938,580  100.00%
+LZ4:              101,631,409   47.95%      3.5          2.5
+Snappy:           101,285,935   47.79%      3.5          2.5
+BWT+RANK+Huffman:  52,497,225   24.77%     34.4         21.6 
+BWT+RANK+Range:    52,203,655   24.63%     34.2         23.9 
+BWT+RANK+ANS:      52,203,510   24.63%     35.0         22.3
+BWT+RANK+FPAQ:     49,701,137   23.45%     38.4         28.5
+BWT+CM:            46,672,963   22.02%     52.0         43.5
+BWT+PAQ:           46,627,423   22.00%     97.0         87.5
+TPAQ:              42,536,183   20.07%    177.5        187.0
 }}}
 
 Java results for compression of enwik8 (with block size set to 100m):
 
 {{{
                      Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:        100,000,000  100.00%
-LZ4:              56,973,122   56.98%      0.9          0.4
-Snappy:           57,225,147   57.22%      1.1          0.7
-BWT+MTF+Huffman:  23,776,773   23.78%     16.8         10.8 
-BWT+MTF+Range:    23,607,773   23.61%     17.0         11.8 
-BWT+MTF+ANS:      23,604,741   23.60%     17.5         10.7 
-BWT+MTF+FPAQ:     23,209,263   23.21%     20.0         16.2
-BWT+CM:           20,791,867   20.79%     26.7         21.9
-BWT+PAQ:          20,837,511   20.84%     44.5         42.3
-TPAQ:             20,796,199   20.80%     87.5         92.2
+Original:         100,000,000  100.00%
+LZ4:               56,973,122   56.98%      0.9          0.4
+Snappy:            57,225,147   57.22%      1.1          0.7
+BWT+RANK+Huffman:  22,979,267   22.80%     16.6         10.7
+BWT+RANK+Range:    22,807,163   22.81%     16.8         11.8 
+BWT+RANK+ANS:      22,807,068   22.81%     17.1         10.7 
+BWT+RANK+FPAQ:     22,216,839   22.22%     18.7         14.3
+BWT+CM:            20,791,867   20.79%     26.7         21.9
+BWT+PAQ:           20,837,511   20.84%     44.5         42.3
+TPAQ:              20,796,199   20.80%     87.5         92.2
 }}}
 
 **Using stdin and stdout to create a sequence of piped codec invocations** 
