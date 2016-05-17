@@ -245,13 +245,13 @@ Throughput (KB/s): 106163
 
 Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia)
 
-The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_66) and Google Go 1.6.
+The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_92) and Google Go 1.6.
 
 Average of median 3 (of 5) tests used. All corpus files were processed sequentially. No checksum. 1 thread only.
 
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
-Max compression results for Silesia (block size is 40 MB). Times are for java, rounded to half second.
+Max compression results for Silesia (block size is 40 MB). Times are for java.
 
 {{{
                      Size      Ratio     Enc. (sec)   Dec. (sec)
