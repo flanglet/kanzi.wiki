@@ -231,7 +231,7 @@ Stream Header (12 bytes)
    block size: (divided by 8) 26 bits, valid size range is [1024, 512*1024*1024[
    reserved for future extension: 9 bits
 
-Block Header (8 bits to 64 bits) 
+Block Header (1 to 8 bytes) 
    mode: 8 bits  
    if mode& 0x80 != 0
       small block, block size = mode & 0x0F
