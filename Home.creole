@@ -218,7 +218,7 @@ https://github.com/flanglet/kanzi/wiki/BWT-Block-Codec
 
 **Performance of the Snappy and LZ4 codecs in Kanzi**
 
-https://github.com/flanglet/kanzi/wiki/SnappyLZ4
+https://github.com/flanglet/kanzi/wiki/Performance-of-Snappy-and-LZ4-Codecs
 
 **Stream and block header formats**
 {{{
