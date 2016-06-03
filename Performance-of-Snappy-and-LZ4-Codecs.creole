@@ -189,13 +189,13 @@ JSnappy was run with the fastest setup (setCompressionEffort(1)).
 iq80 snappy source code as of 1/15. Unsafe class usage disabled (it is already automatically disabled on big endian CPUs).
 
 The results are in milliseconds. Median of 5 runs.
-
+{{{
 Compression (in ms) dickens mozilla mr nci ooffice osdb reymont samba sao webster x-ray xml TOTAL
  Xerial               180    393   143 216   250   141    143    204  316   760    111  130 2857 
  Kanzi                135    507   110 152   104   118     82    168  129   416    151   84 2156 
  Jsnappy              293   1079   266 513   196   291    172    400  251   869    338  240 4908 
  iq80                 148    407   120 215   104   118    108    189  111   414     90  132 2156
-
+}}}
 
 == LZ4 Codec
 
