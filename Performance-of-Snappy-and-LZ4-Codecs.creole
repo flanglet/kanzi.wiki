@@ -190,11 +190,11 @@ iq80 snappy source code as of 1/15. Unsafe class usage disabled (it is already a
 
 The results are in milliseconds. Median of 5 runs.
 {{{
-Compression (in ms) dickens mozilla mr nci ooffice osdb reymont samba sao webster x-ray xml TOTAL
- Xerial               180    393   143 216   250   141    143    204  316   760    111  130 2857 
- Kanzi                135    507   110 152   104   118     82    168  129   416    151   84 2156 
- Jsnappy              293   1079   266 513   196   291    172    400  251   869    338  240 4908 
- iq80                 148    407   120 215   104   118    108    189  111   414     90  132 2156
+Compression  dickens mozilla mr nci ooffice osdb reymont samba sao webster x-ray xml TOTAL
+ Xerial        180    393   143 216   250   141    143    204  316   760    111  130 2857 
+ Kanzi         135    507   110 152   104   118     82    168  129   416    151   84 2156 
+ Jsnappy       293   1079   266 513   196   291    172    400  251   869    338  240 4908 
+ iq80          148    407   120 215   104   118    108    189  111   414     90  132 2156
 }}}
 
 == LZ4 Codec
@@ -333,9 +333,9 @@ LZ4 java contains 3 implementations of the the codec (JNI, pure java, java+use o
 The results are in milliseconds. Median of 5 runs.
 
 {{{
-Compression (in ms) dickens mozilla mr nci ooffice osdb reymont samba sao webster x-ray xml TOTAL 
-LZ4-Java              124    358    92 147   90     106   86     148  113   355     97  60  1776 
-Kanzi                 122    345   110 136   95     106   81     150  103   322     86  70  1726
+Compression  dickens mozilla mr nci ooffice osdb reymont samba sao webster x-ray xml TOTAL 
+LZ4-Java       124    358    92 147   90     106   86     148  113   355     97  60  1776 
+Kanzi          122    345   110 136   95     106   81     150  103   322     86  70  1726
 }}}
 
 Running TestLZ4 to compress enwik8 (100000000 bytes).
