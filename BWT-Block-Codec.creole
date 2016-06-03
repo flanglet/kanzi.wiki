@@ -1,10 +1,10 @@
-Introduction
+** Introduction 
 
 The BWT block codec compresses data in blocks of size between 1024 bytes and 1 GB (and requires 5n memory). It is based on the Burrows-Wheeler transform to convert frequently recurring byte sequences into sequences of identical values. It then applies move-to-front transform and entropy coding.
 
 The performance of the BWT block codec is asymmetric, decompression being roughly twice as fast as compression.
 
-Details
+** Details
 
 The block codec uses several compression techniques in a sequence:
 
@@ -27,7 +27,7 @@ In general, RANK gives the best results in terms of final  compression ratio.
 
 When Using PAQ or TPAQ as entropy coding, it is recommended to bypass MTFT and ZLRT and use a raw BWT as first stage since PAQ is able to retrieve patterns in the original BWT output (an order 0 transform like MTFT hurts compression in this case).
 
-Block size
+** Block size
 
 Test the impact of the block size on the block codec compression ratio:
 
