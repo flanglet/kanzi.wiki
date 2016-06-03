@@ -222,14 +222,14 @@ https://github.com/flanglet/kanzi/wiki/Performance-of-Snappy-and-LZ4-Codecs
 
 **Stream and block header formats**
 {{{
-Stream Header
+Stream Header (12 bytes)
    stream type: 32 bits, value "KANZ"
    stream format version: 7 bits
    checksum present: 1 bit (boolean)
    entropy codec code: 5 bits
-   transform codec: 5 bits
+   transform codecs: 16 bits (4x4)
    block size: (divided by 8) 26 bits, valid size range is [1024, 512*1024*1024[
-   reserved for future extension: 4 bits
+   reserved for future extension: 9 bits
 
 Block Header (8 bits to 64 bits) 
    mode: 8 bits  
@@ -240,6 +240,7 @@ Block Header (8 bits to 64 bits)
       block size = len(block size) bits from bitstream 
       if block size=0, last empty block
       if mode & 0x40 != 0, skip inverse transform
+      if multiple transforms, skip bits = (mode>>2) & 0x0F
    if checksum 
       checksum = 32 bits from bitstream 
    block data = block size * 8 bits from bitstream
