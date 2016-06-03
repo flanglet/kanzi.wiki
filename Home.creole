@@ -214,11 +214,11 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 **See more details about the block transform**
 
-https://code.google.com/p/kanzi/wiki/BlockCodec
+https://github.com/flanglet/kanzi/wiki/BWT-Block-Codec
 
 **Performance of the Snappy and LZ4 codecs in Kanzi**
 
-https://code.google.com/p/kanzi/wiki/SnappyCodec
+https://github.com/flanglet/kanzi/wiki/SnappyLZ4
 
 **Stream and block header formats**
 {{{
