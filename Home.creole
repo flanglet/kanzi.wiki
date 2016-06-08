@@ -136,21 +136,20 @@ To decompress, use kanzi.app.BlockDecompressor / BlockDecompressor.go
 java -cp kanzi.jar kanzi.app.BlockCompressor -help
 
 -help                : display this message
--verbose             : set the verbosity level [0..4]
-                       0=silent, 1=default, 2=display block size (byte rounded),
+-verbose=<level>     : set the verbosity level [1..4]
+                       0=silent, 1=default, 2=display block size (byte rounded)
                        3=display timings, 4=display extra information
 -overwrite           : overwrite the output file if it already exists
--input=<inputName>   : mandatory name of the input file to encode
--output=<outputName> : optional name of the output file (defaults to <input.knz>) or 'none' for dry-run
+-input=<inputName>   : mandatory name of the input file to encode or 'stdin'
+-output=<outputName> : optional name of the output file (defaults to <input.knz>) or 'none' or 'stdout'
 -block=<size>        : size of the input blocks, multiple of 16, max 1 GB (transform dependent), min 1 KB, default 1 MB
 -entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ|TPAQ|CM]
--transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT]
-                       for BWT(S), an optional GST can be provided: [MTF|RANK|TIMESTAMP]
-                       EG: BWT+RANK or BWTS+MTF (default is BWT+MTF)
+-transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT|ZRLT|MTFT|RANK|TIMESTAMP]
+                       EG: BWT+RANK or BWTS+MTFT (default is BWT+MTFT+ZRLT)
 -checksum            : enable block checksum
 -jobs=<jobs>         : number of concurrent jobs
 
-EG. java -cp kanzi.jar kanzi.app.BlockCompressor -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTF -block=4m -entropy=FPAQ -verbose=3 -jobs=4
+EG. java -cp kanzi.jar kanzi.app.BlockCompressor -input=foo.txt -output=foo.knz-overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=3 -jobs=4
 
 
 java -cp kanzi.jar kanzi.app.BlockDecompressor -help
@@ -173,25 +172,23 @@ go run BlockCompressor.go -help
                        0=silent, 1=default, 2=display block size (byte rounded)
                        3=display timings, 4=display extra information
 -overwrite           : overwrite the output file if it already exists
--input=<inputName>   : mandatory name of the input file to encode
--output=<outputName> : optional name of the output file (defaults to <input.knz>
-) or 'none' for dry-run
--block=<size>        : size of the input blocks, multiple of 16, max 1 GB (trans
-form dependent), min 1 KB, default 1 MB
+-input=<inputName>   : mandatory name of the input file to encode or 'stdin'
+-output=<outputName> : optional name of the output file (defaults to <input.knz>) or 'none' or 'stdout'
+-block=<size>        : size of the input blocks, multiple of 16, max 1 GB (transform dependent), min 1 KB, default 1 MB
 -entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ|TPAQ|CM]
--transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT]
-                       for BWT(S), an optional GST can be provided: [MTF|RANK|TIMESTAMP]
-                       EG: BWT+RANK or BWTS+MTF (default is BWT+MTF)
+-transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT|ZRLT|MTFT|RANK|TIMESTAMP]
+                       EG: BWT+RANK or RLT+BWTS+MTFT+ZRLT (default is BWT+MTFT+ZRLT)
 -checksum            : enable block checksum
 -jobs=<jobs>         : number of concurrent jobs
 
-EG. go run BlockCompressor -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTF -block=4m -entropy=FPAQ -verbose=2 -jobs=4
-
+EG. go run BlockCompressor -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=2 -jobs=4
 }}}
 
 The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 64MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
 
-As a first step, it applies a transform (default is BWT+MTF) to turn the block into a smaller number of bytes (byte transform). The supported transforms include Snappy, LZ4, BWT and BWTS. If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTF). If so, the BWT(s) and the selected GST are automatically followed by a ZRLT (to remove the runs of 0). 
+As a first step, it applies a transform (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes (byte transform). The supported transforms include Snappy, LZ4, BWT and BWTS. If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTFT). Usually, the BWT(s) and the selected GST are followed by a ZRLT (to remove the runs of 0). 
+Up to 4 transforms (input size = output size) or functions (input size != output size) can be provided at first stage. EG: BWT+RANK+ZRLT. 
+
 As a second step, it applies an entropy coder (to turn the block into a smaller number of bits).
 
 Each step can be bypassed based on command line options. 
@@ -239,8 +236,7 @@ Block Header (1 to 8 bytes)
       regular block, len(block size) = ((mode & 3) + 1) * 8
       block size = len(block size) bits from bitstream 
       if block size=0, last empty block
-      if mode & 0x40 != 0, skip inverse transform
-      if multiple transforms, skip bits = (mode>>2) & 0x0F
+      (mode>>2) & 0x0F = skip flags for (up to 4) inverse transforms
    if checksum 
       checksum = 32 bits from bitstream 
    block data = block size * 8 bits from bitstream
