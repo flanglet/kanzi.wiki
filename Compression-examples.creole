@@ -270,7 +270,7 @@ TPAQ:                   42,463,928   20.04%    173.0        182.3
 
 Java results for compression of enwik8 (with block size set to 100m):
 
-{{{  
+{{{
                           Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:              100,000,000  100.00%
 LZ4:                    56,973,124   56.98%      0.9          0.5
