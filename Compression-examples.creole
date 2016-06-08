@@ -26,48 +26,49 @@ Ratio:             0.472551
 Throughput (KB/s): 102630
 }}}
 
-With BWT+MTF transform and Huffman codec, no checksum and block of 4000000 bytes
+With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000 bytes
 
 {{{
-java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
-Encoding:          5832 ms
+Encoding:          5970 ms
 Input size:        60008624
-Output size:       16175615
-Ratio:             0.26955485
-Throughput (KB/s): 10048
+Output size:       16175512
+Ratio:             0.26955312
+Throughput (KB/s): 9816
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=huffman
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
-Encoding:          8130 ms
+Encoding:          8408 ms
 Input size:        60008624
-Output size:       16175615
-Ratio:             0.269555
-Throughput (KB/s): 7208
+Output size:       16175512
+Ratio:             0.269553
+Throughput (KB/s): 6969
+
 }}}
 
-With BWT+MTF transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
+With BWT+MTFT+ZRLT transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
 
 {{{
-java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
 Encoding ...
 
-Encoding:          7154 ms
+Encoding:          6873 ms
 Input size:        60008624
-Output size:       15469898
-Ratio:             0.2577946
-Throughput (KB/s): 8191
+Output size:       15422004
+Ratio:             0.25699645
+Throughput (KB/s): 8526
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtf -entropy=fpaq
+go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
 Encoding ...
 
-Encoding:          11494 ms
+Encoding:          11453 ms
 Input size:        60008624
-Output size:       15469898
-Ratio:             0.257795
-Throughput (KB/s): 5098
+Output size:       15422004
+Ratio:             0.256996
+Throughput (KB/s): 5116
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
@@ -76,20 +77,20 @@ With raw BWT transform and CM codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          11566 ms
+Encoding:          12169 ms
 Input size:        60008624
-Output size:       14013466
-Ratio:             0.2335242
-Throughput (KB/s): 5066
+Output size:       13955380
+Ratio:             0.23255624
+Throughput (KB/s): 4815
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          23907 ms
-Input size:        60008624
-Output size:       14013466
-Ratio:             0.233524
-Throughput (KB/s): 2451
+ncoding:          24206 ms
+nput size:        60008624
+utput size:       13955380
+atio:             0.232556
+hroughput (KB/s): 2420
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
@@ -98,19 +99,19 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          23276 ms
+Encoding:          23291 ms
 Input size:        60008624
-Output size:       14006238
-Ratio:             0.23340376
-Throughput (KB/s): 2517
+Output size:       14006240
+Ratio:             0.23340379
+Throughput (KB/s): 2516
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
 
-Encoding:          41007 ms
+Encoding:          41261 ms
 Input size:        60008624
-Output size:       14006238
+Output size:       14006240
 Ratio:             0.233404
-Throughput (KB/s): 1429
+Throughput (KB/s): 1420
 }}}
 
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
@@ -120,20 +121,20 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          51887 ms
+Encoding:          50634 ms
 Input size:        60008624
-Output size:       11722626
-Ratio:             0.19534902
-Throughput (KB/s): 1129
+Output size:       11722628
+Ratio:             0.19534905
+Throughput (KB/s): 1157
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          97595 ms
+Encoding:          95276 ms
 Input size:        60008624
-Output size:       11722626
+Output size:       11722628
 Ratio:             0.195349
-Throughput (KB/s): 600
+Throughput (KB/s): 615
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
@@ -251,36 +252,36 @@ Average of median 3 (of 5) tests used. All corpus files were processed sequentia
 
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
-Max compression results for Silesia (block size is 40 MB). Times are for java.
+Max compression results for Silesia (block size is 50 MB). Times are for java.
 
 {{{
-                     Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:         211,938,580  100.00%
-LZ4:              101,631,409   47.95%      3.5          2.5
-Snappy:           101,285,935   47.79%      3.5          2.5
-BWT+RANK+Huffman:  52,497,225   24.77%     34.4         21.6 
-BWT+RANK+Range:    52,203,655   24.63%     34.2         23.9 
-BWT+RANK+ANS:      52,203,510   24.63%     35.0         22.3
-BWT+RANK+FPAQ:     49,701,137   23.45%     38.4         28.5
-BWT+CM:            46,672,963   22.02%     52.0         43.5
-BWT+PAQ:           46,627,423   22.00%     97.0         87.5
-TPAQ:              42,536,183   20.07%    177.5        187.0
+                          Size      Ratio     Enc. (sec)   Dec. (sec)
+Original:              211,938,580  100.00%
+LZ4:                   101,631,433   47.95%      3.8          2.5
+Snappy:                101,285,989   47.79%      3.6          2.5
+BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     33.4         21.9 
+BWT+RANK+ZRLT+Range:    52,061,295   24.56%     33.3         23.7 
+BWT+RANK+ZRLT+ANS:      52,061,115   24.56%     33.8         21.8
+BWT+RANK+ZRLT+FPAQ:     49,584,922   23.40%     37.2         28.3
+BWT+CM:                 46,505,288   21.94%     53.0         45.9
+BWT+PAQ:                46,514,028   21.95%     93.0         86.5
+TPAQ:                   42,463,928   20.04%    173.0        182.3
 }}}
 
 Java results for compression of enwik8 (with block size set to 100m):
 
-{{{
-                     Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:         100,000,000  100.00%
-LZ4:               56,973,122   56.98%      0.9          0.4
-Snappy:            57,225,147   57.22%      1.1          0.7
-BWT+RANK+Huffman:  22,979,267   22.80%     16.6         10.7
-BWT+RANK+Range:    22,807,163   22.81%     16.8         11.8 
-BWT+RANK+ANS:      22,807,068   22.81%     17.1         10.7 
-BWT+RANK+FPAQ:     22,216,839   22.22%     18.7         14.3
-BWT+CM:            20,791,867   20.79%     26.7         21.9
-BWT+PAQ:           20,837,511   20.84%     44.5         42.3
-TPAQ:              20,796,199   20.80%     87.5         92.2
+{{{  
+                          Size      Ratio     Enc. (sec)   Dec. (sec)
+Original:              100,000,000  100.00%
+LZ4:                    56,973,124   56.98%      0.9          0.5
+Snappy:                 57,225,149   57.22%      1.1          0.7
+BWT+RANK+ZRLT+Huffman:  22,979,269   22.80%     16.4         10.8
+BWT+RANK+ZRLT+Range:    22,807,140   22.81%     16.6         11.7 
+BWT+RANK+ZRLT+ANS:      22,807,059   22.81%     17.1         10.9 
+BWT+RANK+ZRLT+FPAQ:     22,216,845   22.22%     18.5         14.2
+BWT+CM:                 20,789,105   20.79%     26.6         22.1
+BWT+PAQ:                20,837,513   20.84%     44.9         42.2
+TPAQ:                   20,796,201   20.80%     86.2         92.2
 }}}
 
 **Using stdin and stdout to create a sequence of piped codec invocations** 
@@ -308,7 +309,7 @@ java version "1.7.0_55"
 Java(TM) SE Embedded Runtime Environment (build 1.7.0_55-b13, headless)
 Java HotSpot(TM) Embedded Server VM (build 24.55-b03, mixed mode)
 
-java -cp kanzi.jar kanzi.app.BlockCompressor -input=rt.jar -output=rt.knz -overwrite -block=256k -transform=bwt+mtf -entropy=huffman
+java -cp kanzi.jar kanzi.app.BlockCompressor -input=rt.jar -output=rt.knz -overwrite -block=256k -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
 Encoding:          93522 ms
