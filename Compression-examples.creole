@@ -86,11 +86,11 @@ Throughput (KB/s): 4815
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-ncoding:          24206 ms
-nput size:        60008624
-utput size:       13955380
-atio:             0.232556
-hroughput (KB/s): 2420
+Encoding:          24206 ms
+Input size:        60008624
+Output size:       13955380
+Ratio:             0.232556
+Throughput (KB/s): 2420
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
