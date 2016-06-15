@@ -246,7 +246,7 @@ Throughput (KB/s): 106163
 
 Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia)
 
-The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_92) and Google Go 1.6.
+The tests were performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 (1.8.0_92) and Google Go 1.6 and 1.7 beta1.
 
 Average of median 3 (of 5) tests used. All corpus files were processed sequentially. No checksum. 1 thread only.
 
@@ -268,7 +268,7 @@ BWT+CM:                 46,505,288   21.94%     53.0         45.9
 BWT+PAQ:                46,514,028   21.95%     93.0         86.5
 TPAQ:                   42,463,928   20.04%    173.0        182.3
 
-GO 1.6/1.7beta
+GO 1.6/1.7beta1
                           Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:              211,938,580  100.00%
 LZ4:                   101,631,119   47.95%      2.5/2.3      2.5/2.3    
