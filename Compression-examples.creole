@@ -252,13 +252,14 @@ Average of median 3 (of 5) tests used. All corpus files were processed sequentia
 
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
-Max compression results for Silesia (block size is 50 MB). Times are for java.
+Max compression results for Silesia (block size is 50 MB). A compression followed by a decompression is performed for each file of the corpus, one by one. The total time is reported.
 
 {{{
+JAVA
                           Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:              211,938,580  100.00%
-LZ4:                   101,631,433   47.95%      3.8          2.5
-Snappy:                101,285,989   47.79%      3.6          2.5
+LZ4:                   101,631,119   47.95%      3.8          2.5
+Snappy:                101,285,612   47.79%      3.6          2.5
 BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     33.4         21.9 
 BWT+RANK+ZRLT+Range:    52,061,295   24.56%     33.3         23.7 
 BWT+RANK+ZRLT+ANS:      52,061,115   24.56%     33.8         21.8
@@ -266,6 +267,19 @@ BWT+RANK+ZRLT+FPAQ:     49,584,922   23.40%     37.2         28.3
 BWT+CM:                 46,505,288   21.94%     53.0         45.9
 BWT+PAQ:                46,514,028   21.95%     93.0         86.5
 TPAQ:                   42,463,928   20.04%    173.0        182.3
+
+GO 1.6/1.7beta
+                          Size      Ratio     Enc. (sec)   Dec. (sec)
+Original:              211,938,580  100.00%
+LZ4:                   101,631,119   47.95%      2.5/2.3      2.5/2.3    
+Snappy:                101,285,612   47.79%      2.4/2.3      2.6/2.4   
+BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     38.1/32.5    23.0/22.5 
+BWT+RANK+ZRLT+Range:    52,061,295   24.56%     38.5/32.9    24.6/23.7
+BWT+RANK+ZRLT+ANS:      52,061,115   24.56%     39.2/33.8    23.0/22.4
+BWT+RANK+ZRLT+FPAQ:     49,584,922   23.40%     49.0/41.4    36.4/34.0
+BWT+CM:                 46,505,288   21.94%     91.2/71.9    81.8/65.8
+BWT+PAQ:                46,514,028   21.95%    148.5/121.1  140.1/117.2
+TPAQ:                   42,463,928   20.04%    335.3/264.2  329.9/262.7
 }}}
 
 Java results for compression of enwik8 (with block size set to 100m):
