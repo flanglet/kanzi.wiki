@@ -2,7 +2,7 @@
 
 **Testing the compressor**
 
-All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8.
+All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 and Go 1.7beta1.
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Low compression ratio but very fast.
 
@@ -12,18 +12,18 @@ Encoding ...
 
 Encoding:          530 ms
 Input size:        60008624
-Output size:       28357151
+Output size:       28357153
 Ratio:             0.4725513
 Throughput (KB/s): 110570
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
 Encoding ...
 
-Encoding:          571 ms
+Encoding:          521 ms
 Input size:        60008624
-Output size:       28357151
+Output size:       28357153
 Ratio:             0.472551
-Throughput (KB/s): 102630
+Throughput (KB/s): 112480
 }}}
 
 With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000 bytes
@@ -41,11 +41,11 @@ Throughput (KB/s): 9816
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
-Encoding:          8408 ms
+Encoding:          6798 ms
 Input size:        60008624
 Output size:       16175512
 Ratio:             0.269553
-Throughput (KB/s): 6969
+Throughput (KB/s): 8620
 
 }}}
 
@@ -64,11 +64,11 @@ Throughput (KB/s): 8526
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
 Encoding ...
 
-Encoding:          11453 ms
+Encoding:          9280 ms
 Input size:        60008624
 Output size:       15422004
 Ratio:             0.256996
-Throughput (KB/s): 5116
+Throughput (KB/s): 6314
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
@@ -86,11 +86,12 @@ Throughput (KB/s): 4815
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          24206 ms
+Encoding:          18451 ms
 Input size:        60008624
 Output size:       13955380
 Ratio:             0.232556
-Throughput (KB/s): 2420
+Throughput (KB/s): 3176
+
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
@@ -107,11 +108,11 @@ Throughput (KB/s): 2516
 
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
 
-Encoding:          41261 ms
+Encoding:          33609 ms
 Input size:        60008624
 Output size:       14006240
 Ratio:             0.233404
-Throughput (KB/s): 1420
+Throughput (KB/s): 1743
 }}}
 
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
@@ -130,11 +131,11 @@ Throughput (KB/s): 1157
 go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          95276 ms
+Encoding:          72674 ms
 Input size:        60008624
 Output size:       11722628
 Ratio:             0.195349
-Throughput (KB/s): 615
+Throughput (KB/s): 806
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
@@ -155,26 +156,26 @@ Block 1: 4194304 => 1890979 => 1600751 (38%)  [a613036f]
 Block 2: 4194304 => 2050610 => 1732467 (41%)  [d43e35e6]
 Block 3: 4194304 => 2003638 => 1709664 (40%)  [c178520c]
 Block 4: 4194304 => 1959657 => 1665636 (39%)  [6b76374b]
-Block 5: 4194304 => 1772464 => 1511519 (36%)  [4add340a]
+Block 5: 4194304 => 1772464 => 1511520 (36%)  [4add340a]
 Block 6: 4194304 => 1817654 => 1544189 (36%)  [2b22c33b]
 Block 7: 4194304 => 1926893 => 1637761 (39%)  [414e8c24]
 Block 8: 4194304 => 2001918 => 1700592 (40%)  [ee3876e0]
 Block 9: 4194304 => 1958682 => 1655871 (39%)  [a4abcf1d]
-Block 10: 4194304 => 1906796 => 1624356 (38%)  [de6ce5eb]
+Block 10: 4194304 => 1906796 => 1624357 (38%)  [de6ce5eb]
 Block 11: 4194304 => 2111934 => 1790777 (42%)  [ae2e1ac1]
 Block 12: 4194304 => 2225195 => 1891126 (45%)  [98235e9f]
 Block 13: 4194304 => 2348021 => 1984271 (47%)  [8b38b0c6]
 Block 14: 4194304 => 2218619 => 1880501 (44%)  [fa1cc886]
 Block 15: 1288368 => 416802 => 357200 (27%)  [40559fcc]
 
-Encoding:          863 ms
+Encoding:          803 ms
 Input size:        60008624
-Output size:       24286701
+Output size:       24286704
 Ratio:             0.404720
-Throughput (KB/s): 67905
+Throughput (KB/s): 72979
 }}}
 
-Decode with verbose mode (Go 1.6 then Java):
+Decode with verbose mode (Go 1.7beta1 then Java):
 {{{
 go run BlockDecompressor.go -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
 Input file name set to 'c:\temp\rt.knz'
@@ -188,25 +189,26 @@ Block size set to 4194304 bytes
 Using SNAPPY transform (stage 1)
 Using HUFFMAN entropy codec (stage 2)
 Block 1: 1600751 => 1890979 [22 ms] => 4194304 [13 ms]  [a613036f]
-Block 2: 1732467 => 2050610 [23 ms] => 4194304 [12 ms]  [d43e35e6]
-Block 3: 1709664 => 2003638 [22 ms] => 4194304 [12 ms]  [c178520c]
-Block 4: 1665636 => 1959657 [21 ms] => 4194304 [12 ms]  [6b76374b]
-Block 5: 1511519 => 1772464 [20 ms] => 4194304 [12 ms]  [4add340a]
-Block 6: 1544189 => 1817654 [20 ms] => 4194304 [13 ms]  [2b22c33b]
-Block 7: 1637761 => 1926893 [21 ms] => 4194304 [13 ms]  [414e8c24]
-Block 8: 1700592 => 2001918 [22 ms] => 4194304 [12 ms]  [ee3876e0]
-Block 9: 1655871 => 1958682 [22 ms] => 4194304 [12 ms]  [a4abcf1d]
-Block 10: 1624356 => 1906796 [21 ms] => 4194304 [12 ms]  [de6ce5eb]
-Block 11: 1790777 => 2111934 [23 ms] => 4194304 [13 ms]  [ae2e1ac1]
-Block 12: 1891126 => 2225195 [23 ms] => 4194304 [13 ms]  [98235e9f]
-Block 13: 1984271 => 2348021 [26 ms] => 4194304 [13 ms]  [8b38b0c6]
-Block 14: 1880501 => 2218619 [23 ms] => 4194304 [13 ms]  [fa1cc886]
-Block 15: 357200 => 416802 [6 ms] => 1288368 [3 ms]  [40559fcc]
+Block 1: 1600751 => 1890979 [20 ms] => 4194304 [11 ms]  [a613036f]
+Block 2: 1732467 => 2050610 [22 ms] => 4194304 [11 ms]  [d43e35e6]
+Block 3: 1709664 => 2003638 [21 ms] => 4194304 [11 ms]  [c178520c]
+Block 4: 1665636 => 1959657 [21 ms] => 4194304 [11 ms]  [6b76374b]
+Block 5: 1511520 => 1772464 [20 ms] => 4194304 [10 ms]  [4add340a]
+Block 6: 1544189 => 1817654 [20 ms] => 4194304 [10 ms]  [2b22c33b]
+Block 7: 1637761 => 1926893 [21 ms] => 4194304 [11 ms]  [414e8c24]
+Block 8: 1700592 => 2001918 [22 ms] => 4194304 [11 ms]  [ee3876e0]
+Block 9: 1655871 => 1958682 [22 ms] => 4194304 [11 ms]  [a4abcf1d]
+Block 10: 1624357 => 1906796 [20 ms] => 4194304 [10 ms]  [de6ce5eb]
+Block 11: 1790777 => 2111934 [23 ms] => 4194304 [11 ms]  [ae2e1ac1]
+Block 12: 1891126 => 2225195 [24 ms] => 4194304 [11 ms]  [98235e9f]
+Block 13: 1984271 => 2348021 [25 ms] => 4194304 [11 ms]  [8b38b0c6]
+Block 14: 1880501 => 2218619 [25 ms] => 4194304 [11 ms]  [fa1cc886]
+Block 15: 357200 => 416802 [5 ms] => 1288368 [3 ms]  [40559fcc]
 
-Decoding:          527 ms
-Input size:        24286701
+Decoding:          496 ms
+Input size:        24286704
 Output size:       60008624
-Throughput (KB/s): 111199
+Throughput (KB/s): 118149
 
 java -cp kanzi.jar kanzi.app.BlockDecompressor -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=2 
 Input file name set to 'c:\temp\rt.knz'
@@ -223,22 +225,22 @@ Block 1: 1600751 => 1890979 => 4194304  [a613036f]
 Block 2: 1732467 => 2050610 => 4194304  [d43e35e6]
 Block 3: 1709664 => 2003638 => 4194304  [c178520c]
 Block 4: 1665636 => 1959657 => 4194304  [6b76374b]
-Block 5: 1511519 => 1772464 => 4194304  [4add340a]
+Block 5: 1511520 => 1772464 => 4194304  [4add340a]
 Block 6: 1544189 => 1817654 => 4194304  [2b22c33b]
 Block 7: 1637761 => 1926893 => 4194304  [414e8c24]
 Block 8: 1700592 => 2001918 => 4194304  [ee3876e0]
 Block 9: 1655871 => 1958682 => 4194304  [a4abcf1d]
-Block 10: 1624356 => 1906796 => 4194304  [de6ce5eb]
+Block 10: 1624357 => 1906796 => 4194304  [de6ce5eb]
 Block 11: 1790777 => 2111934 => 4194304  [ae2e1ac1]
 Block 12: 1891126 => 2225195 => 4194304  [98235e9f]
 Block 13: 1984271 => 2348021 => 4194304  [8b38b0c6]
 Block 14: 1880501 => 2218619 => 4194304  [fa1cc886]
 Block 15: 357200 => 416802 => 1288368  [40559fcc]
 
-Decoding:          552 ms
-Input size:        24286701
+Decoding:          555 ms
+Input size:        24286704
 Output size:       60008624
-Throughput (KB/s): 106163
+Throughput (KB/s): 105589
 }}}
 
 **Silesia corpus compression tests**
