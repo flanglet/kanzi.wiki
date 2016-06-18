@@ -16,7 +16,7 @@ Output size:       28357153
 Ratio:             0.4725513
 Throughput (KB/s): 110570
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
+BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
 Encoding ...
 
 Encoding:          521 ms
@@ -38,7 +38,7 @@ Output size:       16175512
 Ratio:             0.26955312
 Throughput (KB/s): 9816
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
+BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
 Encoding:          6798 ms
@@ -61,7 +61,7 @@ Output size:       15422004
 Ratio:             0.25699645
 Throughput (KB/s): 8526
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
+BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
 Encoding ...
 
 Encoding:          9280 ms
@@ -83,7 +83,7 @@ Output size:       13955380
 Ratio:             0.23255624
 Throughput (KB/s): 4815
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
+BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
 Encoding:          18451 ms
@@ -106,7 +106,7 @@ Output size:       14006240
 Ratio:             0.23340379
 Throughput (KB/s): 2516
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
+BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
 
 Encoding:          33609 ms
 Input size:        60008624
@@ -128,7 +128,7 @@ Output size:       11722628
 Ratio:             0.19534905
 Throughput (KB/s): 1157
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
+BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
 Encoding:          72674 ms
@@ -141,7 +141,7 @@ Throughput (KB/s): 806
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
 {{{
 
-go run BlockCompressor.go -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4M -verbose=2 -checksum -entropy=huffman -transform=snappy
+BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4M -verbose=2 -checksum -entropy=huffman -transform=snappy
 Input file name set to 'c:\temp\rt.jar'
 Output file name set to 'c:\temp\rt.knz'
 Block size set to 4194304 bytes
@@ -177,7 +177,7 @@ Throughput (KB/s): 72979
 
 Decode with verbose mode (Go 1.7beta1 then Java):
 {{{
-go run BlockDecompressor.go -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
+BlockDecompressor.exe -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
 Input file name set to 'c:\temp\rt.knz'
 Output file name set to 'c:\temp\rt.jar'
 Verbosity set to 2
@@ -244,7 +244,6 @@ Throughput (KB/s): 105589
 }}}
 
 **Silesia corpus compression tests**
-
 
 Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia)
 
