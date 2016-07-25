@@ -18,12 +18,11 @@ Throughput (KB/s): 110570
 
 BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
 Encoding ...
-
-Encoding:          521 ms
+Encoding:          561 ms
 Input size:        60008624
 Output size:       28357153
 Ratio:             0.472551
-Throughput (KB/s): 112480
+Throughput (KB/s): 104460
 }}}
 
 With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000 bytes
@@ -41,11 +40,11 @@ Throughput (KB/s): 9816
 BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
-Encoding:          6798 ms
+Encoding:          6710 ms
 Input size:        60008624
 Output size:       16175512
 Ratio:             0.269553
-Throughput (KB/s): 8620
+Throughput (KB/s): 8733
 
 }}}
 
@@ -64,11 +63,11 @@ Throughput (KB/s): 8526
 BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
 Encoding ...
 
-Encoding:          9280 ms
+Encoding:          9179 ms
 Input size:        60008624
 Output size:       15422004
 Ratio:             0.256996
-Throughput (KB/s): 6314
+Throughput (KB/s): 6384
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
@@ -86,11 +85,11 @@ Throughput (KB/s): 4815
 BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          18451 ms
+Encoding:          18225 ms
 Input size:        60008624
 Output size:       13955380
 Ratio:             0.232556
-Throughput (KB/s): 3176
+Throughput (KB/s): 3215
 
 }}}
 
