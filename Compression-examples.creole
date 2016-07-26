@@ -10,19 +10,19 @@ With LZ4 transform,no entropy, no checksum and block of 8 MB. Low compression ra
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
 Encoding ...
 
-Encoding:          530 ms
+Encoding:          569 ms
 Input size:        60008624
 Output size:       28357153
 Ratio:             0.4725513
-Throughput (KB/s): 110570
+Throughput (KB/s): 102991
 
 BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=8M -transform=lz4 -entropy=none
 Encoding ...
-Encoding:          561 ms
+Encoding:          555 ms
 Input size:        60008624
 Output size:       28357153
 Ratio:             0.472551
-Throughput (KB/s): 104460
+Throughput (KB/s): 105589
 }}}
 
 With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000 bytes
@@ -31,21 +31,20 @@ With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000
 java -cp kanzi.jar kanzi.app.BlockCompressor -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
-Encoding:          5970 ms
+Encoding:          5934 ms
 Input size:        60008624
 Output size:       16175512
 Ratio:             0.26955312
-Throughput (KB/s): 9816
+Throughput (KB/s): 9875
 
 BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=huffman
 Encoding ...
 
-Encoding:          6710 ms
+Encoding:          6628 ms
 Input size:        60008624
 Output size:       16175512
 Ratio:             0.269553
-Throughput (KB/s): 8733
-
+Throughput (KB/s): 8841
 }}}
 
 With BWT+MTFT+ZRLT transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
@@ -63,11 +62,11 @@ Throughput (KB/s): 8526
 BlockCompressor.exe -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
 Encoding ...
 
-Encoding:          9179 ms
+Encoding:          9143 ms
 Input size:        60008624
 Output size:       15422004
 Ratio:             0.256996
-Throughput (KB/s): 6384
+Throughput (KB/s): 6409
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
@@ -268,16 +267,16 @@ BWT+CM:                 46,505,288   21.94%     53.0         45.9
 BWT+PAQ:                46,514,028   21.95%     93.0         86.5
 TPAQ:                   42,463,928   20.04%    173.0        182.3
 
-Go 1.6/1.7beta1
+Go 1.6/1.7rc1
                           Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:              211,938,580  100.00%
 LZ4:                   101,631,119   47.95%      2.5/2.3      2.5/2.3    
 Snappy:                101,285,612   47.79%      2.4/2.3      2.6/2.4   
-BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     38.1/32.5    23.0/22.5 
-BWT+RANK+ZRLT+Range:    52,061,295   24.56%     38.5/32.9    24.6/23.7
-BWT+RANK+ZRLT+ANS:      52,061,115   24.56%     39.2/33.8    23.0/22.4
-BWT+RANK+ZRLT+FPAQ:     49,584,922   23.40%     49.0/41.4    36.4/34.0
-BWT+CM:                 46,505,288   21.94%     91.2/71.9    81.8/65.8
+BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     38.1/31.2    23.0/20.0 
+BWT+RANK+ZRLT+Range:    52,061,295   24.56%     38.5/30.3    24.6/21.4
+BWT+RANK+ZRLT+ANS:      52,061,115   24.56%     39.2/31.2    23.0/19.9
+BWT+RANK+ZRLT+FPAQ:     49,584,922   23.40%     49.0/38.9    36.4/31.6
+BWT+CM:                 46,505,288   21.94%     91.2/71.0    81.8/66.1
 BWT+PAQ:                46,514,028   21.95%    148.5/121.1  140.1/117.2
 TPAQ:                   42,463,928   20.04%    335.3/264.2  329.9/262.7
 }}}
@@ -297,10 +296,10 @@ BWT+CM:                 20,789,105   20.79%     26.6         22.1
 BWT+PAQ:                20,837,513   20.84%     44.9         42.2
 TPAQ:                   20,796,201   20.80%     86.2         92.2
 
-Go 1.7beta1
+Go 1.7rc1
                           Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:              100,000,000  100.00%
-LZ4:                    56,973,124   56.98%      1.1          0.5
+LZ4:                    56,973,124   56.98%      1.1          0.4
 Snappy:                 57,225,149   57.22%      1.0          0.7
 BWT+RANK+ZRLT+Huffman:  22,979,269   22.80%     18.6         11.7
 BWT+RANK+ZRLT+Range:    22,807,140   22.81%     18.6         12.4 
