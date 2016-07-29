@@ -42,10 +42,11 @@ kanzi
            
 There are no static dependencies to other jar files but jna.jar can be provided in case video filters are implemented via JNI calls.
 {{{
-jdeps kanzi.jar
+jdeps kanzi.jar (filtered for external dependencies only)
 
    kanzi (kanzi.jar)
       -> java.lang
+      -> java.nio
    kanzi.app (kanzi.jar)
       -> java.io
       -> java.lang
@@ -55,6 +56,7 @@ jdeps kanzi.jar
       -> java.io
       -> java.lang
    kanzi.entropy (kanzi.jar)
+      -> java.io
       -> java.lang
       -> java.util
    kanzi.filter (kanzi.jar)
@@ -66,8 +68,9 @@ jdeps kanzi.jar
       -> java.lang
       -> java.util.concurrent
    kanzi.function (kanzi.jar)
+      -> java.io
       -> java.lang
-      -> java.nio
+      -> java.util
    kanzi.function.wavelet (kanzi.jar)
       -> java.lang
    kanzi.io (kanzi.jar)
@@ -81,7 +84,6 @@ jdeps kanzi.jar
       -> java.io
       -> java.lang
       -> java.util
-      -> java.util.concurrent
    kanzi.quantization (kanzi.jar)
       -> java.lang
       -> java.util
@@ -91,8 +93,10 @@ jdeps kanzi.jar
       -> java.awt.image
       -> java.io
       -> java.lang
+      -> java.nio
       -> java.util
       -> java.util.concurrent
+      -> javax.imageio
       -> javax.swing
    kanzi.transform (kanzi.jar)
       -> java.lang
@@ -100,9 +104,23 @@ jdeps kanzi.jar
       -> java.io
       -> java.lang
       -> java.lang.management
+      -> java.nio.charset
       -> java.util
    kanzi.util.color (kanzi.jar)
+      -> java.io
       -> java.lang
+   kanzi.util.erasure (kanzi.jar)
+      -> java.lang
+      -> java.util
+   kanzi.util.hash (kanzi.jar)
+      -> java.lang
+   kanzi.util.image (kanzi.jar)
+      -> java.awt
+      -> java.awt.image
+      -> java.io
+      -> java.lang
+      -> java.lang.reflect
+      -> javax.imageio
    kanzi.util.sampling (kanzi.jar)
       -> java.lang
    kanzi.util.sort (kanzi.jar)
@@ -110,7 +128,7 @@ jdeps kanzi.jar
       -> java.util.concurrent
 }}}
 
-Java 7 is required (only for kanzi.test.TestSort and kanzi.util.sort.ForkJoinParallelSort). 
+Java 7 is required. 
 In order to build the block compressor/decompressor, only the following packages are required:
    * kanzi
    * kanzi.app
