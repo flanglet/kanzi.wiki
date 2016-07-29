@@ -35,8 +35,10 @@ kanzi
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Wavelet, Discrete Cosine, Walsh-Hadamard, Burrows-Wheeler
-  * util: utility classes, MurMurHash, xxHash, suffix array algorithms, ...             
+  * util: utility classes, suffix array algorithms, ...             
   * util/color: color space mapping utilities (RGB and several YUV implementations)
+  * util/hash: implementations of various hash functions ( MurMurHash, xxHash32, xxHash64, SipHash_2_4)
+  * util/image: utility classes to load images, compute image quality ratios
   * util/sampling: implementation of several fast image resampling classes
   * util/sort: implementation of the most common sorting algorithms: QuickSort, Radix, MergeSort, BucketSort, etc...
            
@@ -109,9 +111,6 @@ jdeps kanzi.jar (filtered for external dependencies only)
    kanzi.util.color (kanzi.jar)
       -> java.io
       -> java.lang
-   kanzi.util.erasure (kanzi.jar)
-      -> java.lang
-      -> java.util
    kanzi.util.hash (kanzi.jar)
       -> java.lang
    kanzi.util.image (kanzi.jar)
