@@ -86,70 +86,80 @@ java -cp kanzi.jar  kanzi.test.TestColorModel c:\temp\lena.jpg
 512x512
 ================ Test round trip RGB -> YXX -> RGB ================
 
-XYZ - 444
-PSNR : 47.160156
+XYZ - 444 
+PSNR : 47.18164
 Speed test
-Elapsed [ms] (1000 iterations): 4136
+Elapsed [ms] (1000 iterations): 4691
 
-YCbCr - four taps - 420
-PSNR : 46.589844
+YCbCr - bicubic - 420 
+PSNR : 50.0625
 Speed test
-Elapsed [ms] (1000 iterations): 6326
+Elapsed [ms] (1000 iterations): 4942
 
-YCbCr - bilinear - 420
-PSNR : 47.36035
+YCbCr - built-in (bilinear) - 420 
+PSNR : 48.936523
 Speed test
-Elapsed [ms] (1000 iterations): 3545
+Elapsed [ms] (1000 iterations): 2656
 
-YCbCr - DWT - 420
-PSNR : 45.34082
+YCbCr - bilinear - 420 
+PSNR : 48.88965
 Speed test
-Elapsed [ms] (1000 iterations): 35589
+Elapsed [ms] (1000 iterations): 3273
 
-YCbCr - built-in (bilinear) - 420
-PSNR : 47.35742
+YCbCr - guided bilinear - 420 
+PSNR : 46.773438
 Speed test
-Elapsed [ms] (1000 iterations): 3485
+Elapsed [ms] (1000 iterations): 5591
 
-YCbCr - 444
-PSNR : 52.078125
+YCbCr - DWT - 420 
+PSNR : 46.558594
 Speed test
-Elapsed [ms] (1000 iterations): 3060
+Elapsed [ms] (1000 iterations): 35977
 
-YSbSr - four taps - 420
-PSNR : 48.39453
+YCbCr - 444 
+PSNR : 80.82715
 Speed test
-Elapsed [ms] (1000 iterations): 6115
+Elapsed [ms] (1000 iterations): 2817
 
-YSbSr - bilinear - 420
-PSNR : 49.48535
+YSbSr - bicubic - 420 
+PSNR : 47.561523
 Speed test
-Elapsed [ms] (1000 iterations): 3373
+Elapsed [ms] (1000 iterations): 4914
 
-YSbSr - DWT - 420
-PSNR : 49.805664
+YSbSr - built-in (bilinear) - 420 
+PSNR : 49.539062
 Speed test
-Elapsed [ms] (1000 iterations): 35488
+Elapsed [ms] (1000 iterations): 2754
 
-YSbSr - built-in (bilinear) - 420
-PSNR : 49.532227
+YSbSr - bilinear - 420 
+PSNR : 48.88965
 Speed test
-Elapsed [ms] (1000 iterations): 3048
+Elapsed [ms] (1000 iterations): 3348
 
-YSbSr - 444
-PSNR : 65.41406
+YSbSr - guided bilinear - 420 
+PSNR : 46.773438
 Speed test
-Elapsed [ms] (1000 iterations): 2867
+Elapsed [ms] (1000 iterations): 5585
 
-YCoCg - 444
+YSbSr - DWT - 420 
+PSNR : 49.81543
+Speed test
+Elapsed [ms] (1000 iterations): 35962
+
+YSbSr - 444 
+PSNR : 65.4375
+Speed test
+Elapsed [ms] (1000 iterations): 2826
+
+YCoCg - 444 
 PSNR : Infinite
 Speed test
-Elapsed [ms] (1000 iterations): 1278
+Elapsed [ms] (1000 iterations): 1252
 
-Reversible YUV - 444
+Reversible YUV - 444 
 PSNR : Infinite
 Speed test
-Elapsed [ms] (1000 iterations): 1303
+Elapsed [ms] (1000 iterations): 1236
 }}}
 
 TestColorModel takes the image file as unique command line argument.
