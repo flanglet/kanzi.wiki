@@ -46,7 +46,7 @@ There are no static dependencies to other jar files but jna.jar can be provided 
 {{{
 jdeps kanzi.jar (filtered for external dependencies only)
 
-   kanzi (kanzi.jar)
+    kanzi (kanzi.jar)
       -> java.lang
       -> java.nio
    kanzi.app (kanzi.jar)
@@ -60,7 +60,6 @@ jdeps kanzi.jar (filtered for external dependencies only)
    kanzi.entropy (kanzi.jar)
       -> java.io
       -> java.lang
-      -> java.util
    kanzi.filter (kanzi.jar)
       -> java.lang
       -> java.lang.reflect
@@ -86,9 +85,11 @@ jdeps kanzi.jar (filtered for external dependencies only)
       -> java.io
       -> java.lang
       -> java.util
+      -> java.util.concurrent
+      -> java.util.concurrent.atomic
+      -> java.util.concurrent.locks
    kanzi.quantization (kanzi.jar)
       -> java.lang
-      -> java.util
    kanzi.test (kanzi.jar)
       -> java.awt
       -> java.awt.event
@@ -98,12 +99,12 @@ jdeps kanzi.jar (filtered for external dependencies only)
       -> java.nio
       -> java.util
       -> java.util.concurrent
+      -> java.util.zip
       -> javax.imageio
       -> javax.swing
    kanzi.transform (kanzi.jar)
       -> java.lang
    kanzi.util (kanzi.jar)
-      -> java.io
       -> java.lang
       -> java.lang.management
       -> java.nio.charset
