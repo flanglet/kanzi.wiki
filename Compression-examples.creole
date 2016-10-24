@@ -281,7 +281,7 @@ BWT+PAQ:                46,514,028   21.95%    148.5/121.1  140.1/117.2
 TPAQ:                   42,463,928   20.04%    335.3/264.2  329.9/262.7
 }}}
 
-Results for compression of enwik8 (with block size set to 100m):
+Results for compression of enwik8 (with block size set to 100 MB):
 
 {{{
                           Size      Ratio     Enc. (sec)   Dec. (sec)
