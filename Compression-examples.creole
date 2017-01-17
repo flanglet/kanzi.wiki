@@ -317,14 +317,14 @@ In the example below, we run a round-trip BWT forward/reverse and display the re
 {{{
 type hosts.txt | java -cp kanzi.jar kanzi.app.Kanzi -compress -input=stdin -output=stdout -transform=bwt -entropy=none | java -cp kanzi.jar kanzi.app.Kanzi -decompress -input=stdin -output=stdout 
 
-type hosts.txt | go run BlockCompressor.go -input=stdin -output=stdout -transform=bwt -entropy=none | go run BlockDecompressor.go -input=stdin -output=stdout 
+type hosts.txt | go run Kanzi.go -compress -input=stdin -output=stdout -transform=bwt -entropy=none | go run Kanzi.go -decompress -input=stdin -output=stdout 
 }}}
 
 A round-trip using Java for compression and Go for decompression:
 
 {{{
 type book1 | java -cp kanzi.jar kanzi.app.Kanzi -compress -input=stdin -output=stdout -transform=bwt -
-entropy=huffman| go run BlockDecompressor.go -input=stdin -output=stdout
+entropy=huffman| go run Kanzi.go -decompress -input=stdin -output=stdout
 }}}
 
 **Compression running on the BeagleBone Black**
