@@ -39,4 +39,18 @@ When Using PAQ or TPAQ as entropy coding, it is recommended to bypass MTFT and Z
 
 Test the impact of the block size on the block codec compression ratio:
 
-http://kanzi.googlecode.com/files/compression_ratio.pdf
+Using enwik8 and the default compression settings (BWT+MTFT+ZRLT+HUFFMAN), we get
+
+{{{
+block size (KB)	  log(block size)	ratio
+    512	              5.72	        30.80%
+   1024	              6.02	        29.66%
+   3072	              6.50	        28.03%
+   6144	              6.80	        27.11%
+  12288	              7.10	        26.24%
+  25600	              7.42	        25.39%
+  51200	              7.72	        24.59%
+ 102400	              8.02	        23.78%
+}}}
+
+The compression ratio varies linearly with the log of the block size almost perfectly matching: f(x) = -0.030*x + 0.387 (where x=log(block size in KB)).
