@@ -150,8 +150,10 @@ To compress, use kanzi.app.BlockCompressor / BlockCompressor.go
 
 To decompress, use kanzi.app.BlockDecompressor / BlockDecompressor.go
 
+or, for both, use the codec: kanzi.app.Kanzi / Kanzi.go
+
 {{{
-java -cp kanzi.jar kanzi.app.BlockCompressor -help
+java -cp kanzi.jar kanzi.app.Kanzi -compress -help
 
 -help                : display this message
 -verbose=<level>     : set the verbosity level [1..4]
@@ -167,10 +169,10 @@ java -cp kanzi.jar kanzi.app.BlockCompressor -help
 -checksum            : enable block checksum
 -jobs=<jobs>         : number of concurrent jobs
 
-EG. java -cp kanzi.jar kanzi.app.BlockCompressor -input=foo.txt -output=foo.knz-overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=3 -jobs=4
+EG. java -cp kanzi.jar kanzi.app.Kanzi -compress-input=foo.txt -output=foo.knz-overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=3 -jobs=4
 
 
-java -cp kanzi.jar kanzi.app.BlockDecompressor -help
+java -cp kanzi.jar kanzi.app.Kanzi -decompress -help
 -help                : display this message
 -verbose             : set the verbosity level [0..4]
                        0=silent, 1=default, 2=display block size (byte rounded),
@@ -180,11 +182,11 @@ java -cp kanzi.jar kanzi.app.BlockDecompressor -help
 -output=<outputName> : optional name of the output file or 'none' for dry-run
 -jobs=<jobs>         : number of concurrent jobs
 
-EG. java -cp kanzi.jar kanzi.app.BlockDecompressor -input=foo.knz -overwrite -verbose=2 -jobs=2
+EG. java -cp kanzi.jar kanzi.app.Kanzi -decompress -input=foo.knz -overwrite -verbose=2 -jobs=2
 }}}
 
 {{{
-go run BlockCompressor.go -help
+Kanzi -compress -help
 -help                : display this message
 -verbose=<level>     : set the verbosity level [0..4]
                        0=silent, 1=default, 2=display block size (byte rounded)
@@ -199,10 +201,10 @@ go run BlockCompressor.go -help
 -checksum            : enable block checksum
 -jobs=<jobs>         : number of concurrent jobs
 
-EG. go run BlockCompressor -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=2 -jobs=4
+EG. Kanzi -compress -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=2 -jobs=4
 }}}
 
-The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 64MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
+The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 512MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
 
 As a first step, it applies a transform (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes (byte transform). The supported transforms include Snappy, LZ4, BWT and BWTS. If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTFT). Usually, the BWT(s) and the selected GST are followed by a ZRLT (to remove the runs of 0). 
 Up to 4 transforms (input size = output size) or functions (input size != output size) can be provided at first stage. EG: BWT+RANK+ZRLT. 
