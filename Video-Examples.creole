@@ -42,7 +42,6 @@ Several color model tranformations are performed (RGB to YCbCr442, YCbCr444, YSb
 
 The PSNR of the result of the round trip transform is provided.
 
-E.G.
 
 {{{
 java -cp kanzi.jar  kanzi.test.TestColorModel c:\temp\lena.jpg
@@ -131,8 +130,6 @@ TestColorModel takes the image file as unique command line argument.
 == TestSobelFilter ==
 
 TestSobelFilter lets you apply a Sobel edge detection filter to an image.
-
-E.G.
 
 {{{
 java -classpath kanzi.jar kanzi.test.TestSobelFilter /tmp/lena.jpg
