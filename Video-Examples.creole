@@ -7,34 +7,6 @@
 
 TestContextResizer lets you test the effect of the Context aware re-sizing filter on a picture. The algorithm is a fast approximation of the Seam Carving method (see http://en.wikipedia.org/wiki/Seam_carving).
 
-Some examples are provided hereafter:
-
-{{{
-java -classpath kanzi.jar kanzi.test.TestContextResizer -strength=8 -debug -vertical -file=/tmp/lena.jpg
-}}}
-http://kanzi.googlecode.com/files/lena_seam_v_debug.png 
-
-{{{
-java -classpath kanzi.jar kanzi.test.TestContextResizer -strength=8 -debug -horizontal -file=/tmp/lena.jpg
-}}}
-http://kanzi.googlecode.com/files/lena_seam_h_debug.png
-
-{{{
-java -classpath kanzi.jar kanzi.test.TestContextResizer -strength=8 -vertical -file=/tmp/lena.jpg
-}}}
-http://kanzi.googlecode.com/files/lena_seam_v.png 
-
-{{{
-java -classpath kanzi.jar kanzi.test.TestContextResizer -strength=8 -horizontal -file=/tmp/lena.jpg
-}}}
-http://kanzi.googlecode.com/files/lena_seam_h.png 
-
-
-Other:
-
-http://kanzi.googlecode.com/files/Eiffel_original.jpg
-
-
 Result without debug:
 
 {{{
@@ -54,15 +26,6 @@ Elapsed [ms]: 8031 (1000 iterations)
 124 FPS
 }}}
 
-http://kanzi.googlecode.com/files/Eiffel_seam_h.jpg 
-
-
-Result with debug:
-
-{{{
-java -classpath kanzi.jar kanzi.test.TestContextResizer -strength=30 -vertical -debug -file=/tmp/Eiffel_original.jpg
-}}}
-http://kanzi.googlecode.com/files/Eiffel_seam_h_debug.jpg 
 
 There is a -help command line option that explains what parameters can be modified.
 
@@ -175,9 +138,6 @@ E.G.
 java -classpath kanzi.jar kanzi.test.TestSobelFilter /tmp/lena.jpg
 }}}
 
-http://kanzi.googlecode.com/files/sobel_input.png
-http://kanzi.googlecode.com/files/sobel_output.png
-
 TestSobelFilter takes the image file as unique command line argument.
 
 
@@ -187,6 +147,4 @@ TestSobelFilter takes the image file as unique command line argument.
 java -classpath kanzi.jar kanzi.test.TestMovingEffects /tmp/lena.jpg
 }}}
 
-This test applies live effects in moving windows to the provided image. The moving effects (Sobel, Bilateral, Gaussian, Lighting) are displayed below:
-
-http://kanzi.googlecode.com/files/Lena_effects.png
+This test applies live effects in moving windows to the provided image. 
