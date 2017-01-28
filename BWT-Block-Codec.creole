@@ -33,7 +33,9 @@ In general, RANK gives the best results in terms of final  compression ratio.
 
 4) Entropy coding. The default entropy codec is Huffman based because it provides the best compression ratio divided by encoding time. Other algorithms are available: range codec (usually a bit better than Huffman but 20% slower) and a PAQ codec (context based bit arithmetic codec) which improves over Huffman in compression but doubles (or more) encoding time. The implementation of the Huffman algorithm is canonical (see http://en.wikipedia.org/wiki/Huffman_coding). Huffman tables (containing only symbol lengths) are delta encoded at the beginning of the block. Each bit-length is stored as an encoded difference against the previous code bit-length and unary encoded using Exp-Golomb coding (see http://en.wikipedia.org/wiki/Exponential-Golomb_coding). This table encoding provides a compact representation of the bit-lengths.
 
-When Using CM, PAQ or TPAQ as entropy coding, it is recommended to bypass MTFT and ZLRT and use a raw BWT as first stage since context mixing entropy coders are able to retrieve patterns in the original BWT output (an order 0 transform like MTFT hurts compression in this case).
+When using CM, or PAQ as entropy coding, it is recommended to bypass MTFT and ZLRT and use a raw BWT as first stage since context mixing entropy coders are able to retrieve patterns in the original BWT output (an order 0 transform like MTFT hurts compression in this case).
+
+When using TPAQ as entropy coding, it is recommended to bypass the transform stage altogether.
 
 ** Block size
 
