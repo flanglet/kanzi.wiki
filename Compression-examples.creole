@@ -327,6 +327,21 @@ type book1 | java -cp kanzi.jar kanzi.app.Kanzi -compress -input=stdin -output=s
 entropy=huffman| go run Kanzi.go -decompress -input=stdin -output=stdout
 }}}
 
+Extracting a zip file and encoding with Kanzi (Linux)
+
+{{{
+unzip -p bib.zip | kanzi -compress -input=stdin -output=/tmp/bib.knz -entropy=fpaq
+
+Kanzi 1.0 (C) 2017,  Frederic Langlet
+Encoding ...
+
+Encoding:          10 ms
+Input size:        66720
+Output size:       17543
+Ratio:             0.262935
+Throughput (KB/s): 5962
+}}}
+
 **Compression running on the BeagleBone Black**
 
 {{{
