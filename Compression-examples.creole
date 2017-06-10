@@ -175,7 +175,7 @@ Throughput (KB/s): 72979
 
 Decode with verbose mode (Go 1.7beta1 then Java):
 {{{
-BlockDecompressor.exe -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
+Kanzi.exe -decompress -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
 Input file name set to 'c:\temp\rt.knz'
 Output file name set to 'c:\temp\rt.jar'
 Verbosity set to 2
