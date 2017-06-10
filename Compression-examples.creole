@@ -342,18 +342,18 @@ BWT+CM:                 20,789,105   20.79%     26.6         22.1
 BWT+PAQ:                20,837,513   20.84%     44.9         42.2
 TPAQ:                   20,796,201   20.80%     86.2         92.2
 
-Go 1.7rc1
+Go 1.8 (-gcflags="-l=4")
                           Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:              100,000,000  100.00%
 LZ4:                    56,973,124   56.98%      1.1          0.4
 Snappy:                 57,225,149   57.22%      1.0          0.7
-BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     18.6         11.7
-BWT+RANK+ZRLT+Range:    22,804,128   22.80%     18.6         12.4 
-BWT+RANK+ZRLT+ANS:      22,804,114   22.80%     19.2         11.6
-BWT+RANK+ZRLT+FPAQ:     22,216,845   22.22%     23.8         18.1
-BWT+CM:                 20,789,105   20.79%     37.4         32.0
-BWT+PAQ:                20,837,513   20.84%     62.5         55.3
-TPAQ:                   20,796,201   20.80%    126.7        128.8
+BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     18.7         10.8
+BWT+RANK+ZRLT+Range:    22,804,128   22.80%     18.9         11.6 
+BWT+RANK+ZRLT+ANS:      22,804,114   22.80%     19.0         10.8
+BWT+RANK+ZRLT+FPAQ:     22,216,845   22.22%     23.3         16.5
+BWT+CM:                 20,789,105   20.79%     38.1         31.2
+BWT+PAQ:                20,837,513   20.84%     61.3         55.3
+TPAQ:                   20,796,201   20.80%    117.0        121.8
 }}}
 
 **Using stdin and stdout to create a sequence of piped codec invocations** 
