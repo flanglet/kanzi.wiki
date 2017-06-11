@@ -321,7 +321,7 @@ BWT+RANK+ZRLT+ANS:      52,061,115   24.56%     18.3         14.1
 BWT+RANK+ZRLT+FPAQ:     49,584,922   23.40%     21.7         20.1
 BWT+CM:                 46,505,288   21.94%     39.9         37.8
 BWT+PAQ:                46,514,028   21.95%     71.5         72.1
-TPAQ:                   42,463,928   20.04%    130.3        130.7
+TPAQ:                   42,463,928   20.04%    127.3        130.7
 }}}
 
 Results for compression of enwik8 (with block size set to 100 MB):
