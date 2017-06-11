@@ -249,7 +249,7 @@ Average of median 3 (of 5) tests used. All corpus files were processed sequentia
 
 The compression ratio is the size of the compressed file divided by the size of the original size.
 
-Max compression results for Silesia (block size is 50 MB). A compression followed by a decompression is performed for each file of the corpus, one by one. The total time is reported.
+Max compression results for Silesia (block size is 50 MB). Each file of the corpus is (de)compressed one by one. The total time is reported.
 
 {{{
 i7-2600 @3.40GHz, 16GB RAM, Windows 7
