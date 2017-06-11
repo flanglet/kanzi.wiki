@@ -351,9 +351,9 @@ BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     18.7         10.8
 BWT+RANK+ZRLT+Range:    22,804,128   22.80%     18.9         11.6 
 BWT+RANK+ZRLT+ANS:      22,804,114   22.80%     19.0         10.8
 BWT+RANK+ZRLT+FPAQ:     22,216,845   22.22%     23.3         16.5
-BWT+CM:                 20,789,105   20.79%     38.1         31.2
-BWT+PAQ:                20,837,513   20.84%     61.3         55.3
-TPAQ:                   20,796,201   20.80%    117.0        121.8
+BWT+CM:                 20,789,105   20.79%     37.8         30.9
+BWT+PAQ:                20,837,513   20.84%     60.7         54.7
+TPAQ:                   20,796,201   20.80%    114.0        116.0
 }}}
 
 **Using stdin and stdout to create a sequence of piped codec invocations** 
