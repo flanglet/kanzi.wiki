@@ -55,8 +55,8 @@ Encoding ...
 
 Encoding:          7064 ms
 Input size:        60008624
-Output size:       15422004
-Ratio:             0.256996
+Output size:       15438460
+Ratio:             0.257271
 Throughput (KB/s): 8295
 
 Kanzi.exe -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt+mtft+zrlt -entropy=fpaq
@@ -64,8 +64,8 @@ Encoding ...
 
 Encoding:          8901 ms
 Input size:        60008624
-Output size:       15422004
-Ratio:             0.256996
+Output size:       15438460
+Ratio:             0.257271
 Throughput (KB/s): 6583
 }}}
 
