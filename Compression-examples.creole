@@ -281,7 +281,7 @@ TPAQ:                   42,415,732   20.01%    335.3/264.2/193.2   329.9/262.7/1
 }}}
 
 {{{
-i7-7700K @4.20GHz, 32GB RAM, Ubuntu 17.04
+i7-7700K @4.20GHz, 32GB RAM, Ubuntu 16.04
 
 Java 1.8.0_121
                           Size      Ratio     Enc. (sec)   Dec. (sec)
