@@ -75,20 +75,20 @@ With raw BWT transform and CM codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.Kanzi -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          12169 ms
+Encoding:          12102 ms
 Input size:        60008624
-Output size:       13955380
-Ratio:             0.232556
-Throughput (KB/s): 4815
+Output size:       13944600
+Ratio:             0.232377
+Throughput (KB/s): 4842
 
 Kanzi.exe -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=cm
 Encoding ...
 
-Encoding:          18280 ms
+Encoding:          18530 ms
 Input size:        60008624
-Output size:       13955380
-Ratio:             0.232556
-Throughput (KB/s): 3205
+Output size:       13944600
+Ratio:             0.232377
+Throughput (KB/s): 3162
 }}}
 
 With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
@@ -97,19 +97,19 @@ With raw BWT transform and PAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.Kanzi -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4000000 -transform=bwt -entropy=paq
 Encoding ...
 
-Encoding:          23291 ms
+Encoding:          24074 ms
 Input size:        60008624
-Output size:       14006240
-Ratio:             0.233404
-Throughput (KB/s): 2516
+Output size:       14001380
+Ratio:             0.233323
+Throughput (KB/s): 2434
 
 Kanzi.exe -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=BWT -entropy=PAQ
 
-Encoding:          33189 ms
+Encoding:          33222 ms
 Input size:        60008624
-Output size:       14006240
-Ratio:             0.233404
-Throughput (KB/s): 1765
+Output size:       14001380
+Ratio:             0.233323
+Throughput (KB/s): 1763
 }}}
 
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
@@ -119,20 +119,21 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 java -cp kanzi.jar kanzi.app.Kanzi -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
 Encoding ...
 
-Encoding:          50634 ms
+Encoding:          53031 ms
 Input size:        60008624
-Output size:       11648256
-Ratio:             0.194110
-Throughput (KB/s): 1157
+Output size:       11640488
+Ratio:             0.193980
+Throughput (KB/s): 1105
 
 Kanzi.exe -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -block=4000000 -overwrite -transform=none -entropy=TPAQ
+
 Encoding ...
 
-Encoding:          66728 ms
+Encoding:          65019 ms
 Input size:        60008624
-Output size:       11648256
-Ratio:             0.194110
-Throughput (KB/s): 878
+Output size:       11640488
+Ratio:             0.193980
+Throughput (KB/s): 901
 }}}
 
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
@@ -262,9 +263,9 @@ BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     33.4         21.9
 BWT+RANK+ZRLT+ANS:      52,059,113   24.56%     33.8         21.8
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     33.3         23.7 
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     37.2         28.3
-BWT+CM:                 46,505,288   21.94%     53.0         45.9
-BWT+PAQ:                46,513,940   21.95%     93.0         86.5
-TPAQ:                   42,388,160   20.00%    173.0        182.3
+BWT+CM:                 46,485,004   21.93%     53.0         45.9
+BWT+PAQ:                46,510,864   21.95%     93.0         86.5
+TPAQ:                   42,385,656   20.00%    173.0        182.3
 
 Go 1.6/1.7rc1/1.8
                           Size      Ratio     Enc. (sec)            Dec. (sec)
@@ -275,9 +276,9 @@ BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     38.1/31.2/28.8      23.0/20.0/20
 BWT+RANK+ZRLT+ANS:      52,059,113   24.56%     39.2/31.2/30.4      23.0/19.9/20.2
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     38.5/30.3/30.0      24.6/21.4/22.6
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     49.0/38.9/40.3      36.4/31.6/32.2
-BWT+CM:                 46,505,288   21.94%     91.2/71.0/72.2      81.8/66.1/62.4
-BWT+PAQ:                46,513,940   21.95%    148.5/121.1/101.7   140.1/117.2/93.9
-TPAQ:                   42,388,160   20.00%    335.3/264.2/193.2   329.9/262.7/196.0
+BWT+CM:                 46,485,004   21.93%     91.2/71.0/72.2      81.8/66.1/62.4
+BWT+PAQ:                46,510,864   21.95%    148.5/121.1/101.7   140.1/117.2/93.9
+TPAQ:                   42,385,656   20.00%    335.3/264.2/193.2   329.9/262.7/196.0
 }}}
 
 {{{
@@ -292,9 +293,9 @@ BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     20.4         15.3
 BWT+RANK+ZRLT+ANS:      52,059,113   24.56%     20.9         15.1
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     20.4         16.2 
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     22.6         18.2
-BWT+CM:                 46,505,288   21.94%     31.8         28.2
-BWT+PAQ:                46,513,940   21.95%     56.7         54.7
-TPAQ:                   42,388,160   20.00%     95.9         97.8
+BWT+CM:                 46,485,004   21.93%     32.3         28.2
+BWT+PAQ:                46,510,864   21.95%     56.7         54.0
+TPAQ:                   42,385,656   20.00%     97.3         98.2
 
 g++ 6.2.0 
                           Size      Ratio     Enc. (sec)   Dec. (sec)
@@ -305,9 +306,9 @@ BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     13.2         13.2
 BWT+RANK+ZRLT+ANS:      52,059,113   24.56%     13.8         13.3
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     13.2         14.0 
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     16.2         16.9
-BWT+CM:                 46,505,288   21.94%     27.0         27.8
-BWT+PAQ:                46,513,940   21.95%     46.4         46.5
-TPAQ:                   42,388,160   20.00%     89.5         92.1
+BWT+CM:                 46,485,004   21.93%     27.3         28.7
+BWT+PAQ:                46,510,864   21.95%     46.6         46.5
+TPAQ:                   42,385,656   20.00%     89.8         92.5
 
 Go 1.8 (-gcflags="-l=5")
                           Size      Ratio     Enc. (sec)   Dec. (sec)
@@ -318,9 +319,9 @@ BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     17.8         14.1
 BWT+RANK+ZRLT+ANS:      52,059,113   24.56%     18.3         14.1
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     17.9         15.0 
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     21.8         20.1
-BWT+CM:                 46,505,288   21.94%     39.9         37.8
-BWT+PAQ:                46,513,940   21.95%     71.5         72.1
-TPAQ:                   42,388,160   20.00%    122.1        125.6
+BWT+CM:                 46,485,004   21.93%     39.8         38.5
+BWT+PAQ:                46,510,864   21.95%     71.5         72.5
+TPAQ:                   42,385,656   20.00%    124.9        127.1
 }}}
 
 Results for compression of enwik8 (with block size set to 100 MB):
@@ -337,9 +338,9 @@ BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     16.4         10.8
 BWT+RANK+ZRLT+ANS:      22,804,114   22.80%     17.1         10.9 
 BWT+RANK+ZRLT+Range:    22,803,915   22.80%     16.6         11.7 
 BWT+RANK+ZRLT+FPAQ:     22,131,945   22.13%     18.5         14.2
-BWT+CM:                 20,789,105   20.79%     26.6         22.1
-BWT+PAQ:                20,837,457   20.84%     44.9         42.2
-TPAQ:                   20,754,913   20.75%     89.8         92.2
+BWT+CM:                 20,791,377   20.79%     26.6         22.1
+BWT+PAQ:                20,836,009   20.84%     44.9         42.2
+TPAQ:                   20,758,653   20.76%     89.8         92.2
 
 Go 1.8 (-gcflags="-l=5")
                           Size      Ratio     Enc. (sec)   Dec. (sec)
@@ -350,9 +351,9 @@ BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     18.7         10.8
 BWT+RANK+ZRLT+ANS:      22,804,114   22.80%     19.0         10.8
 BWT+RANK+ZRLT+Range:    22,803,915   22.80%     18.9         11.6 
 BWT+RANK+ZRLT+FPAQ:     22,131,945   22.13%     23.3         16.5
-BWT+CM:                 20,789,105   20.79%     37.8         30.9
-BWT+PAQ:                20,837,457   20.84%     60.7         54.7
-TPAQ:                   20,754,913   20.75%    114.0        116.0
+BWT+CM:                 20,791,377   20.79%     37.8         30.9
+BWT+PAQ:                20,836,009   20.84%     60.7         54.7
+TPAQ:                   20,758,653   20.76%    114.0        116.0
 }}}
 
 **Using stdin and stdout to create a sequence of piped codec invocations** 
