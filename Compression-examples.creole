@@ -2,7 +2,7 @@
 
 **Testing the compressor**
 
-All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 and Go 1.7rc1.
+All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 and Go 1.8.
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Low compression ratio but very fast.
 
