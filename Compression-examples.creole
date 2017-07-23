@@ -295,7 +295,7 @@ BWT+RANK+ZRLT+Range:    52,058,587   24.56%     20.4         16.2
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     22.6         18.2
 BWT+CM:                 46,485,004   21.93%     32.3         28.2
 BWT+PAQ:                46,510,864   21.95%     56.7         54.0
-TPAQ:                   42,405,788   20.00%     96.9         98.2
+RLT+TEXT+TPAQ:          42,356,371   19.99%     88.2         90.1
 
 g++ 6.2.0 
                           Size      Ratio     Enc. (sec)   Dec. (sec)
@@ -308,7 +308,7 @@ BWT+RANK+ZRLT+Range:    52,058,587   24.56%     13.2         14.0
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     16.2         16.9
 BWT+CM:                 46,485,004   21.93%     27.3         28.7
 BWT+PAQ:                46,510,864   21.95%     46.6         46.5
-TPAQ:                   42,405,788   20.00%     90.0         93.0
+RLT+TEXT+TPAQ           42,356,371   19.99%     82.2         83.4
 
 Go 1.8 (-gcflags="-l=5")
                           Size      Ratio     Enc. (sec)   Dec. (sec)
@@ -321,7 +321,7 @@ BWT+RANK+ZRLT+Range:    52,058,587   24.56%     17.9         15.0
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     21.8         20.1
 BWT+CM:                 46,485,004   21.93%     39.8         38.5
 BWT+PAQ:                46,510,864   21.95%     71.5         72.5
-TPAQ:                   42,405,788   20.00%    124.9        127.1
+RLT+TEXT+TPAQ           42,356,371   19.99%    110.2        112.8
 }}}
 
 Results for compression of enwik8 (with block size set to 100 MB):
