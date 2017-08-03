@@ -144,15 +144,15 @@ To build the compressor code only, go to the root of the java hierarchy and run 
 
 == Block compressor ==
 
-How to use the block compressor/decompressor from the command line:
+How to use the block codec from the command line:
 
-To compress, use kanzi.app.BlockCompressor / BlockCompressor.go
+Java: java -cp kanzi.jar kanzi.app.Kanzi <+options>
+C++:  kanzi <+options>
+Go:   kanzi <+options> (or go run Kanzi.go BlockCompressor.go BlockDecompressor.go <+options>)
 
-To decompress, use kanzi.app.BlockDecompressor / BlockDecompressor.go
-
-or, for both, use the codec: kanzi.app.Kanzi / Kanzi.go
-
+Usage:
 {{{
+
 java -cp kanzi.jar kanzi.app.Kanzi --help
 
    -h, --help
