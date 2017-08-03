@@ -153,55 +153,60 @@ To decompress, use kanzi.app.BlockDecompressor / BlockDecompressor.go
 or, for both, use the codec: kanzi.app.Kanzi / Kanzi.go
 
 {{{
-java -cp kanzi.jar kanzi.app.Kanzi -compress -help
+java -cp kanzi.jar kanzi.app.Kanzi --help
 
--help                : display this message
--verbose=<level>     : set the verbosity level [1..4]
-                       0=silent, 1=default, 2=display block size (byte rounded)
-                       3=display timings, 4=display extra information
--overwrite           : overwrite the output file if it already exists
--input=<inputName>   : mandatory name of the input file to encode or 'stdin'
--output=<outputName> : optional name of the output file (defaults to <input.knz>) or 'none' or 'stdout'
--block=<size>        : size of the input blocks, multiple of 16, max 1 GB (transform dependent), min 1 KB, default 1 MB
--entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ|TPAQ|CM]
--transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT|ZRLT|MTFT|RANK|TIMESTAMP]
-                       EG: BWT+RANK or BWTS+MTFT (default is BWT+MTFT+ZRLT)
--checksum            : enable block checksum
--jobs=<jobs>         : number of concurrent jobs
+   -h, --help
+        display this message
 
-EG. java -cp kanzi.jar kanzi.app.Kanzi -compress-input=foo.txt -output=foo.knz-overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=3 -jobs=4
+   -v, --verbose=<level>
+        set the verbosity level [0..4]
+        0=silent, 1=default, 2=display block size (byte rounded)
+        3=display timings, 4=display extra information
+
+   -f, --force
+        overwrite the output file if it already exists
+
+   -i, --input=<inputName>
+        mandatory name of the input file or 'stdin'
+
+   -o, --output=<outputName>
+        optional name of the output file (defaults to <input.knz>) or 'none'
+        or 'stdout'
+
+   -b, --block=<size>
+        size of blocks, multiple of 16, max 1 GB, min 1 KB, default 1 MB
+
+   -l, --level=<compression>
+        set the compression level [0..5]
+        Providing this option forces entropy and transform.
+        0=None&None (store), 1=TEXT+LZ4&HUFFMAN, 2=BWT+RANK+ZRLT&RANGE
+        3=BWT+RANK+ZRLT&FPAQ, 4=BWT&CM, 5=RLT+TEXT&TPAQ
+
+   -e, --entropy=<codec>
+        entropy codec [None|Huffman|ANS|Range|PAQ|FPAQ|TPAQ|CM]
+       (default is Huffman)
+
+   -t, --transform=<codec>
+        transform [None|BWT|BWTS|SNAPPY|LZ4|RLT|ZRLT|MTFT|RANK|TEXT|TIMESTAMP]
+        EG: BWT+RANK or BWTS+MTFT (default is BWT+MTFT+ZRLT)
+
+   -x, --checksum
+        enable block checksum
+
+   -j, --jobs=<jobs>
+        number of concurrent jobs
 
 
-java -cp kanzi.jar kanzi.app.Kanzi -decompress -help
--help                : display this message
--verbose             : set the verbosity level [0..4]
-                       0=silent, 1=default, 2=display block size (byte rounded),
-                       3=display timings, 4=display extra information
--overwrite           : overwrite the output file if it already exists
--input=<inputName>   : mandatory name of the input file to decode
--output=<outputName> : optional name of the output file or 'none' for dry-run
--jobs=<jobs>         : number of concurrent jobs
+EG. Kanzi -c -i foo.txt -o none -b 4m -l 4 -v 3
 
-EG. java -cp kanzi.jar kanzi.app.Kanzi -decompress -input=foo.knz -overwrite -verbose=2 -jobs=2
-}}}
+EG. Kanzi -c -i foo.txt -o foo.knz -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -v 3 -j 4
 
-{{{
-Kanzi -compress -help
--help                : display this message
--verbose=<level>     : set the verbosity level [0..4]
-                       0=silent, 1=default, 2=display block size (byte rounded)
-                       3=display timings, 4=display extra information
--overwrite           : overwrite the output file if it already exists
--input=<inputName>   : mandatory name of the input file to encode or 'stdin'
--output=<outputName> : optional name of the output file (defaults to <input.knz>) or 'none' or 'stdout'
--block=<size>        : size of the input blocks, multiple of 16, max 1 GB (transform dependent), min 1 KB, default 1 MB
--entropy=<codec>     : entropy codec to use [None|Huffman*|ANS|Range|PAQ|FPAQ|TPAQ|CM]
--transform=<codec>   : transform to use [None|BWT*|BWTS|Snappy|LZ4|RLT|ZRLT|MTFT|RANK|TIMESTAMP]
-                       EG: BWT+RANK or RLT+BWTS+MTFT+ZRLT (default is BWT+MTFT+ZRLT)
--checksum            : enable block checksum
--jobs=<jobs>         : number of concurrent jobs
+EG. Kanzi --compress --input=foo.txt --output=foo.knz --force
+          --transform=BWT+MTFT+ZRLT --block=4m --entropy=FPAQ --verbose=3 --jobs=4
 
-EG. Kanzi -compress -input=foo.txt -output=foo.knz -overwrite -transform=BWT+MTFT+ZRLT -block=4m -entropy=FPAQ -verbose=2 -jobs=4
+EG. Kanzi -d -i foo.knz -f -v 2 -j 2
+
+EG. Kanzi --decompress --input=foo.knz --force --verbose=2 --jobs=2
 }}}
 
 The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 512MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
