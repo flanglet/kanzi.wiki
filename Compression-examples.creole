@@ -139,11 +139,11 @@ Throughput (KB/s): 901
 With Snappy transform and Huffman codec, checksum, verbose and block of 4 MB. Using the Go version. The verbose option shows the impact of each step for each block.
 {{{
 
-Kanzi.exe -compress -input=c:\temp\rt.jar -output=c:\temp\rt.knz -overwrite -block=4M -verbose=2 -checksum -entropy=huffman -transform=snappy
+Kanzi.exe --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force -block=4M --verbose=3 --checksum --entropy=huffman --transform=snappy
 Input file name set to 'c:\temp\rt.jar'
 Output file name set to 'c:\temp\rt.knz'
 Block size set to 4194304 bytes
-Verbosity set to 2
+Verbosity set to 3
 Overwrite set to true
 Checksum set to true
 Using SNAPPY transform (stage 1)
@@ -175,10 +175,10 @@ Throughput (KB/s): 72979
 
 Decode with verbose mode (Go 1.7beta1 then Java):
 {{{
-Kanzi.exe -decompress -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=3
+Kanzi.exe --decompress --input=c:\temp\rt.knz --output=c:\temp\rt.jar --force --verbose=3
 Input file name set to 'c:\temp\rt.knz'
 Output file name set to 'c:\temp\rt.jar'
-Verbosity set to 2
+Verbosity set to 3
 Overwrite set to true
 Using 1 job
 Decoding ...
@@ -208,10 +208,10 @@ Input size:        24286704
 Output size:       60008624
 Throughput (KB/s): 118149
 
-java -cp kanzi.jar kanzi.app.Kanzi -decompress -input=c:\temp\rt.knz -output=c:\temp\rt.jar -overwrite -verbose=2 
+java -cp kanzi.jar kanzi.app.Kanzi --decompress --input=c:\temp\rt.knz --output=c:\temp\rt.jar --force --verbose=3 
 Input file name set to 'c:\temp\rt.knz'
 Output file name set to 'c:\temp\rt.jar'
-Verbose set to true
+Verbose set to 3
 Overwrite set to true
 Using 1 job
 Decoding ...
@@ -261,7 +261,7 @@ LZ4:                   101,631,119   47.95%      3.8          2.5
 Snappy:                101,285,612   47.79%      3.6          2.5
 BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     33.4         21.9 
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     33.3         23.7 
-BWT+RANK+ZRLT+ANS:      51,781,225   24.43%     33.8         21.8
+BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     33.8         21.8
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     37.2         28.3
 BWT+CM:                 46,485,004   21.93%     53.0         45.9
 BWT+PAQ:                46,510,864   21.95%     93.0         86.5
@@ -274,7 +274,7 @@ LZ4:                   101,631,119   47.95%      2.5/2.3/1.9          2.5/2.3/2.
 Snappy:                101,285,612   47.79%      2.4/2.3/2.1          2.6/2.4/2.7   
 BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     38.1/31.2/28.8      23.0/20.0/20.0 
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     38.5/30.3/30.0      24.6/21.4/22.6
-BWT+RANK+ZRLT+ANS:      51,781,225   24.43%     39.2/31.2/30.4      23.0/19.9/20.2
+BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     39.2/31.2/30.4      23.0/19.9/20.2
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     49.0/38.9/40.3      36.4/31.6/32.2
 BWT+CM:                 46,485,004   21.93%     91.2/71.0/72.2      81.8/66.1/62.4
 BWT+PAQ:                46,510,864   21.95%    148.5/121.1/101.7   140.1/117.2/93.9
@@ -291,7 +291,7 @@ LZ4:                   101,631,119   47.95%      2.2          1.7
 Snappy:                101,285,612   47.79%      2.3          1.8
 BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     20.4         15.3 
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     20.4         16.2 
-BWT+RANK+ZRLT+ANS:      51,781,225   24.43%     20.9         15.1
+BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     20.9         15.1
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     22.6         18.2
 BWT+CM:                 46,485,004   21.93%     32.3         28.2
 BWT+PAQ:                46,510,864   21.95%     56.7         54.0
@@ -304,7 +304,7 @@ LZ4:                   101,631,119   47.95%      0.7          0.4
 Snappy:                101,285,612   47.79%      0.9          0.6
 BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     13.1         13.1 
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     13.2         13.9 
-BWT+RANK+ZRLT+ANS:      51,781,225   24.43%     13.2         13.3
+BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     13.2         13.3
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     16.1         16.9
 BWT+CM:                 46,485,004   21.93%     27.0         27.6
 BWT+PAQ:                46,510,864   21.95%     45.2         46.5
@@ -313,15 +313,15 @@ RLT+TEXT+TPAQ           42,356,371   19.99%     78.5         80.8
 Go 1.8
                           Size      Ratio     Enc. (sec)   Dec. (sec)
 Original:              211,938,580  100.00%
-LZ4:                   101,631,119   47.95%      1.3          0.7
-Snappy:                101,285,612   47.79%      1.5          0.6
+LZ4:                   101,631,119   47.95%      1.2          0.6
+Snappy:                101,285,612   47.79%      1.3          0.8
 BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     17.9         14.0 
 BWT+RANK+ZRLT+Range:    52,058,587   24.56%     18.0         14.9 
-BWT+RANK+ZRLT+ANS:      51,781,225   24.43%     18.2         14.2
+BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     18.2         14.2
 BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     21.8         20.1
-BWT+CM:                 46,485,004   21.93%     39.8         38.5
-BWT+PAQ:                46,510,864   21.95%     71.5         72.5
-RLT+TEXT+TPAQ           42,356,371   19.99%    110.2        112.8
+BWT+CM:                 46,485,004   21.93%     40.1         38.5
+BWT+PAQ:                46,510,864   21.95%     71.5         72.1
+RLT+TEXT+TPAQ           42,356,371   19.99%    110.0        112.0
 }}}
 
 Results for compression of enwik8 (with block size set to 100 MB):
@@ -334,9 +334,9 @@ Java 1.8.0_92
 Original:              100,000,000  100.00%
 LZ4:                    56,973,124   56.98%      0.9          0.5
 TEXT+LZ4                42,507,663   42.51%      2.1          1.3
-TEXT+LZ4+RANGE          37,366,260   37.37%      2.5          2.3
+TEXT+ANS1               33,913,477   33.91%      2.6          1.8
 BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     16.4         10.8
-BWT+RANK+ZRLT+ANS:      22,804,114   22.80%     17.1         10.9 
+BWT+RANK+ZRLT+ANS0:     22,804,114   22.80%     17.1         10.9 
 BWT+RANK+ZRLT+Range:    22,803,915   22.80%     16.6         11.7 
 BWT+RANK+ZRLT+FPAQ:     22,131,945   22.13%     18.5         14.2
 BWT+CM:                 20,791,377   20.79%     26.6         22.1
@@ -350,7 +350,7 @@ LZ4:                    56,973,124   56.98%      1.1          0.4
 TEXT+LZ4                42,507,663   42.51%      2.5          1.1
 TEXT+LZ4+RANGE          37,366,260   37.37%      3.0          2.0
 BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     18.7         10.8
-BWT+RANK+ZRLT+ANS:      22,804,114   22.80%     19.0         10.8
+BWT+RANK+ZRLT+ANS0:     22,804,114   22.80%     19.0         10.8
 BWT+RANK+ZRLT+Range:    22,803,915   22.80%     18.9         11.6 
 BWT+RANK+ZRLT+FPAQ:     22,131,945   22.13%     23.3         16.5
 BWT+CM:                 20,791,377   20.79%     37.8         30.9
