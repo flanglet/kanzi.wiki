@@ -129,6 +129,7 @@ jdeps kanzi.jar (filtered for external dependencies only)
 }}}
 
 Java 7 or higher is required. 
+C++11 is required for concurrency. Older versions build with concurrency disabled.
 In order to build the block compressor/decompressor, only the following packages are required:
    * kanzi
    * kanzi.app
@@ -148,7 +149,13 @@ How to use the block codec from the command line:
 
 Java: java -cp kanzi.jar kanzi.app.Kanzi <+options>
 C++:  kanzi <+options>
-Go:   kanzi <+options> (or go run Kanzi.go BlockCompressor.go BlockDecompressor.go <+options>)
+Go:   kanzi <+options> (or go run Kanzi.go BlockCompressor.go BlockDecompressor.go InfoPrinter.go <+options>)
+
+To compress, the easiest way is to just provide a block size and a compression level:
+kanzi -c -i <input> -o <output> -b 10m -l 3 -f 
+
+More fine grained options (such as transform and entropy codec) can be provided on the command line.
+kanzi -c -i <input> -o <output> -b 10m -e RANGE -t BWTS -f
 
 Usage:
 {{{
@@ -214,7 +221,7 @@ The Block compressor cuts the input file into chunks of 1 MB (or the size provid
 As a first step, it applies a transform (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes (byte transform). The supported transforms include Snappy, LZ4, BWT and BWTS. If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTFT). Usually, the BWT(s) and the selected GST are followed by a ZRLT (to remove the runs of 0). 
 Up to 4 transforms (input size = output size) or functions (input size != output size) can be provided at first stage. EG: BWT+RANK+ZRLT. 
 
-As a second step, it applies an entropy coder (to turn the block into a smaller number of bits).
+As a second step, entropy coding is performed (to turn the block into a smaller number of bits).
 
 Each step can be bypassed based on command line options. 
 
