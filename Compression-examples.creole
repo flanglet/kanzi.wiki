@@ -280,7 +280,7 @@ java version "1.7.0_55"
 Java(TM) SE Embedded Runtime Environment (build 1.7.0_55-b13, headless)
 Java HotSpot(TM) Embedded Server VM (build 24.55-b03, mixed mode)
 
-java -cp kanzi.jar kanzi.app.Kanzi -compress -input=rt.jar -output=rt.knz -overwrite -block=256k -transform=bwt+mtft+zrlt -entropy=huffman
+java -cp kanzi.jar kanzi.app.Kanzi -c --input=rt.jar --output=rt.knz -f --block=256k --transform=bwt+mtft+zrlt --entropy=huffman
 Encoding ...
 
 Encoding:          93522 ms
@@ -289,7 +289,7 @@ Output size:       18075957
 Ratio:             0.30122265
 Throughput (KB/s): 626
 
-java -cp kanzi.jar kanzi.app.Kanzi -decompress -input=rt.knz -output=rt.jar.bak -overwrite
+java -cp kanzi.jar kanzi.app.Kanzi -d --input=rt.knz --output=rt.jar.bak -f
 Decoding ...
 
 Decoding:          32688 ms
