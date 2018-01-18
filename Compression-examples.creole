@@ -119,7 +119,7 @@ Throughput (KB/s): 901
 
 **Silesia corpus compression tests**
 
-Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia)
+Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia) with Kanzi 1.2.
 
 Average of median 3 (of 5) tests used. All corpus files were processed sequentially. No checksum. Latest Kanzi version. 1 thread only.
 
