@@ -96,7 +96,7 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 
 {{{
 
-java -cp kanzi.jar kanzi.app.Kanzi -c-i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ
+java -cp kanzi.jar kanzi.app.Kanzi -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ
 Encoding ...
 
 Encoding:          53031 ms
