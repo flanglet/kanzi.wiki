@@ -28,7 +28,7 @@ Throughput (KB/s): 105589
 With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000 bytes
 
 {{{
-java -cp kanzi.jar kanzi.app.Kanzi -c-i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman
+java -cp kanzi.jar kanzi.app.Kanzi -c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman
 Encoding ...
 
 Encoding:          5934 ms
