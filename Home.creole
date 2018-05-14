@@ -92,7 +92,6 @@ jdeps kanzi.jar (filtered for external dependencies only)
 
 Java 7 or higher is required. 
 
-C++11 is required for concurrency. Older versions build with concurrency disabled.
 
 In order to build the block compressor/decompressor, only the following packages are required:
    * kanzi
