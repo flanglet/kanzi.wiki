@@ -19,9 +19,12 @@ kanzi
         * hash
         * sort
                       
-                      
+    
+
+
+                  
   * kanzi: top level including common classes and interfaces
-  * app contains applications (E.G. block compressor)
+  * app: contains applications (E.G. block compressor)
   * bitstream: utilities to manipulate a stream of data at the bit level
   * entropy: implementation of several common entropy codecs (process bits)
   * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZRLT, LZ4, Snappy
