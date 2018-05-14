@@ -36,10 +36,7 @@ kanzi
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Wavelet, Discrete Cosine, Walsh-Hadamard, Burrows-Wheeler
   * util: utility classes, suffix array algorithms, ...             
-  * util/color: color space mapping utilities (RGB and several YUV implementations)
   * util/hash: implementations of various hash functions ( MurMurHash, xxHash32, xxHash64, SipHash_2_4)
-  * util/image: utility classes to load images, compute image quality ratios
-  * util/sampling: implementation of several fast image resampling classes
   * util/sort: implementation of the most common sorting algorithms: QuickSort, Radix, MergeSort, BucketSort, etc...
            
 There are no static dependencies to other jar files but jna.jar can be provided in case video filters are implemented via JNI calls.
@@ -60,14 +57,6 @@ jdeps kanzi.jar (filtered for external dependencies only)
    kanzi.entropy (kanzi.jar)
       -> java.io
       -> java.lang
-   kanzi.filter (kanzi.jar)
-      -> java.lang
-      -> java.lang.reflect
-      -> java.util
-      -> java.util.concurrent
-   kanzi.filter.seam (kanzi.jar)
-      -> java.lang
-      -> java.util.concurrent
    kanzi.function (kanzi.jar)
       -> java.io
       -> java.lang
@@ -81,15 +70,6 @@ jdeps kanzi.jar (filtered for external dependencies only)
       -> java.util.concurrent
       -> java.util.concurrent.atomic
       -> java.util.concurrent.locks
-   kanzi.prediction (kanzi.jar)
-      -> java.io
-      -> java.lang
-      -> java.util
-      -> java.util.concurrent
-      -> java.util.concurrent.atomic
-      -> java.util.concurrent.locks
-   kanzi.quantization (kanzi.jar)
-      -> java.lang
    kanzi.test (kanzi.jar)
       -> java.awt
       -> java.awt.event
@@ -109,19 +89,7 @@ jdeps kanzi.jar (filtered for external dependencies only)
       -> java.lang.management
       -> java.nio.charset
       -> java.util
-   kanzi.util.color (kanzi.jar)
-      -> java.io
-      -> java.lang
    kanzi.util.hash (kanzi.jar)
-      -> java.lang
-   kanzi.util.image (kanzi.jar)
-      -> java.awt
-      -> java.awt.image
-      -> java.io
-      -> java.lang
-      -> java.lang.reflect
-      -> javax.imageio
-   kanzi.util.sampling (kanzi.jar)
       -> java.lang
    kanzi.util.sort (kanzi.jar)
       -> java.lang
