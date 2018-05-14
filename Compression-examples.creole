@@ -1,13 +1,88 @@
 = Block compression examples =
 
+** Options **
+
+{{{
+kanzi.exe -h
+
+Kanzi 1.4 (C) 2018,  Frederic Langlet
+
+
+   -h, --help
+        display this message
+
+   -v, --verbose=<level>
+        0=silent, 1=default, 2=display details, 3=display configuration,
+        4=display block size and timings, 5=display extra information
+        Verbosity is reduced to 1 when files are processed concurrently
+        Verbosity is silently reduced to 0 when the output is 'stdout'
+        (EG: The source is a directory and the number of jobs > 1).
+
+   -f, --force
+        overwrite the output file if it already exists
+
+   -i, --input=<inputName>
+        mandatory name of the input file or directory or 'stdin'
+        When the source is a directory, all files in it will be processed.
+        Provide \. at the end of the directory name to avoid recursion
+        (EG: myDir\. => no recursion)
+
+   -o, --output=<outputName>
+        optional name of the output file or directory (defaults to
+        <inputName.knz>) or 'none' or 'stdout'. 'stdout' is not valid
+        when the number of jobs is greater than 1.
+
+   -b, --block=<size>
+        size of blocks, multiple of 16 (default 1 MB, max 1 GB, min 1 KB).
+
+   -l, --level=<compression>
+        set the compression level [0..6]
+        Providing this option forces entropy and transform.
+        0=None&None (store), 1=TEXT+LZ4&HUFFMAN, 2=TEXT+ROLZ
+        3=BWT+RANK+ZRLT&ANS0, 4=BWT+RANK+ZRLT&FPAQ, 5=BWT&CM
+        6=X86+RLT+TEXT&TPAQ
+
+   -e, --entropy=<codec>
+        entropy codec [None|Huffman|ANS0|ANS1|Range|PAQ|FPAQ|TPAQ|CM]
+        (default is ANS0)
+
+   -t, --transform=<codec>
+        transform [None|BWT|BWTS|SNAPPY|LZ4|ROLZ|RLT|ZRLT|MTFT|RANK|TEXT|X86]
+        EG: BWT+RANK or BWTS+MTFT (default is BWT+RANK+ZRLT)
+
+   -x, --checksum
+        enable block checksum
+
+   -s, --skip
+        copy blocks with high entropy instead of compressing them.
+
+   -j, --jobs=<jobs>
+        maximum number of jobs the program may start concurrently
+        (default is 1, maximum is 32).
+
+
+EG. Kanzi -c -i foo.txt -o none -b 4m -l 4 -v 3
+
+EG. Kanzi -c -i foo.txt -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -v 3 -j 4
+
+EG. Kanzi --compress --input=foo.txt --output=foo.knz --force
+          --transform=BWT+MTFT+ZRLT --block=4m --entropy=FPAQ --verbose=3 --jobs
+=4
+
+EG. Kanzi -d -i foo.knz -f -v 2 -j 2
+
+EG. Kanzi --decompress --input=foo.knz --force --verbose=2 --jobs=2
+}}}
+
+
 **Testing the compressor**
 
-All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK8 and Go 1.8.
+All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK10 and Go 1.10.
 
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Low compression ratio but very fast.
 
 {{{
-java -cp kanzi.jar kanzi.app.Kanzi --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=8M --transform=lz4 --entropy=none
+java -jar kanzi.jar --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=8M --transform=lz4 --entropy=none --verbose=4
 Encoding ...
 
 Encoding:          569 ms
@@ -16,7 +91,7 @@ Output size:       28357153
 Ratio:             0.4725513
 Throughput (KB/s): 102991
 
-Kanzi.exe --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=8M --transform=lz4 --entropy=none
+Kanzi.exe --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=8M --transform=lz4 --entropy=none --verbose=4
 Encoding ...
 Encoding:          555 ms
 Input size:        60008624
@@ -28,7 +103,7 @@ Throughput (KB/s): 105589
 With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000 bytes
 
 {{{
-java -cp kanzi.jar kanzi.app.Kanzi -c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman
+java -jar kanzi.jar -c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman -v 4
 Encoding ...
 
 Encoding:          5934 ms
@@ -37,7 +112,7 @@ Output size:       16175512
 Ratio:             0.269553
 Throughput (KB/s): 9875
 
-Kanzi.exe -c-i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman
+Kanzi.exe -c-i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman -v 4
 
 Encoding ...
 
@@ -51,7 +126,7 @@ Throughput (KB/s): 8734
 With BWT+MTFT+ZRLT transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
 
 {{{
-java -cp kanzi.jar kanzi.app.Kanzi --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=4000000 --transform=bwt+mtft+zrlt --entropy=fpaq
+java -jar kanzi.jar --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=4000000 --transform=bwt+mtft+zrlt --entropy=fpaq --verbose=4
 Encoding ...
 
 Encoding:          7064 ms
@@ -60,7 +135,7 @@ Output size:       15426780
 Ratio:             0.257076
 Throughput (KB/s): 8295
 
-Kanzi.exe --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=4000000 --transform=bwt+mtft+zrlt --entropy=fpaq
+Kanzi.exe --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=4000000 --transform=bwt+mtft+zrlt --entropy=fpaq --verbose=4
 Encoding ...
 
 Encoding:          8901 ms
@@ -73,7 +148,7 @@ Throughput (KB/s): 6583
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
 
 {{{
-java -cp kanzi.jar kanzi.app.Kanzi -c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -l 4
+java -jar kanzi.jar -c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -l 4 -v 4
 Encoding ...
 
 Encoding:          12102 ms
@@ -82,7 +157,7 @@ Output size:       13944600
 Ratio:             0.232377
 Throughput (KB/s): 4842
 
-Kanzi.exe -compress -input=c:\temp\rt.jar-c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -l 4
+Kanzi.exe -compress -input=c:\temp\rt.jar-c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -l 4 -v 4
 Encoding ...
 
 Encoding:          18530 ms
@@ -95,182 +170,38 @@ Throughput (KB/s): 3162
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 
 {{{
+Java:
 
-java -cp kanzi.jar kanzi.app.Kanzi -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ
-Encoding ...
+java -jar kanzi.jar -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ -v 4
 
-Encoding:          53031 ms
-Input size:        60008624
-Output size:       11640488
-Ratio:             0.193980
-Throughput (KB/s): 1105
+Kanzi 1.4 (C) 2018,  Frederic Langlet
 
-Kanzi.exe -c-i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ
+1 file to compress
 
-Encoding ...
+Encoding c:\temp\rt.jar: 60008624 => 11789293 bytes in 46584 ms
 
-Encoding:          65019 ms
-Input size:        60008624
-Output size:       11640488
-Ratio:             0.193980
-Throughput (KB/s): 901
-}}}
+Go:
 
+Kanzi.exe -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ -v 4
 
-**Silesia corpus compression tests**
+Kanzi 1.4 (C) 2018,  Frederic Langlet
 
-Compression results for the Silesia Corpus (http://sun.aei.polsl.pl/~sdeor/index.php?page=silesia) with Kanzi 1.2.
+1 file to compress
 
-Average of median 3 (of 5) tests used. All corpus files were processed sequentially. No checksum. Latest Kanzi version. 1 thread only.
+Encoding c:\temp\rt.jar: 60008624 => 11789293 bytes in 52421 ms
 
-The compression ratio is the size of the compressed file divided by the size of the original size.
+C++:
 
-Max compression results for Silesia (block size is 50 MB). Each file of the corpus is (de)compressed one by one. The total time is reported.
+Kanzi.exe -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ
 
-{{{
-i7-2600 @3.40GHz, 16GB RAM, Windows 7
+Kanzi 1.4 (C) 2018,  Frederic Langlet
 
-Java 1.8.0_92
-                          Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:              211,938,580  100.00%
-LZ4:                   101,631,119   47.95%      3.8          2.5
-Snappy:                101,285,612   47.79%      3.6          2.5
-BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     33.4         21.9 
-BWT+RANK+ZRLT+Range:    52,058,587   24.56%     33.3         23.7 
-BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     33.8         21.8
-BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     37.2         28.3
-BWT+CM:                 46,485,004   21.93%     53.0         45.9
-BWT+PAQ:                46,510,864   21.95%     93.0         86.5
-RLT+TEXT+TPAQ:          42,356,371   19.99%    154.7        155.3
+1 file to compress
 
-Go 1.8
-                          Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:              211,938,580  100.00%
-LZ4:                   101,631,119   47.95%      1.9          2.5    
-Snappy:                101,285,612   47.79%      2.1          2.7   
-BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     28.8         20.0 
-BWT+RANK+ZRLT+Range:    52,058,587   24.56%     30.0         22.6
-BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     30.4         20.2
-BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     40.3         32.2
-BWT+CM:                 46,485,004   21.93%     72.2         62.4
-BWT+PAQ:                46,510,864   21.95%    101.7         93.9
-RLT+TEXT+TPAQ:          42,356,371   19.99% 
-}}}
-
-{{{
-i7-7700K @4.20GHz, 32GB RAM, Ubuntu 16.04
-
-Java 1.8.0_121
-                          Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:              211,938,580  100.00%
-LZ4:                   101,631,119   47.95%      2.2          1.7
-Snappy:                101,285,612   47.79%      2.3          1.8
-TEXT+ANS1:              90,842,851   42.86%      5.0          5.3
-TEXT+LZ4+ANS0:          81,369,758   38.39%      4.9          3.5
-BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     20.7         15.1 
-BWT+RANK+ZRLT+Range:    52,058,587   24.56%     20.5         16.0 
-BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     20.6         15.3
-BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     22.9         18.4
-BWT+CM:                 46,485,004   21.93%     32.8         28.1
-BWT+PAQ:                46,510,864   21.95%     56.5         52.8
-RLT+TEXT+TPAQ:          42,356,371   19.99%     89.0         89.8
-
-g++ 6.2.0 
-                          Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:              211,938,580  100.00%
-LZ4:                   101,631,119   47.95%      0.7          0.4
-Snappy:                101,285,612   47.79%      0.9          0.6
-TEXT+ANS1:              90,842,851   42.86%      2.5          3.2
-TEXT+LZ4+ANS0:          81,369,758   38.39%      2.5          1.5
-BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     13.1         13.1 
-BWT+RANK+ZRLT+Range:    52,058,587   24.56%     13.2         13.9 
-BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     13.2         13.3
-BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     16.1         16.9
-BWT+CM:                 46,485,004   21.93%     27.0         27.6
-BWT+PAQ:                46,510,864   21.95%     45.2         46.5
-RLT+TEXT+TPAQ           42,356,371   19.99%     78.5         80.8
-
-Go 1.8
-                          Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:              211,938,580  100.00%
-LZ4:                   101,631,119   47.95%      1.2          0.6
-Snappy:                101,285,612   47.79%      1.3          0.8
-TEXT+ANS1:              90,842,851   42.86%      4.1          3.8
-TEXT+LZ4+ANS0:          81,369,758   38.39%      3.9          2.1
-BWT+RANK+ZRLT+Huffman:  52,352,711   24.70%     17.9         14.0 
-BWT+RANK+ZRLT+Range:    52,058,587   24.56%     18.0         14.9 
-BWT+RANK+ZRLT+ANS0:     51,781,225   24.43%     18.2         14.2
-BWT+RANK+ZRLT+FPAQ:     49,483,430   23.35%     21.8         20.1
-BWT+CM:                 46,485,004   21.93%     40.1         38.5
-BWT+PAQ:                46,510,864   21.95%     71.5         72.1
-RLT+TEXT+TPAQ           42,356,371   19.99%    110.0        112.0
-}}}
-
-Results for compression of enwik8 (with block size set to 100 MB):
-
-{{{
-i7-2600 @3.40GHz, 16GB RAM, Windows 7
-
-Java 1.8.0_92
-                          Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:              100,000,000  100.00%
-LZ4:                    56,973,124   56.98%      0.9          0.5
-TEXT+LZ4                42,507,663   42.51%      2.1          1.3
-TEXT+ANS1               33,913,477   33.91%      2.6          1.8
-BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     16.4         10.8
-BWT+RANK+ZRLT+Range:    22,803,810   22.80%     16.6         11.7 
-BWT+RANK+ZRLT+ANS0:     22,744,808   22.74%     17.1         10.9 
-BWT+RANK+ZRLT+FPAQ:     22,131,945   22.13%     18.5         14.2
-BWT+CM:                 20,791,377   20.79%     26.6         22.1
-RLT+TPAQ:               20,748,277   20.75%     90.1         92.4
-RLT+TEXT+TPAQ           19,936,705   19.94%     62.0         62.9
-
-Go 1.8
-                          Size      Ratio     Enc. (sec)   Dec. (sec)
-Original:              100,000,000  100.00%
-LZ4:                    56,973,124   56.98%      1.1          0.4
-TEXT+LZ4                42,507,663   42.51%      2.5          1.1
-TEXT+ANS1               33,913,477   33.91%      2.7          2.2
-BWT+RANK+ZRLT+Huffman:  22,979,269   22.98%     18.7         10.8
-BWT+RANK+ZRLT+Range:    22,803,810   22.80%     18.9         11.6 
-BWT+RANK+ZRLT+ANS0:     22,744,808   22.74%     19.0         10.8
-BWT+RANK+ZRLT+FPAQ:     22,131,945   22.13%     23.3         16.5
-BWT+CM:                 20,791,377   20.79%     37.8         30.9
-RLT+TPAQ:               20,748,277   20.75%    113.5        116.4
-RLT+TEXT+TPAQ           19,936,705   19.94%     75.6         79.1   
+Encoding c:\temp\rt.jar: 60008624 => 11789293 bytes in 41045 ms
 
 }}}
 
-**Using stdin and stdout to create a sequence of piped codec invocations** 
-
-In the example below, we run a round-trip BWT forward/reverse and display the results on screen (notice that verbosity is set to 0 automatically when the output is 'stdout'). 
-
-{{{
-type hosts.txt | java -cp kanzi.jar kanzi.app.Kanzi --compress --input=stdin --output=stdout --transform=bwt --entropy=none | java -cp kanzi.jar kanzi.app.Kanzi --decompress --input=stdin --output=stdout 
-
-type hosts.txt | Kanzi.exe -compress --input=stdin --output=stdout --transform=bwt --entropy=none | Kanzi.exe --decompress --input=stdin --output=stdout 
-}}}
-
-A round-trip using Java for compression and Go for decompression (Windows):
-
-{{{
-type book1 | java -cp kanzi.jar kanzi.app.Kanzi --compress --input=stdin --output=stdout --transform=bwt --entropy=huffman| Kanzi.exe --decompress --input=stdin --output=stdout
-}}}
-
-Extracting a zip file and encoding with Kanzi (Linux):
-
-{{{
-unzip -p bib.zip | kanzi --compress --input=stdin --output=/tmp/bib.knz --entropy=fpaq
-
-Kanzi 1.0 (C) 2017,  Frederic Langlet
-Encoding ...
-
-Encoding:          10 ms
-Input size:        66720
-Output size:       17543
-Ratio:             0.262935
-Throughput (KB/s): 5962
-}}}
 
 **Compression running on the BeagleBone Black**
 
@@ -280,7 +211,7 @@ java version "1.7.0_55"
 Java(TM) SE Embedded Runtime Environment (build 1.7.0_55-b13, headless)
 Java HotSpot(TM) Embedded Server VM (build 24.55-b03, mixed mode)
 
-java -cp kanzi.jar kanzi.app.Kanzi -c --input=rt.jar --output=rt.knz -f --block=256k --transform=bwt+mtft+zrlt --entropy=huffman
+java -jar kanzi.jar -c --input=rt.jar --output=rt.knz -f --block=256k --transform=bwt+mtft+zrlt --entropy=huffman
 Encoding ...
 
 Encoding:          93522 ms
@@ -289,7 +220,7 @@ Output size:       18075957
 Ratio:             0.30122265
 Throughput (KB/s): 626
 
-java -cp kanzi.jar kanzi.app.Kanzi -d --input=rt.knz --output=rt.jar.bak -f
+java -jar kanzi.jar -d --input=rt.knz --output=rt.jar.bak -f
 Decoding ...
 
 Decoding:          32688 ms
