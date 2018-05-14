@@ -21,7 +21,7 @@ kanzi
                       
     
 
-
+Description:
                   
   * kanzi: top level including common classes and interfaces
   * app: contains applications (E.G. block compressor)
