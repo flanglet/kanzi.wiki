@@ -93,21 +93,6 @@ jdeps kanzi.jar (filtered for external dependencies only)
 Java 7 or higher is required. 
 
 
-In order to build the block compressor/decompressor, only the following packages are required:
-   * kanzi
-   * kanzi.app
-   * kanzi.bitstream           
-   * kanzi.entropy
-   * kanzi.function
-   * kanzi.entropy
-   * kanzi.util
-   * kanzi.util.sort
-
-In Java, to build the compressor code only, go to the root of the java hierarchy and run ant. The build.xml file contains a target to build a jar file with all the required the block codec related classes.
-
-In other implementations, only the compressor/decompressor is built.
-
-
 == Block compressor ==
 
 
