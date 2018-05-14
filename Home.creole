@@ -11,16 +11,12 @@ kanzi
     * app
     * bitstream
     * entropy
-    * filter
-        * seam
     * function
-        * wavelet
     * io
     * test
     * transform
     * util
-        * color
-        * sampling
+        * hash
         * sort
                       
                       
@@ -28,10 +24,7 @@ kanzi
   * app contains applications (E.G. block compressor)
   * bitstream: utilities to manipulate a stream of data at the bit level
   * entropy: implementation of several common entropy codecs (process bits)
-  * filter: pre/post processing filter on image data
-  * filter/seam: a filter that allows context based image resizing
   * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZRLT, LZ4, Snappy
-  * function/wavelet: utility functions for Wavelet transforms
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Wavelet, Discrete Cosine, Walsh-Hadamard, Burrows-Wheeler
@@ -61,8 +54,6 @@ jdeps kanzi.jar (filtered for external dependencies only)
       -> java.io
       -> java.lang
       -> java.util
-   kanzi.function.wavelet (kanzi.jar)
-      -> java.lang
    kanzi.io (kanzi.jar)
       -> java.io
       -> java.lang
