@@ -43,7 +43,7 @@ Kanzi 1.4 (C) 2018,  Frederic Langlet
         6=X86+RLT+TEXT&TPAQ
 
    -e, --entropy=<codec>
-        entropy codec [None|Huffman|ANS0|ANS1|Range|PAQ|FPAQ|TPAQ|CM]
+        entropy codec [None|Huffman|ANS0|ANS1|Range|FPAQ|TPAQ|CM]
         (default is ANS0)
 
    -t, --transform=<codec>
