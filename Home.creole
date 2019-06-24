@@ -16,8 +16,8 @@ kanzi
     * test
     * transform
     * util
-        * hash
-        * sort
+    * util/hash
+    * util/sort
                       
     
 
@@ -30,9 +30,9 @@ Description:
   * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZRLT, LZ4, Snappy
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
-  * transform: implementation of common functions (input and output sizes are identical) such as Wavelet, Discrete Cosine, Walsh-Hadamard, Burrows-Wheeler
-  * util: utility classes, suffix array algorithms, ...             
-  * util/hash: implementations of various hash functions ( MurMurHash, xxHash32, xxHash64, SipHash_2_4)
+  * transform: implementation of common functions (input and output sizes are identical) such as Burrows-Wheeler, SortByRank
+  * util: utility classes             
+  * util/hash: implementations of various hash functions (MurMurHash, xxHash32, xxHash64, SipHash_2_4)
   * util/sort: implementation of the most common sorting algorithms: QuickSort, Radix, MergeSort, BucketSort, etc...
            
 There are no static dependencies to other jar files but jna.jar can be provided in case video filters are implemented via JNI calls.
