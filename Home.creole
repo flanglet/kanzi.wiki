@@ -3,7 +3,7 @@
 This project offers Java code for manipulation and compression of data and images.
 Kanzi contains the most versatile all-purpose data compressor for Java (and the fastest block compressor in Java).
 
-Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ, Asymmetric Numeral System, Context Model), color model transforms, resampling, wavelet, DCT, Hadamard transform, bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
+Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ, Asymmetric Numeral System, Context Model), bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
 
 == Package hierarchy ==
 
@@ -27,7 +27,7 @@ Description:
   * app: contains applications (E.G. block compressor)
   * bitstream: utilities to manipulate a stream of data at the bit level
   * entropy: implementation of several common entropy codecs (process bits)
-  * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZRLT, LZ4, Snappy
+  * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZRLT, LZ4
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Burrows-Wheeler, SortByRank
