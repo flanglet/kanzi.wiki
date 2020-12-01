@@ -1,9 +1,9 @@
 = Overview=
 
-This project offers Java code for manipulation and compression of data and images.
+This project offers Java code for manipulation and lossless compression of data.
 Kanzi contains the most versatile all-purpose data compressor for Java (and the fastest block compressor in Java).
 
-Other utilities include lossless compression codecs (Huffman, Range, LZ4, Snappy, PAQ, Asymmetric Numeral System, Context Model), bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
+Other utilities include lossless compression codecs (Huffman, Range, LZ, ROLZ, PAQ, Asymmetric Numeral System, Context Model), bit stream manipulation, Burrows-Wheeler (BWT) and the bijective version BWTS, Move-To-Front transform, run length coding, etc ...
 
 == Package hierarchy ==
 
@@ -27,7 +27,7 @@ Description:
   * app: contains applications (E.G. block compressor)
   * bitstream: utilities to manipulate a stream of data at the bit level
   * entropy: implementation of several common entropy codecs (process bits)
-  * function: implementation of common functions (input and output sizes differ but process only bytes): RLT, ZRLT, LZ4
+  * function: implementation of common functions (input and output sizes differ but process only bytes)
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Burrows-Wheeler, SortByRank
@@ -35,7 +35,7 @@ Description:
   * util/hash: implementations of various hash functions (MurMurHash, xxHash32, xxHash64, SipHash_2_4)
   * util/sort: implementation of the most common sorting algorithms: QuickSort, Radix, MergeSort, BucketSort, etc...
            
-There are no static dependencies to other jar files but jna.jar can be provided in case video filters are implemented via JNI calls.
+There are no static dependencies to other jar files.
 {{{
 jdeps kanzi.jar (filtered for external dependencies only)
 
@@ -99,13 +99,17 @@ Java 7 or higher is required.
 Usage:
 {{{
 java jar kanzi.jar --help
+Kanzi 1.8 (C) 2020,  Frederic Langlet
 
-Kanzi 1.4 (C) 2018,  Frederic Langlet
+
+Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
+         Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
 
    -h, --help
         display this message
 
    -v, --verbose=<level>
+        set the verbosity level [0..5]
         0=silent, 1=default, 2=display details, 3=display configuration,
         4=display block size and timings, 5=display extra information
         Verbosity is reduced to 1 when files are processed concurrently
@@ -118,30 +122,29 @@ Kanzi 1.4 (C) 2018,  Frederic Langlet
    -i, --input=<inputName>
         mandatory name of the input file or directory or 'stdin'
         When the source is a directory, all files in it will be processed.
-        Provide \. at the end of the directory name to avoid recursion
+        Provide \. at the end of the directory name to avoid recursion.
         (EG: myDir\. => no recursion)
 
    -o, --output=<outputName>
-        optional name of the output file or directory (defaults to
-        <inputName.knz>) or 'none' or 'stdout'. 'stdout' is not valid
-        when the number of jobs is greater than 1.
+        optional name of the output file or 'none' or 'stdout'.
 
    -b, --block=<size>
         size of blocks, multiple of 16 (default 1 MB, max 1 GB, min 1 KB).
 
    -l, --level=<compression>
-        set the compression level [0..6]
+        set the compression level [0..8]
         Providing this option forces entropy and transform.
-        0=None&None (store), 1=TEXT+LZ4&HUFFMAN, 2=TEXT+ROLZ
-        3=BWT+RANK+ZRLT&ANS0, 4=BWT+RANK+ZRLT&FPAQ, 5=BWT&CM
-        6=X86+RLT+TEXT&TPAQ
+        0=None&None (store), 1=TEXT+LZ&HUFFMAN, 2=TEXT+FSD+ROLZ
+        3=TEXT+FSD+ROLZX, 4=TEXT+BWT+RANK+ZRLT&ANS0, 5=TEXT+BWT+SRT+ZRLT&FPAQ
+        6=LZP+TEXT+BWT&CM, 7=X86+RLT+TEXT&TPAQ, 8=X86+RLT+TEXT&TPAQX
 
    -e, --entropy=<codec>
-        entropy codec [None|Huffman|ANS0|ANS1|Range|PAQ|FPAQ|TPAQ|CM]
+        entropy codec [None|Huffman|ANS0|ANS1|Range|FPAQ|TPAQ|TPAQX|CM]
         (default is ANS0)
 
    -t, --transform=<codec>
-        transform [None|BWT|BWTS|SNAPPY|LZ4|ROLZ|RLT|ZRLT|MTFT|RANK|TEXT|X86]
+        transform [None|BWT|BWTS|LZ|LZP|ROLZ|ROLZX|RLT|ZRLT]
+                  [MTFT|RANK|SRT|TEXT|X86]
         EG: BWT+RANK or BWTS+MTFT (default is BWT+RANK+ZRLT)
 
    -x, --checksum
@@ -152,26 +155,25 @@ Kanzi 1.4 (C) 2018,  Frederic Langlet
 
    -j, --jobs=<jobs>
         maximum number of jobs the program may start concurrently
-        (default is 1, maximum is 32).
+        (default is 1, maximum is 64).
 
 
-EG. Kanzi -c -i foo.txt -o none -b 4m -l 4 -v 3
+EG. java -jar kanzi.jar -c -i foo.txt -o none -b 4m -l 4 -v 3
 
-EG. Kanzi -c -i foo.txt -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -v 3 -j 4
+EG. java -jar kanzi.jar -c -i foo.txt -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -v 3 -j 4
 
-EG. Kanzi --compress --input=foo.txt --output=foo.knz --force
-          --transform=BWT+MTFT+ZRLT --block=4m --entropy=FPAQ --verbose=3 --jobs
-=4
+EG. java -jar kanzi.jar --compress --input=foo.txt --output=foo.knz --block=4m --force
+          --transform=BWT+MTFT+ZRLT --entropy=FPAQ --verbose=3 --jobs=4
 
-EG. Kanzi -d -i foo.knz -f -v 2 -j 2
+EG. java -jar kanzi.jar -d -i foo.knz -f -v 2 -j 2
 
-EG. Kanzi --decompress --input=foo.knz --force --verbose=2 --jobs=2
+EG. java -jar kanzi.jar --decompress --input=foo.knz --force --verbose=2 --jobs=2
 
 }}}
 
 The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 512MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
 
-As a first step, it applies a transform (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes (byte transform). The supported transforms include Snappy, LZ4, BWT and BWTS. If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTFT). Usually, the BWT(s) and the selected GST are followed by a ZRLT (to remove the runs of 0). 
+As a first step, it applies a transform (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes (byte transform). If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTFT). Usually, the BWT(s) and the selected GST are followed by a ZRLT (to remove the runs of 0). 
 Up to 4 transforms (input size = output size) or functions (input size != output size) can be provided at first stage. EG: BWT+RANK+ZRLT. 
 
 As a second step, entropy coding is performed (to turn the block into a smaller number of bits).
@@ -180,7 +182,7 @@ Each step can be bypassed based on command line options.
 
 The decompressor extracts all necessary information from the header of the bitstream (input file) such as entropy type, transform type, block size, checksum enabled/disabled, etc... before applying appropriate entropy decoder followed by the inverse transform for each block. Optionally, a checksum is computed and checked against the one stored in the bitstream (based on original data).
 
-The 2 step process allows either very fast compression/decompression (Snappy/LZ4+no entropy or Snappy/LZ4+Huffman) or high compression ratio (BWT(S) + CM or PAQ or TPAQ + block size > 1MB). 
+The 2 step process allows either very fast compression/decompression (LZ+no entropy or LZ+Huffman) or high compression ratio (BWT(S) + CM or PAQ or TPAQ + block size > 1MB). 
 
 === Available transforms ===
 
@@ -246,10 +248,6 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 https://github.com/flanglet/kanzi/wiki/BWT-Block-Codec
 
-**Performance of the Snappy and LZ4 codecs in Kanzi**
-
-https://github.com/flanglet/kanzi/wiki/Performance-of-Snappy-and-LZ4-Codecs
-
 **Stream and block header formats**
 {{{
 Stream Header (12 bytes)
@@ -280,7 +278,3 @@ Block Header (1 to 8 bytes)
 == Compression examples and results ==
 
 See here: https://github.com/flanglet/kanzi/wiki/Compression-examples
-
-== Video filter examples ==
-
-See here: https://github.com/flanglet/kanzi/wiki/Video-Examples
