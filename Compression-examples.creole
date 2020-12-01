@@ -138,8 +138,6 @@ Throughput (KB/s): 9206
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 
 {{{
-Java:
-
 java -jar kanzi.jar -c -i e:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ -v 2
 Encoding e:\temp\rt.jar ...
 
