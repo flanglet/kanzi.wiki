@@ -182,7 +182,55 @@ The decompressor extracts all necessary information from the header of the bitst
 
 The 2 step process allows either very fast compression/decompression (Snappy/LZ4+no entropy or Snappy/LZ4+Huffman) or high compression ratio (BWT(S) + CM or PAQ or TPAQ + block size > 1MB). 
 
-**Entropy codecs**
+=== Available transforms ===
+
+
+* BWT: Burrows Wheeler Transform (https://en.wikipedia.org/wiki/Burrows-Wheeler_transform)
+     is a transform that reorders symbols in a (reversible) way that is more amenable to entropy coding.
+     This implemenation uses a linear time foward transform and parallel inverse tranform.
+   
+* BWTS: Burrows Wheeler Transform by Scott is a bijective variant of the BWT (slower).
+
+* LZ: Lempel Ziv (https://en.wikipedia.org/wiki/LZ77_and_LZ78). An implementation of the dictionary based
+    LZ77 transform that removes redundancy in the data.
+    
+* RLT: Run Length Transform (https://en.wikipedia.org/wiki/Run-length_encoding). A simple
+     transform that replaces runs of similar symbols with a compact representation.
+    
+* ZRLT: Zero Run Length Transform. Similar to RLT but only processes runs of 0. Usually used
+      post BWT.
+      
+* MTFT: Move-To-Front Transform (https://en.wikipedia.org/wiki/Move-to-front_transform). A transform
+      that reduces entropy by assigning shorter symbols to recent data (works like a LRU cache).
+      Usually used post BWT.
+      
+* RANK: Rank Transform: A transform that that reduces entropy by assigning shorter symbols based on
+      symbol frequency ranks. Usually used post BWT.
+      
+* X86: A transform that reduces the entropy of executable files by replacing relative jump addresses
+     with absolute ones.
+     
+* TEXT: A text transform that uses a dictionary to replace common words with their index.
+
+* ROLZ: Reduced Offset Lempel Ziv. An implementation of LZ that replaces match offsets with indexes
+      of match offsets. It yields a more compact output at the cost of an extra indirection (hence 
+      slower decoding speeds).
+      
+* ROLZX: Extended ROLZ with more match searches and a more compact encoding.
+
+* SRT: Sorted Rank Transform: A transform that that reduces entropy by assigning shorter symbols based on
+     symbol frequency ranks. Usually used post BWT.
+
+* LZP: Lempel Ziv Prediction can be described as an LZ implementation with only one possible match (hence 
+     the offset is not even emitted). It is pretty weak (but fast) and usually used prior to a BWT to remove
+     some redundancy and speed up coding.
+
+* FSD: Fixed Shift Delta is a fast transform that removes redundancy in correlated channels in some multimedia 
+     files (EG. wav, pnm).
+
+
+
+=== Entropy codecs ===
 
 Several entropy codecs have been implemented (sorted by increasing compression):
 
