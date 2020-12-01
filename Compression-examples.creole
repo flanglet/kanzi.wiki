@@ -84,89 +84,55 @@ All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JD
 With LZ4 transform,no entropy, no checksum and block of 8 MB. Low compression ratio but very fast.
 
 {{{
-java -jar kanzi.jar --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=8M --transform=lz4 --entropy=none --verbose=4
-Encoding ...
+java -jar kanzi.jar --compress --input=e:\temp\rt.jar --output=e:\temp\rt.knz --force --block=8M --transform=lz --entropy=none --verbose=2
 
-Encoding:          569 ms
-Input size:        60008624
-Output size:       28357153
-Ratio:             0.4725513
-Throughput (KB/s): 102991
+Encoding e:\temp\rt.jar ...
 
-Kanzi.exe --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=8M --transform=lz4 --entropy=none --verbose=4
-Encoding ...
-Encoding:          555 ms
+Encoding:          987 ms
 Input size:        60008624
-Output size:       28357153
-Ratio:             0.472551
-Throughput (KB/s): 105589
+Output size:       24546146
+Compression ratio: 0.409044
+Throughput (KB/s): 59374
 }}}
 
 With BWT+MTFT+ZRLT transform and Huffman codec, no checksum and block of 4000000 bytes
 
 {{{
-java -jar kanzi.jar -c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman -v 4
-Encoding ...
+java -jar kanzi.jar -c -i e:\temp\rt.jar -o e:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman -v 2
+Encoding e:\temp\rt.jar
 
-Encoding:          5934 ms
+Encoding:          6544 ms
 Input size:        60008624
-Output size:       16175512
-Ratio:             0.269553
-Throughput (KB/s): 9875
+Output size:       16092369
+Compression ratio: 0.268168
+Throughput (KB/s): 8955
 
-Kanzi.exe -c-i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -t bwt+mtft+zrlt -e huffman -v 4
-
-Encoding ...
-
-Encoding:          6709 ms
-Input size:        60008624
-Output size:       16175512
-Ratio:             0.269553
-Throughput (KB/s): 8734
 }}}
 
 With BWT+MTFT+ZRLT transform and FPAQ codec, no checksum and block of 4000000 bytes. A bit slower but better compression ratio.
 
 {{{
-java -jar kanzi.jar --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=4000000 --transform=bwt+mtft+zrlt --entropy=fpaq --verbose=4
-Encoding ...
+java -jar kanzi.jar --compress --input=e:\temp\rt.jar --output=e:\temp\rt.knz --force --block=4000000 --transform=bwt+mtft+zrlt --entropy=fpaq --verbose=2
+Encoding e:\temp\rt.jar ...
 
-Encoding:          7064 ms
+Encoding:          7457 ms
 Input size:        60008624
-Output size:       15426780
-Ratio:             0.257076
-Throughput (KB/s): 8295
-
-Kanzi.exe --compress --input=c:\temp\rt.jar --output=c:\temp\rt.knz --force --block=4000000 --transform=bwt+mtft+zrlt --entropy=fpaq --verbose=4
-Encoding ...
-
-Encoding:          8901 ms
-Input size:        60008624
-Output size:       15426780
-Ratio:             0.257076
-Throughput (KB/s): 6583
+Output size:       15409743
+Compression ratio: 0.256792
+Throughput (KB/s): 7858
 }}}
 
 With raw BWT transform and CM codec, no checksum and block of 4000000 bytes. 
 
 {{{
-java -jar kanzi.jar -c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -l 4 -v 4
-Encoding ...
+java -jar kanzi.jar -c -i e:\temp\rt.jar -o e:\temp\rt.knz -f -b 4000000 -l 4 -v 2
+Encoding e:\temp\rt.jar ...
 
-Encoding:          12102 ms
+Encoding:          6365 ms
 Input size:        60008624
-Output size:       13944600
-Ratio:             0.232377
-Throughput (KB/s): 4842
-
-Kanzi.exe -compress -input=c:\temp\rt.jar-c -i c:\temp\rt.jar -o c:\temp\rt.knz -f -b 4000000 -l 4 -v 4
-Encoding ...
-
-Encoding:          18530 ms
-Input size:        60008624
-Output size:       13944600
-Ratio:             0.232377
-Throughput (KB/s): 3162
+Output size:       16398470
+Compression ratio: 0.273269
+Throughput (KB/s): 9206
 }}}
 
 With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
@@ -174,33 +140,14 @@ With no transform and TPAQ codec, no checksum and block of 4000000 bytes.
 {{{
 Java:
 
-java -jar kanzi.jar -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ -v 4
+java -jar kanzi.jar -c -i e:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ -v 2
+Encoding e:\temp\rt.jar ...
 
-Kanzi 1.4 (C) 2018,  Frederic Langlet
-
-1 file to compress
-
-Encoding c:\temp\rt.jar: 60008624 => 11789293 bytes in 46584 ms
-
-Go:
-
-Kanzi.exe -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ -v 4
-
-Kanzi 1.4 (C) 2018,  Frederic Langlet
-
-1 file to compress
-
-Encoding c:\temp\rt.jar: 60008624 => 11789293 bytes in 52421 ms
-
-C++:
-
-Kanzi.exe -c -i c:\temp\rt.jar -o c:\temp\rt.knz -b 4000000 -f -t none -e TPAQ
-
-Kanzi 1.4 (C) 2018,  Frederic Langlet
-
-1 file to compress
-
-Encoding c:\temp\rt.jar: 60008624 => 11789293 bytes in 41045 ms
+Encoding:          33700 ms
+Input size:        60008624
+Output size:       13332035
+Compression ratio: 0.222169
+Throughput (KB/s): 1738
 
 }}}
 
