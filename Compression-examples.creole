@@ -79,9 +79,9 @@ EG. Kanzi --decompress --input=foo.knz --force --verbose=2 --jobs=2
 
 **Testing the compressor**
 
-All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK10 and Go 1.10.
+All tests performed on a desktop i7-2600 @3.40GHz, Win7, 16GB RAM with Oracle JDK10.
 
-With LZ4 transform,no entropy, no checksum and block of 8 MB. Low compression ratio but very fast.
+With LZ transform, no entropy, no checksum and block of 8 MB. Low compression ratio but very fast.
 
 {{{
 java -jar kanzi.jar --compress --input=e:\temp\rt.jar --output=e:\temp\rt.knz --force --block=8M --transform=lz --entropy=none --verbose=2
