@@ -92,7 +92,7 @@ Java 7 or higher is required.
 
 Usage:
 {{{
-java jar kanzi.jar --help
+java -jar kanzi.jar --help
 Kanzi 1.8 (C) 2020,  Frederic Langlet
 
 
