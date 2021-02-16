@@ -39,21 +39,23 @@ There are no static dependencies to other jar files.
 {{{
 jdeps kanzi.jar (filtered for external dependencies only)
 
-    kanzi (kanzi.jar)
+   kanzi (kanzi.jar)
+      -> java.io
       -> java.lang
       -> java.nio
+      -> java.nio.file
+      -> java.util
    kanzi.app (kanzi.jar)
       -> java.io
       -> java.lang
+      -> java.nio.file
+      -> java.nio.file.attribute
       -> java.util
       -> java.util.concurrent
    kanzi.bitstream (kanzi.jar)
       -> java.io
       -> java.lang
    kanzi.entropy (kanzi.jar)
-      -> java.io
-      -> java.lang
-   kanzi.function (kanzi.jar)
       -> java.io
       -> java.lang
       -> java.util
@@ -63,30 +65,22 @@ jdeps kanzi.jar (filtered for external dependencies only)
       -> java.util
       -> java.util.concurrent
       -> java.util.concurrent.atomic
-      -> java.util.concurrent.locks
-   kanzi.test (kanzi.jar)
-      -> java.awt
-      -> java.awt.event
-      -> java.awt.image
+   kanzi.transform (kanzi.jar)
       -> java.io
       -> java.lang
-      -> java.nio
       -> java.util
       -> java.util.concurrent
-      -> java.util.zip
-      -> javax.imageio
-      -> javax.swing
-   kanzi.transform (kanzi.jar)
-      -> java.lang
    kanzi.util (kanzi.jar)
+      -> java.io
       -> java.lang
-      -> java.lang.management
       -> java.nio.charset
       -> java.util
    kanzi.util.hash (kanzi.jar)
       -> java.lang
    kanzi.util.sort (kanzi.jar)
+      -> java.io
       -> java.lang
+      -> java.util
       -> java.util.concurrent
 }}}
 
@@ -189,7 +183,7 @@ The 2 step process allows either very fast compression/decompression (LZ+no entr
 
 * BWT: Burrows Wheeler Transform (https://en.wikipedia.org/wiki/Burrows-Wheeler_transform)
      is a transform that reorders symbols in a (reversible) way that is more amenable to entropy coding.
-     This implemenation uses a linear time foward transform and parallel inverse tranform.
+     This implementation uses a linear time foward transform and parallel inverse tranform.
    
 * BWTS: Burrows Wheeler Transform by Scott is a bijective variant of the BWT (slower).
 
