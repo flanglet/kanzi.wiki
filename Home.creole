@@ -255,7 +255,7 @@ https://github.com/flanglet/kanzi/wiki/BWT-Block-Codec
 |  6   | no        | number of blocks(*)   | 0 to 63      | hint for decompressor |
 |  3   | no        | reserved              | ignored      | for future use        |          
 
-(*) Number of blocks: If the size of the data is not available to the compressor, 0 is written. Otherwise the compressor divides the input size by the block size (up to 63). This value is used by the decompressor as a hint to optimize the memory allocation in multi-threded scenarios.
+(*) Number of blocks: If the size of the data is not available to the compressor, 0 is written. Otherwise the compressor divides the input size by the block size (up to 63). This value is used by the decompressor as a hint to optimize the memory allocation in multi-threaded scenarios.
 
 entropy:
 
