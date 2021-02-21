@@ -249,11 +249,13 @@ https://github.com/flanglet/kanzi/wiki/BWT-Block-Codec
 | 32   | no        | magic number          | 0x4B414E5A   | 'KANZ'                |
 |  5   | no        | bit stream version    | TBD          |                       |
 |  1   | no        | block checksum ?      | 0 or 1       | set by compressor     |
-|  5   | no        | entropy               | see table    | set by compressor     |
-| 48   | no        | transforms (8*6 bits) | see table    | set by compressor     |
-| 28   | no        | block size / 16       | in bytes     | set by compressor     |
-|  6   | no        | number of blocks      | 0 to 63      | hint for decompressor |
+|  5   | no        | entropy               | see table    | one among 32          |
+| 48   | no        | transforms (8*6 bits) | see table    | up to 8 among 64      |
+| 28   | no        | block size / 16       | in bytes     |                       |
+|  6   | no        | number of blocks(*)   | 0 to 63      | hint for decompressor |
 |  3   | no        | reserved              | ignored      | for future use        |          
+
+(*) Number of blocks: If the size of the data is not available to the compressor, 0 is written. Otherwise the compressor divides the input size by the block size (up to 63). This value is used by the decompressor as a hint to optimize the memory allocation in multi-threded scenarios.
 
 entropy:
 
