@@ -27,7 +27,6 @@ Description:
   * app: contains applications (E.G. block compressor)
   * bitstream: utilities to manipulate a stream of data at the bit level
   * entropy: implementation of several common entropy codecs (process bits)
-  * function: implementation of common functions (input and output sizes differ but process only bytes)
   * io: implementation of InputStream, OutputStream with block codec
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Burrows-Wheeler, SortByRank
