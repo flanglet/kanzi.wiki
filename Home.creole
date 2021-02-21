@@ -177,7 +177,7 @@ The decompressor extracts all necessary information from the header of the bitst
 
 The 2 step process allows either very fast compression/decompression (LZ+no entropy or LZ+Huffman) or high compression ratio (BWT(S) + CM or PAQ or TPAQ + block size > 1MB). 
 
-=== Available transforms ===
+== Available transforms ==
 
 
 * BWT: Burrows Wheeler Transform (https://en.wikipedia.org/wiki/Burrows-Wheeler_transform)
@@ -241,33 +241,76 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 https://github.com/flanglet/kanzi/wiki/BWT-Block-Codec
 
-**Stream and block header formats**
+== bitstream format ==
+
+===stream header (16 bytes)===
+
+| bits | optional? | role                  | value        | comment               |
+| 32   | no        | magic number          | 0x4B414E5A   | 'KANZ'                |
+|  5   | no        | bit stream version    | TBD          |                       |
+|  1   | no        | block checksum ?      | 0 or 1       | set by compressor     |
+|  5   | no        | entropy               | see table    | set by compressor     |
+| 48   | no        | transforms (8*6 bits) | see table    | set by compressor     |
+| 28   | no        | block size / 16       | in bytes     | set by compressor     |
+|  6   | no        | number of blocks      | 0 to 63      | hint for decompressor |
+|  3   | no        | reserved              | ignored      | for future use        |          
+
+entropy:
+
+* NONE_TYPE    = 0; // No compression
+* HUFFMAN_TYPE = 1; // Huffman
+* FPAQ_TYPE    = 2; // Fast PAQ (order 0)
+* PAQ_TYPE     = 3; // PAQ (Obsolete, not supported)
+* RANGE_TYPE   = 4; // Range
+* ANS0_TYPE    = 5; // Asymmetric Numerical System order 0
+* CM_TYPE      = 6; // Context Model
+* TPAQ_TYPE    = 7; // Tangelo PAQ
+* ANS1_TYPE    = 8; // Asymmetric Numerical System order 1
+* TPAQX_TYPE   = 9; // Tangelo PAQ Extra
+
+transform:
+
+* NONE_TYPE    = 0;  // Copy
+* BWT_TYPE     = 1;  // Burrows Wheeler
+* BWTS_TYPE    = 2;  // Burrows Wheeler Scott
+* LZ_TYPE      = 3;  // Lempel Ziv
+* SNAPPY_TYPE  = 4;  // Snappy (obsolete, not supported)
+* RLT_TYPE     = 5;  // Run Length
+* ZRLT_TYPE    = 6;  // Zero Run Length
+* MTFT_TYPE    = 7;  // Move To Front
+* RANK_TYPE    = 8;  // Rank
+* X86_TYPE     = 9;  // X86 codec
+* DICT_TYPE    = 10; // Text codec
+* ROLZ_TYPE    = 11; // ROLZ codec
+* ROLZX_TYPE   = 12; // ROLZ Extra codec
+* SRT_TYPE     = 13; // Sorted Rank
+* LZP_TYPE     = 14; // Lempel Ziv Predict
+* FSD_TYPE     = 15; // Fix Shift Delta codec
+* LZX_TYPE     = 16; // Lempel Ziv Extra
+
+
+===block header===
+
+| bits    | optional? | role               | comment                                |
+|  5      | no        | log(cbs) - 3       | block size <= 1GB                      |
+|log(cbs) | no        | cbs                | compressed block size, if 0 last block |
+| 8*cbs   | no        | block data         | if cbs = 0, no data                    |
+
+===block data===
+
+| bits    | optional? | role               | comment                                |
+|  8      | no        | block mode         | see format below                       |
+|  9      | yes       | block transforms   | present if more than 4 transforms only |
+| 8*ds    | no        | pre-transform data | ds = 1+((mode>>5)&0x03)                | 
+|  32     | yes       | block checksum     |                                        |
+
 {{{
-Stream Header (12 bytes)
-   stream type: 32 bits, value "KANZ"
-   stream format version: 7 bits
-   checksum present: 1 bit (boolean)
-   entropy codec code: 5 bits
-   transform codecs: 16 bits (4x4)
-   block size: (divided by 8) 26 bits, valid size range is [1024, 512*1024*1024[
-   reserved for future extension: 9 bits
-
-Block Header (1 to 8 bytes) 
-   mode: 8 bits  
-   if mode& 0x80 != 0
-      small block, block size = mode & 0x0F
-   else 
-      regular block, len(block size) = ((mode & 3) + 1) * 8
-      block size = len(block size) bits from bitstream 
-      if block size=0, last empty block
-      (mode>>2) & 0x0F = skip flags for (up to 4) inverse transforms
-   if checksum 
-      checksum = 32 bits from bitstream 
-   block data = block size * 8 bits from bitstream
-   
+// mode | 0b10000000 => copy block
+//      | 0b0yy00000 => size(size(block))-1
+//      | 0b000y0000 => 1 if more than 4 transforms
+//  case 4 transforms or less
+//      | 0b0000yyyy => transform sequence skip flags (1 means skip)
+//  case more than 4 transforms
+//      | 0b00000000
+//      then 0byyyyyyyy => transform sequence skip flags (1 means skip)
 }}}
-
-
-== Compression examples and results ==
-
-See here: https://github.com/flanglet/kanzi/wiki/Compression-examples
