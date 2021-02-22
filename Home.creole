@@ -300,11 +300,11 @@ transform:
 
 ===block data===
 
-| bits    | optional? | role               | comment                                |
-|  8      | no        | block mode         | see format below                       |
-|  9      | yes       | block transforms   | present if more than 4 transforms only |
-| 8*ds    | no        | pre-transform data | ds = 1+((mode>>5)&0x03)                | 
-|  32     | yes       | block checksum     |                                        |
+| bits    | optional? | role                         | comment                                |
+|  8      | no        | block mode                   | see format below                       |
+|  8      | yes       | block transform skip flags   | present if more than 4 transforms only |
+| 8*ds    | no        | data                         | ds = 1+((mode>>5)&0x03)                | 
+|  32     | yes       | block checksum               |                                        |
 
 {{{
 // mode | 0b10000000 => copy block
@@ -316,3 +316,10 @@ transform:
 //      | 0b00000000
 //      then 0byyyyyyyy => transform sequence skip flags (1 means skip)
 }}}
+
+To decode a block
+* Decode the block header
+* Read the block data
+* Entropy decode the data
+* Run sequentially every inverse transform on the decoded data (except those with a skip flag set to 1)
+* If a checksum was present, checksum the transformed data and compare with the checksum provided in the bitstream 
