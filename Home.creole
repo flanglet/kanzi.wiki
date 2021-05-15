@@ -1,3 +1,39 @@
+== Quick Start ==
+
+Run "//java -jar kanzi.jar -h//" so see the help general page and "//java -jar kanzi.jar -c -h//" or "//java -jar kanzi.jar -d -h//" to see the help page for compression and decompression respectively.
+
+The easiest way to compress is to use one of the existing pre-defined levels (0 to 9) using "//-l//".
+
+The input file or directory must be provided with "//-i//".
+
+The output file or directory can be provided with "//-o//".
+
+Use "//-b//" to specify a block size (if omitted the default block size of 4M is selected).
+
+The compression or decompression can be done concurrently by providing the number of jobs using "//-j//".
+
+Instead of a specific compression level, one can specify the transforms and entropy to use by using "//-t//" and "//-e//".
+
+See the help pages for the list of transforms and entropy codecs available.
+
+The order of the parameters on the command line does not matter.
+
+Examples:
+
+{{{java -jar kanzi.jar -c -i foo.txt -o none -b 4m -l 4 -v 3}}}
+
+Do a dry-run compression of foo.txt using block of 4 MB and the level 4 with a verbosity set to 3.
+
+{{{java -jar kanzi.jar -c -i foo.txt -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -j 4}}} 
+
+Compress foo.txt to foo.txt.knz and overwrite the output file if it already exists.
+Use the Burrows-Wheeler, Move-to-front and Zero Run Length transforms followed by the FPAQ entropy codec.
+Use 4 jobs to compress the file.
+
+{{{java -jar kanzi.jar -d -i foo.knz -f -j 2}}}
+
+Decompress the file foo.knz to foo.knz.bak and force an overwrite. Use 2 jobs to decompress the file.
+
 = Overview=
 
 This project offers Java code for manipulation and lossless compression of data.
