@@ -273,9 +273,6 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 * PAQ: A binary arithmetic codec based on an old PAQ version by Matt Mahoney. The number of post processing steps (Adaptive Probability Maps) has been reduced for speed purpose. Slow.
 * TPAQ: A binary arithmetic codec based on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slowest but usually best compression ratio.
 
-**See more details about the block transform**
-
-https://github.com/flanglet/kanzi/wiki/BWT-Block-Codec
 
 == bitstream format ==
 
