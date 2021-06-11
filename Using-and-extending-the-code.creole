@@ -1,10 +1,70 @@
 == Compressing/Decompressing data ==
 
-Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum:
+Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum (error management ignored for readibility):
 
 {{{
-TBD
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.HashMap;
+import kanzi.io.CompressedInputStream;
+import kanzi.io.CompressedOutputStream;
+
+private static final ExecutorService pool = Executors.newFixedThreadPool(4); // not necessary if jobs = 1
+
+public long compress(byte[] block, int length) throws IOException {
+	// Create an OutputStream
+	OutputStream os = new FileOutputStream("compressed.knz");
+
+	// Create a CompressedOutputStream
+        HashMap<String, Object> ctx = new HashMap<>();
+        ctx.put("transform", "RLT+TEXT");        
+        ctx.put("codec", "HUFFMAN");
+        ctx.put("blockSize", 1024 * 1024);
+        ctx.put("checksum", true);
+        ctx.put("pool", pool); // not necessary if jobs = 1
+        ctx.put("jobs", 4);
+	CompressedOutputStream cos = new CompressedOutputStream(os, ctx);
+
+	// Compress block
+	cos.write(block, 0, length);
+
+	// Close streams
+	cos.close();
+        os.close();
+	
+	// Get number of bytes written
+	return cos.getWritten();
+}
+
+public long decompress(byte[] block, int length) throws IOException {
+	// Create an InputStream
+	InputStream is = new DefaultInputStream("compressed.knz");
+
+	// Create a CompressedInputStream
+        HashMap<String, Object> ctx = new HashMap<>();
+        ctx.put("pool", pool); // not necessary if jobs = 1
+        ctx.put("jobs", 4);
+	CompressedInputStream cis = new CompressedInputStream(is, ctx);
+
+	// Decompress block
+	cis.read(block, 0, length);    
+
+	// Close streams
+	cis.close();
+        is.close();
+
+	// Get number of bytes read
+	return cis.getRead();
+}
 }}}
+
+The only tricky part is that an application wide threadpool is required in multi-threaded mode to control the maximum number of threads.
+The threadpool must be created before the calls with a size at least equals to the number of jobs provided on the command line.
+No need to create a theadpool in mono-threaded scenarios.
+
 
 == Implementing a new transform ==
 
@@ -27,7 +87,8 @@ For example:
        { 
            final int count = input.length;
 
-           if (output.length - output.index < count)
+           // Ensure enough room in the destination buffer
+           if (output.length - output.index < getMaxEncodedLength(count))
                return false;
 
            for (int i = 0; i < count; i++)
@@ -48,10 +109,9 @@ For example:
            input.index += count;
            output.index += count;
            return true;
-
        }
 
-       int getMaxEncodedLength(int inputLen) const { return inputLen; }
+       public int getMaxEncodedLength(int inputLen) { return inputLen; }
    };
 
 }}}
