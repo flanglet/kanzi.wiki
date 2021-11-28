@@ -41,7 +41,7 @@ public long compress(byte[] block, int length) throws IOException {
 
 public long decompress(byte[] block, int length) throws IOException {
 	// Create an InputStream
-	InputStream is = new DefaultInputStream("compressed.knz");
+	InputStream is = new FileInputStream("compressed.knz");
 
 	// Create a CompressedInputStream
         HashMap<String, Object> ctx = new HashMap<>();
