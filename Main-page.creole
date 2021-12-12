@@ -274,7 +274,7 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 * TPAQ: A binary arithmetic codec based on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slowest but usually best compression ratio.
 
 
-== bitstream format ==
+== Bitstream format ==
 
 ===stream header (16 bytes)===
 
