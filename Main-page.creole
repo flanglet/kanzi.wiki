@@ -281,7 +281,7 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 | bits | optional? | role                  | value        | comment               |
 | 32   | no        | magic number          | 0x4B414E5A   | 'KANZ'                |
-|  4   | no        | bit stream version    | 1            |                       |
+|  4   | no        | bit stream version    | 2            |                       |
 |  1   | no        | block checksum ?      | 0 or 1       |                       |
 |  5   | no        | entropy               | see table    | one among 32          |
 | 48   | no        | transforms (8*6 bits) | see table    | up to 8 among 64      |
