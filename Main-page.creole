@@ -262,7 +262,7 @@ The 2 step process allows either very fast compression/decompression (LZ+no entr
 
 
 
-=== Entropy codecs ===
+== Entropy codecs ==
 
 Several entropy codecs have been implemented (sorted by increasing compression):
 
