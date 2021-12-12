@@ -8,7 +8,7 @@ The input file or directory must be provided with "//-i//".
 
 The output file or directory can be provided with "//-o//".
 
-Use "//-b//" to specify a block size (if omitted the default block size of 4M is selected).
+Use "//-b//" to specify a block size (if omitted the default block size is selected).
 
 The compression or decompression can be done concurrently by providing the number of jobs using "//-j//".
 
