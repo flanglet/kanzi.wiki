@@ -128,7 +128,7 @@ Java 7 or higher is required.
 Usage:
 {{{
 java -jar kanzi.jar --help
-Kanzi 2.0 (c) Frederic Langlet
+Kanzi 2.1 (c) Frederic Langlet
 
 
 Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
@@ -154,10 +154,10 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -l, --level=<compression>
         set the compression level [0..9]
         Providing this option forces entropy and transform.
-        0=None&None (store), 1=TEXT+LZ&HUFFMAN, 2=TEXT+FSD+LZX&HUFFMAN
-        3=TEXT+FSD+ROLZ, 4=TEXT+FSD+ROLZX, 5=TEXT+BWT+RANK+ZRLT&ANS0
-        6=TEXT+BWT+SRT+ZRLT&FPAQ, 7=LZP+TEXT+BWT+LZP&CM, 8=X86+RLT+TEXT&TPAQ
-        9=X86+RLT+TEXT&TPAQX
+        0=None&None (store), 1=LZ&HUFFMAN, 2=TEXT+UTF+FSD+LZX&HUFFMAN
+        3=TEXT+UTF+FSD+ROLZ, 4=TEXT+UTF+FSD+ROLZX, 5=TEXT+UTF+BWT+RANK+ZRLT&ANS0
+        6=TEXT+UTF+BWT+SRT+ZRLT&FPAQ, 7=LZP+TEXT+UTF+BWT+LZP&CM, 8=EXE+RLT+TEXT+UTF&TPAQ
+        9=EXE+RLT+TEXT+UTF&TPAQX
 
    -e, --entropy=<codec>
         entropy codec [None|Huffman|ANS0|ANS1|Range|FPAQ|TPAQ|TPAQX|CM]
@@ -165,7 +165,7 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
 
    -t, --transform=<codec>
         transform [None|BWT|BWTS|LZ|LZX|LZP|ROLZ|ROLZX|RLT|ZRLT]
-                  [MTFT|RANK|SRT|TEXT|FSD|X86]
+                  [MTFT|RANK|SRT|TEXT|FSD|EXE|UTF]
         EG: BWT+RANK or BWTS+MTFT (default is BWT+RANK+ZRLT)
 
    -x, --checksum
@@ -176,7 +176,7 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
 
    -j, --jobs=<jobs>
         maximum number of jobs the program may start concurrently
-        (default is 1, maximum is 64).
+        (default is half of available cores, maximum is 64).
 
    -v, --verbose=<level>
         0=silent, 1=default, 2=display details, 3=display configuration,
@@ -201,10 +201,10 @@ EG. java -jar kanzi.jar --decompress --input=foo.knz --force --verbose=2 --jobs=
 
 }}}
 
-The Block compressor cuts the input file into chunks of 1 MB (or the size provided on the command line with the 'block' option up to 512MB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
+The Block compressor cuts the input file into blocks (the size can be provided on the command line with the 'block' option up to 1GB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
 
-As a first step, it applies a transform (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes (byte transform). If BWT(S) is chosen, a post processing transform can be provided (EG. BWTS+RANK or BWT+MTFT). Usually, the BWT(s) and the selected GST are followed by a ZRLT (to remove the runs of 0). 
-Up to 4 transforms (input size = output size) or functions (input size != output size) can be provided at first stage. EG: BWT+RANK+ZRLT. 
+As a first step, it applies onr or several transforms (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes. 
+Up to 8 transforms can be provided. EG: BWT+RANK+ZRLT. 
 
 As a second step, entropy coding is performed (to turn the block into a smaller number of bits).
 
@@ -212,7 +212,6 @@ Each step can be bypassed based on command line options.
 
 The decompressor extracts all necessary information from the header of the bitstream (input file) such as entropy type, transform type, block size, checksum enabled/disabled, etc... before applying appropriate entropy decoder followed by the inverse transform for each block. Optionally, a checksum is computed and checked against the one stored in the bitstream (based on original data).
 
-The 2 step process allows either very fast compression/decompression (LZ+no entropy or LZ+Huffman) or high compression ratio (BWT(S) + CM or PAQ or TPAQ + block size > 1MB). 
 
 == Available transforms ==
 
@@ -239,7 +238,7 @@ The 2 step process allows either very fast compression/decompression (LZ+no entr
 * RANK: Rank Transform: A transform that that reduces entropy by assigning shorter symbols based on
       symbol frequency ranks. Usually used post BWT.
       
-* X86: A transform that reduces the entropy of executable files by replacing relative jump addresses
+* EXE: A transform that reduces the entropy of executable files by replacing relative jump addresses
      with absolute ones.
      
 * TEXT: A text transform that uses a dictionary to replace common words with their index.
@@ -260,7 +259,7 @@ The 2 step process allows either very fast compression/decompression (LZ+no entr
 * FSD: Fixed Shift Delta is a fast transform that removes redundancy in correlated channels in some multimedia 
      files (EG. wav, pnm).
 
-
+* UTF: a fast transform replacing UTF-8 codewords with aliases based on frequencies.
 
 == Entropy codecs ==
 
@@ -271,22 +270,22 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 * ANS: Based on Range Asymmetric Numeral Systems by Jarek Duda (specifically an implementation by Fabian Giesen). Works in a similar fashion to the Range encoder but uses only 1 state (instead of bottom and range) and does encoding in reverse byte order.
 * FPAQ: A binary arithmetic codec based on FPAQ1 by Matt Mahoney. Uses a simple, adaptive order 0 predictor based on frequencies. Fast and compact code.
 * CM: A binary arithmetic codec based on BCM by Ilya Muravyov. Uses context mixing of counters to generate a prediction. Efficient and decently fast.
-* TPAQ: A binary arithmetic codec based on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slowest but usually best compression ratio.
+* TPAQ: A binary arithmetic codec initially based on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slowest but usually best compression ratio.
 
 
 == Bitstream format ==
 
 ===stream header (16 bytes)===
 
-| bits | optional? | role                  | value        | comment               |
-| 32   | no        | magic number          | 0x4B414E5A   | 'KANZ'                |
-|  4   | no        | bit stream version    | 2            |                       |
-|  1   | no        | block checksum ?      | 0 or 1       |                       |
-|  5   | no        | entropy               | see table    | one among 32          |
-| 48   | no        | transforms (8*6 bits) | see table    | up to 8 among 64      |
-| 28   | no        | block size / 16       | in bytes     |                       |
-|  6   | no        | number of blocks(*)   | 0 to 63      | hint for decompressor |
-|  4   | no        | reserved              | ignored      | for future use        |          
+| bits | optional? | role                  | value        | comment                                    |
+| 32   | no        | magic number          | 0x4B414E5A   | 'KANZ'                                     |
+|  4   | no        | bit stream version    | 3            |                                            |
+|  1   | no        | block checksum ?      | 0 or 1       |                                            |
+|  5   | no        | entropy               | see table    | one among 32                               |
+| 48   | no        | transforms (8*6 bits) | see table    | up to 8 among 64                           |
+| 28   | no        | block size / 16       | in bytes     |                                            |
+|  6   | no        | number of blocks(*)   | 0 to 63      | hint for decompressor                      |
+|  4   | no        | header checksum       | 0 to 15      | checksum if bitstream version >= 3, else 0 |          
 
 (*) Number of blocks: If the size of the data is not available to the compressor, 0 is written. Otherwise the compressor divides the input size by the block size (up to 63). This value is used by the decompressor as a hint to optimize the memory allocation in multi-threaded scenarios.
 
@@ -322,6 +321,7 @@ transform:
 * LZP_TYPE     = 14; // Lempel Ziv Predict
 * FSD_TYPE     = 15; // Fix Shift Delta codec
 * LZX_TYPE     = 16; // Lempel Ziv Extra
+* UTF_TYPE     = 17; // UTF codec
 
 
 ===block header===
@@ -355,4 +355,4 @@ To decode a block
 * Read the block data
 * Entropy decode the data
 * Run sequentially every inverse transform on the decoded data (except those with a skip flag set to 1)
-* If a checksum was present, checksum the transformed data and compare with the checksum provided in the bitstream 
+* If a checksum was present, compute checksum of the decompressed data and compare with the checksum provided in the bitstream 
