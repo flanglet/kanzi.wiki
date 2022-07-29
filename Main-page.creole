@@ -238,8 +238,8 @@ The decompressor extracts all necessary information from the header of the bitst
 * RANK: Rank Transform: A transform that that reduces entropy by assigning shorter symbols based on
       symbol frequency ranks. Usually used post BWT.
       
-* EXE: A transform that reduces the entropy of executable files by replacing relative jump addresses
-     with absolute ones.
+* EXE: A transform that reduces the entropy of executable files (X86 & ARM64) by replacing relative jump 
+     addresses with absolute ones.
      
 * TEXT: A text transform that uses a dictionary to replace common words with their index.
 
@@ -313,7 +313,7 @@ transform:
 * ZRLT_TYPE    = 6;  // Zero Run Length
 * MTFT_TYPE    = 7;  // Move To Front
 * RANK_TYPE    = 8;  // Rank
-* X86_TYPE     = 9;  // X86 codec
+* EXE_TYPE     = 9;  // Codec for executables
 * DICT_TYPE    = 10; // Text codec
 * ROLZ_TYPE    = 11; // ROLZ codec
 * ROLZX_TYPE   = 12; // ROLZ Extra codec
