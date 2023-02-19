@@ -2,7 +2,7 @@
 
 Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum (error management ignored for readibility):
 
-{{{
+```Java
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -59,7 +59,7 @@ public long decompress(byte[] block, int length) throws IOException {
 	// Get number of bytes read
 	return cis.getRead();
 }
-}}}
+```
 
 The only tricky part is that an application wide threadpool is required in multi-threaded mode to control the maximum number of threads.
 The threadpool must be created before the calls with a size at least equals to the number of jobs provided on the command line.
@@ -73,7 +73,7 @@ Here is how to implement and add a new transform to kanzi.
 * Step 1: write the transform code
 
 For example:
-{{{
+```Java
    import java.util.Map;
    import kanzi.ByteTransform;
    import kanzi.SliceByteArray;
@@ -113,8 +113,7 @@ For example:
 
        public int getMaxEncodedLength(int inputLen) { return inputLen; }
    };
-
-}}}
+```
 
 Always provide a constructor with a Context: the context map contains all the application wide information (such as block size, number of jobs, input & output names, etc ...). Always implement ByteTransform and do not create more threads that the jobs value provided in the context.
 Implement forward and inverse methods as well as getMaxEncodedLength(int). Do not write to System.out or System.err.
@@ -123,17 +122,17 @@ Be aware that your code must be multi-thread safe.
 * Step 2: Register the transform in tranform/TransformFactory.java
   
 Add the type, say 
-{{{
+```Java
     public static final short SUPERDUPER_TYPE = 63;
-}}}
+```
 
 Let us say you use the name "SUPERDUPER" for the transform.
 Update the following methods:
-{{{
+```Java
    private long getTypeToken(String name)
    private static ByteTransform newFunctionToken(Map<String, Object> ctx, int functionType)
    private static String getNameToken(int functionType)
-}}}
+```
 
 * step 3: Update the help message in app/Kanzi.java
 
