@@ -128,8 +128,8 @@ Java 7 or higher is required.
 Usage:
 {{{
 java -jar kanzi.jar --help
-Kanzi 2.1 (c) Frederic Langlet
 
+Kanzi 2.2 (c) Frederic Langlet
 
 Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
          Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
@@ -137,42 +137,20 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -h, --help
         display this message
 
+   -c, --compress
+        compress mode
+
+   -d, --decompress
+        decompress mode
+
    -i, --input=<inputName>
         mandatory name of the input file or directory or 'stdin'
         When the source is a directory, all files in it will be processed.
-        Provide /. at the end of the directory name to avoid recursion
-        (EG: myDir/. => no recursion)
+        Provide \. at the end of the directory name to avoid recursion
+        (EG: myDir\. => no recursion)
 
    -o, --output=<outputName>
-        optional name of the output file or directory (defaults to
-        <inputName.knz>) or 'none' or 'stdout'. 'stdout' is not valid
-        when the number of jobs is greater than 1.
-
-   -b, --block=<size>
-        size of blocks (default 4|8|16 MB based on level, max 1 GB, min 1 KB).
-
-   -l, --level=<compression>
-        set the compression level [0..9]
-        Providing this option forces entropy and transform.
-        0=None&None (store), 1=LZ&HUFFMAN, 2=TEXT+UTF+FSD+LZX&HUFFMAN
-        3=TEXT+UTF+FSD+ROLZ, 4=TEXT+UTF+FSD+ROLZX, 5=TEXT+UTF+BWT+RANK+ZRLT&ANS0
-        6=TEXT+UTF+BWT+SRT+ZRLT&FPAQ, 7=LZP+TEXT+UTF+BWT+LZP&CM, 8=EXE+RLT+TEXT+UTF&TPAQ
-        9=EXE+RLT+TEXT+UTF&TPAQX
-
-   -e, --entropy=<codec>
-        entropy codec [None|Huffman|ANS0|ANS1|Range|FPAQ|TPAQ|TPAQX|CM]
-        (default is ANS0)
-
-   -t, --transform=<codec>
-        transform [None|BWT|BWTS|LZ|LZX|LZP|ROLZ|ROLZX|RLT|ZRLT]
-                  [MTFT|RANK|SRT|TEXT|FSD|EXE|UTF]
-        EG: BWT+RANK or BWTS+MTFT (default is BWT+RANK+ZRLT)
-
-   -x, --checksum
-        enable block checksum
-
-   -s, --skip
-        copy blocks with high entropy instead of compressing them.
+        optional name of the output file or 'none' or 'stdout'.
 
    -j, --jobs=<jobs>
         maximum number of jobs the program may start concurrently
@@ -203,7 +181,7 @@ EG. java -jar kanzi.jar --decompress --input=foo.knz --force --verbose=2 --jobs=
 
 The Block compressor cuts the input file into blocks (the size can be provided on the command line with the 'block' option up to 1GB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
 
-As a first step, it applies onr or several transforms (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes. 
+As a first step, it applies one or several transforms (default is BWT+MTFT+ZRLT) to turn the block into a smaller number of bytes. 
 Up to 8 transforms can be provided. EG: BWT+RANK+ZRLT. 
 
 As a second step, entropy coding is performed (to turn the block into a smaller number of bits).
@@ -215,7 +193,6 @@ The decompressor extracts all necessary information from the header of the bitst
 
 == Available transforms ==
 
-
 * BWT: Burrows Wheeler Transform (https://en.wikipedia.org/wiki/Burrows-Wheeler_transform)
      is a transform that reorders symbols in a (reversible) way that is more amenable to entropy coding.
      This implementation uses a linear time foward transform and parallel inverse tranform.
@@ -224,6 +201,8 @@ The decompressor extracts all necessary information from the header of the bitst
 
 * LZ: Lempel Ziv (https://en.wikipedia.org/wiki/LZ77_and_LZ78). An implementation of the dictionary based
     LZ77 transform that removes redundancy in the data.
+
+* LZX: Lempel Ziv Extra. Same as above with a bigger hash table and/or extra match checks.
     
 * RLT: Run Length Transform (https://en.wikipedia.org/wiki/Run-length_encoding). A simple
      transform that replaces runs of similar symbols with a compact representation.
@@ -261,31 +240,59 @@ The decompressor extracts all necessary information from the header of the bitst
 
 * UTF: a fast transform replacing UTF-8 codewords with aliases based on frequencies.
 
+* PACK: a fast transform replacing unused symbols with aliases based on frequencies.
+
 == Entropy codecs ==
 
 Several entropy codecs have been implemented (sorted by increasing compression):
 
 * Huffman: The codec is a fast canonical Huffman implementation. Both encoder and decoder use tables to compute code lengths and values instead of a tree (for speed purpose).
-* RANGE: A fast implementation that uses pre-computed block statistics.
-* ANS: Based on Range Asymmetric Numeral Systems by Jarek Duda (specifically an implementation by Fabian Giesen). Works in a similar fashion to the Range encoder but uses only 1 state (instead of bottom and range) and does encoding in reverse byte order.
-* FPAQ: A binary arithmetic codec based on FPAQ1 by Matt Mahoney. Uses a simple, adaptive order 0 predictor based on frequencies. Fast and compact code.
-* CM: A binary arithmetic codec based on BCM by Ilya Muravyov. Uses context mixing of counters to generate a prediction. Efficient and decently fast.
-* TPAQ: A binary arithmetic codec initially based on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slowest but usually best compression ratio.
 
+* RANGE: A fast implementation that uses pre-computed block statistics.
+
+* ANS: Based on Range Asymmetric Numeral Systems by Jarek Duda (specifically an implementation by Fabian Giesen). Works in a similar fashion to the Range encoder but uses only 1 state (instead of bottom and range) and does encoding in reverse byte order.
+
+* FPAQ: A binary arithmetic codec based on FPAQ1 by Matt Mahoney. Uses a simple, adaptive order 0 predictor based on frequencies. Fast and compact code.
+
+* CM: A binary arithmetic codec derived from BCM by Ilya Muravyov. Uses context mixing of counters to generate a prediction. Efficient and decently fast.
+
+* TPAQ: A binary arithmetic codec based initially on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slowest but usually best compression ratio.
+
+== Compression levels ==
+
+0 = NONE&NONE (store)
+
+1 = PACK+LZ&NONE
+
+2 = PACK+LZ&HUFFMAN
+
+3 = TEXT+UTF+PACK+MM+LZX&HUFFMAN
+
+4 = TEXT+UTF+EXE+PACK+MM+ROLZ&NONE
+
+5 = TEXT+UTF+BWT+RANK+ZRLT&ANS0
+
+6 = TEXT+UTF+BWT+SRT+ZRLT&FPAQ
+
+7 = LZP+TEXT+UTF+BWT+LZP&CM
+
+8 = EXE+RLT+TEXT+UTF&TPAQ
+
+9 = EXE+RLT+TEXT+UTF&TPAQX
 
 == Bitstream format ==
 
-===stream header (16 bytes)===
+stream header (16 bytes, once at the beginning of the stream)
 
 | bits | optional? | role                  | value        | comment                                    |
 | 32   | no        | magic number          | 0x4B414E5A   | 'KANZ'                                     |
-|  4   | no        | bit stream version    | 3            |                                            |
+|  4   | no        | bit stream version    | 4            |                                            |
 |  1   | no        | block checksum ?      | 0 or 1       |                                            |
 |  5   | no        | entropy               | see table    | one among 32                               |
 | 48   | no        | transforms (8*6 bits) | see table    | up to 8 among 64                           |
 | 28   | no        | block size / 16       | in bytes     |                                            |
 |  6   | no        | number of blocks(*)   | 0 to 63      | hint for decompressor                      |
-|  4   | no        | header checksum       | 0 to 15      | checksum if bitstream version >= 3, else 0 |          
+|  4   | no        | header checksum       | 0 to 15      | checksum if bitstream version >= 3, else 0 |  
 
 (*) Number of blocks: If the size of the data is not available to the compressor, 0 is written. Otherwise the compressor divides the input size by the block size (up to 63). This value is used by the decompressor as a hint to optimize the memory allocation in multi-threaded scenarios.
 
@@ -319,25 +326,26 @@ transform:
 * ROLZX_TYPE   = 12; // ROLZ Extra codec
 * SRT_TYPE     = 13; // Sorted Rank
 * LZP_TYPE     = 14; // Lempel Ziv Predict
-* FSD_TYPE     = 15; // Fix Shift Delta codec
+* MM_TYPE      = 15; // Multimedia (FSD) codec
 * LZX_TYPE     = 16; // Lempel Ziv Extra
 * UTF_TYPE     = 17; // UTF codec
+* PACK_TYPE    = 18; // Pack codec
 
 
-===block header===
+block header (at the beginning of each block)
 
-| bits    | optional? | role               | comment                                |
-|  5      | no        | log(cbs) - 3       | block size <= 1GB                      |
-|log(cbs) | no        | cbs                | compressed block size, if 0 last block |
-| 8*cbs   | no        | block data         | if cbs = 0, no data                    |
+| bits    | optional? | role           | comment                                      |
+|  5      | no        | log(cbs) - 3   | block size <= 1GB                            |
+|log(cbs) | no        | cbs            | compressed block size (cbs), if 0 last block |
+| 8*cbs   | no        | block data     | if cbs = 0, no data                          |
 
-===block data===
+block data
 
-| bits    | optional? | role                         | comment                                |
-|  8      | no        | block mode                   | see format below                       |
-|  8      | yes       | block transform skip flags   | present if more than 4 transforms only |
-| 8*ds    | no        | data                         | ds = 1+((mode>>5)&0x03)                | 
-|  32     | yes       | block checksum               |                                        |
+| bits    | optional? | role                       | comment                                |
+|  8      | no        | block mode                 | see format below                       |
+|  8      | yes       | block transform skip flags | present if more than 4 transforms only |
+| 8*ds    | no        | data                       | ds = 1+((mode>>5)&0x03)                | 
+|  32     | yes       | block checksum             | XXHash32 checksum                      |
 
 {{{
 // mode | 0b10000000 => copy block
