@@ -235,7 +235,7 @@ The decompressor extracts all necessary information from the header of the bitst
      the offset is not even emitted). It is pretty weak (but fast) and usually used prior to a BWT to remove
      some redundancy and speed up coding.
 
-* FSD: Fixed Shift Delta is a fast transform that removes redundancy in correlated channels in some multimedia 
+* MM: Mutimedia transform is a fast transform that removes redundancy in correlated channels in some multimedia 
      files (EG. wav, pnm).
 
 * UTF: a fast transform replacing UTF-8 codewords with aliases based on frequencies.
