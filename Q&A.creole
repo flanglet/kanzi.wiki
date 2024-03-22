@@ -9,9 +9,9 @@ Example: -t TEXT or -t RLT+TEXT+UTF+LZ
 
 By default, kanzi detects the number of cores in the CPU and uses half of the cores. The maximum number of parallel jobs allowed is hard coded to 64.
 
-Providing -j 1 on the command makes (de)compression one core.
+Providing -j 1 on the command line makes (de)compression use one core.
 
-Providing -j 0  on the command makes (de)compression use all available cores.
+Providing -j 0  on the command line makes (de)compression use all available cores.
 
 
 == Can kanzi (de)compress full folders ? ==
