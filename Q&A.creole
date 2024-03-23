@@ -1,4 +1,4 @@
-== How do I specifiy specific transforms at runtime instead of using compression levels? ==
+== How do I select specific transforms at runtime instead of using compression levels? ==
 
 You provide the transform using the -t (or --transform=) command line option followed by the transform(s).
 
