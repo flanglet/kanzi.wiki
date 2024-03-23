@@ -35,7 +35,7 @@ To avoid processing dot files, add this option to the command line --no-dot-file
 
 == Does kanzi support pipes and input/output redirection ? ==
 
-Yes, one way to do it is to use STDIN/STDOUT as input/output on the commans line:
+Yes, one way to do it is to use STDIN/STDOUT as input/output on the command line:
 ```
  gunzip /tmp/kanzi.1.gz  | java -jar kanzi.jar -c -i stdin -l 2 -o /tmp/kanzi.1.knz
 ```
