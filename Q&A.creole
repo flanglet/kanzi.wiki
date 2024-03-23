@@ -98,7 +98,7 @@ Throughput (KB/s): 384000
 
 == Will kanzi bitstream be backward compatible in future releases ? ==
 
-Yes, the bitstream version is part of the bitstream header and will be used during decompression to ensure that old versions can be decompressed.
+Yes, the bitstream version is part of the bitstream header and is used during decompression to ensure that old versions can be decompressed.
 
 
 
