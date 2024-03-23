@@ -23,14 +23,14 @@ The files will be processed in parallel if more than one core is available.
 To avoid recursion and process only the top level folder, use a dot syntax:
 ```
 EG. -i ~/myfolder/. on Linux
-EB. -i c:\users\programs\. on Windows
+EG. -i c:\users\programs\. on Windows
 ```
 
 == When processing a folder, can kanzi avoid processing link files or dot files ? ==
 
 Yes, to avoid processing link files, add this option to the command line --no-link
 
-To avoid processing dt files, add this option to the command line --no-dot-file
+To avoid processing dot files, add this option to the command line --no-dot-file
 
 
 == Does kanzi support pipes and input/output redirection ? ==
