@@ -38,6 +38,8 @@ To avoid processing dot files, add this option to the command line --no-dot-file
 Yes, one way to do it is to use STDIN/STDOUT as input/output on the command line:
 ```
  gunzip /tmp/kanzi.1.gz  | java -jar kanzi.jar -c -i stdin -l 2 -o /tmp/kanzi.1.knz
+
+ java -jar kanzi.jar -d -i /tmp/silesia.tar.knz -o stdout | tar -xf -
 ```
 
 Or, using redirections, 
@@ -53,7 +55,7 @@ cat /proc/stat  | java -jar kanzi.jar -c -i stdin -l 0 -o /tmp/stat.knz
 java -jar kanzi.jar -d -i /tmp/stat.knz -o stdout
 ```
 
-Notice that, during compression, kanzi uses the size of the input file (when it is available) to provide a hint in the bitstream that the decompressor can use to optimize the amount of resources to allocate. Thus, providing -i and -o is recommended over redirection for performance.
+Notice that, during compression, kanzi stores the size of the input file (when it is available) so that the decompressor can verify the output size after decompression. The origial size is also used by the decompressor to optimize internal resources. Thus, providing -i and -o is recommended over redirection.
 
 == Does kanzi produce a seekable stream ? ==
 
@@ -94,6 +96,34 @@ Decompressing:     1 ms
 Input size:        394176
 Output size:       393216
 Throughput (KB/s): 384000
+```
+
+== Can I find information about a compressed file without decompressing? ==
+Yes, just use a combination of options (verbosity, from and to):
+```
+java -jar kanzi.jar -d -i /tmp/silesia.tar.knz -f -v 3 --from=1 --to=1
+
+1 file to decompress
+
+Verbosity: 3
+Overwrite: true
+Using 4 jobs
+Input file name: '/tmp/silesia.tar.knz'
+Output file name: '/tmp/silesia.tar.knz.bak'
+
+Decompressing /tmp/silesia.tar.knz ...
+Bitstream version: 5
+Checksum: false
+Block size: 4194304 bytes
+Using HUFFMAN entropy codec (stage 1)
+Using PACK+LZ transform (stage 2)
+Original size: 211957760 bytes
+
+
+Decompressing:     17 ms
+Input size:        68350949
+Output size:       0
+Throughput (KB/s): 0
 ```
 
 == Will kanzi bitstream be backward compatible in future releases ? ==
