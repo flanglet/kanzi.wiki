@@ -126,6 +126,29 @@ Output size:       0
 Throughput (KB/s): 0
 ```
 
+== How does kanzi ensure data integrity ? ==
+* The bitstream header is CRC checked during decompression.
+* All transforms sanitize paramaters coming from the bitstream during decompression.
+* The decompressor checks the size of the output file against the original size stored in the bitstream (when available).
+* A 32 bit CRC is stored for each block when the -x/--checksum command line option is provided.
+
+There is no hash for the whole original file in the bitstream. However, adding a hash is possible with the following trick:
+```
+# compress and append MD5 of original file
+java -jar kanzi.jar -c -i log -l 2
+md5sum log | cut -d " " -f 1 >> log.knz
+
+# decompress
+java -jar kanzi.jar -d -i log.knz
+
+# check MD5 of decompressed file vs stored one
+tail -c 33 log.knz
+be8ddef3d35483622f2fab9a4f812040
+
+md5sum log.knz.bak | cut -d " " -f 1
+be8ddef3d35483622f2fab9a4f812040
+```
+
 == Will kanzi bitstream be backward compatible in future releases ? ==
 
 Yes, the bitstream version is part of the bitstream header and is used during decompression to ensure that old versions can be decompressed.
