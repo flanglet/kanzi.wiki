@@ -129,31 +129,31 @@ Usage:
 {{{
 java -jar kanzi.jar --help
 
-Kanzi 2.3 (c) Frederic Langlet
+Kanzi 2.3.0 (c) Frederic Langlet
 
 Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
          Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
 
    -h, --help
-        display this message
+        Display this message
 
    -c, --compress
-        compress mode
+        Compress mode
 
    -d, --decompress
-        decompress mode
+        Decompress mode
 
    -i, --input=<inputName>
-        mandatory name of the input file or directory or 'stdin'
+        Mandatory name of the input file or directory or 'stdin'
         When the source is a directory, all files in it will be processed.
         Provide /. at the end of the directory name to avoid recursion
         (EG: myDir/. => no recursion)
 
    -o, --output=<outputName>
-        optional name of the output file or 'none' or 'stdout'.
+        Optional name of the output file or 'none' or 'stdout'.
 
    -j, --jobs=<jobs>
-        maximum number of jobs the program may start concurrently
+        Maximum number of jobs the program may start concurrently
         If 0 is provided, use all available cores (maximum is 64).
         (default is half of available cores).
 
@@ -164,25 +164,21 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
         Verbosity is reduced to 0 when the output is 'stdout'
 
    -f, --force
-        overwrite the output file if it already exists
+        Overwrite the output file if it already exists
 
    --rm
-        remove the input file after successful compression
+        Remove the input file after successful (de)compression.
+        If the input is a folder, all processed files under the folder are removed.
 
+   --no-link
+        Skip links
 
-EG. kanzi -c -i foo.txt -o none -b 4m -l 4 -v 3
-
-EG. kanzi -c -i foo.txt -f -t BWT+MTFT+ZRLT -b 4m -e FPAQ -j 4
-
-EG. kanzi --compress --input=foo.txt --output=foo.knz --force
-          --transform=BWT+MTFT+ZRLT --block=4m --entropy=FPAQ --jobs=4
-
-
-EG. kanzi -d -i foo.knz -f -v 2 -j 2
-
-EG. kanzi --decompress --input=foo.knz --force --verbose=2 --jobs=2
-
+   --no-dot-file
+        Skip dot files
 }}}
+
+Type {{{java -jar kanzi.jar -c -h}}} or {{{java -jar kanzi.jar kanzi -d -h}}} to get help specific to compression or decompression.
+
 
 The Block compressor cuts the input file into blocks (the size can be provided on the command line with the 'block' option up to 1GB). Optionally, a checksum for the chunk of data can be computed and stored in the output.
 
