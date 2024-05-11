@@ -1,8 +1,12 @@
-== How do I select specific transforms at runtime instead of using compression levels? ==
+== How do I select specific transforms/entropy at runtime instead of using compression levels? ==
 
-You provide the transform using the -t (or --transform=) command line option followed by the transform(s).
+You provide the transform using the -t (or --transform=) command line option followed by the transform(s). Provide -e (--entropy=)
 
 Example: -t TEXT or -t RLT+TEXT+UTF+LZ
+
+Provide -e (--entropy=) on the command line followed by the codec of your choice:
+
+Example: -e ANS1
 
 
 ==How many threads are going to be used during (de)compression ? ==
@@ -128,7 +132,7 @@ Throughput (KB/s): 0
 
 == How does kanzi ensure data integrity ? ==
 * The bitstream header is CRC checked during decompression.
-* All transforms sanitize paramaters coming from the bitstream during decompression.
+* All transforms sanitize parameters coming from the bitstream during decompression.
 * The decompressor checks the size of the output file against the original size stored in the bitstream (when available).
 * A 32 bit CRC is stored for each block when the -x/--checksum command line option is provided.
 
