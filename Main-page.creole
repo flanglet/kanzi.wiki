@@ -356,8 +356,7 @@ block data
 //  case 4 transforms or less
 //      | 0b0000yyyy => transform sequence skip flags (1 means skip)
 //  case more than 4 transforms, read next byte
-//      | 0b00000000
-//      then 0byyyyyyyy => transform sequence skip flags (1 means skip)
+//      | 0byyyyyyyy => transform sequence skip flags (1 means skip)
 }}}
 
 To decode a block
