@@ -59,7 +59,7 @@ cat /proc/stat  | java -jar kanzi.jar -c -i stdin -l 0 -o /tmp/stat.knz
 java -jar kanzi.jar -d -i /tmp/stat.knz -o stdout
 ```
 
-Notice that, during compression, kanzi stores the size of the input file (when it is available) so that the decompressor can verify the output size after decompression. The origial size is also used by the decompressor to optimize internal resources. Thus, providing -i and -o is recommended over redirection.
+Notice that, during compression, kanzi stores the size of the input file (when it is available) so that the decompressor can verify the output size after decompression. The original size is also used by the decompressor to optimize internal resources. Thus, providing -i and -o is recommended over redirection.
 
 == Does kanzi produce a seekable stream ? ==
 
