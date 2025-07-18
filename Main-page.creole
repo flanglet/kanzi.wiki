@@ -67,7 +67,7 @@ Description:
   * test: contains many classes to test the utility classes
   * transform: implementation of common functions (input and output sizes are identical) such as Burrows-Wheeler, SortByRank
   * util: utility classes             
-  * util/hash: implementations of various hash functions (MurMurHash, xxHash32, xxHash64, SipHash_2_4)
+  * util/hash: implementations of various hash functions (xxHash32, xxHash64)
   * util/sort: implementation of the most common sorting algorithms: QuickSort, Radix, MergeSort, BucketSort, etc...
            
 There are no static dependencies to other jar files.
@@ -129,7 +129,9 @@ Usage:
 {{{
 java -jar kanzi.jar --help
 
-Kanzi 2.3.0 (c) Frederic Langlet
+Kanzi 2.4.0 (c) Frederic Langlet
+
+Usage: kanzi [-c|-d] [flags and files in any order]
 
 Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
          Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
@@ -243,6 +245,8 @@ The decompressor extracts all necessary information from the header of the bitst
 
 * PACK: a fast transform replacing unused symbols with aliases based on frequencies.
 
+* DNA: same as PACK but triggered only when DNA data is detected.
+
 == Entropy codecs ==
 
 Several entropy codecs have been implemented (sorted by increasing compression):
@@ -263,9 +267,9 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 0 = NONE&NONE (store)
 
-1 = PACK+LZ&NONE
+1 = LZX&NONE
 
-2 = PACK+LZ&HUFFMAN
+2 = DNA+LZ&HUFFMAN
 
 3 = TEXT+UTF+PACK+MM+LZX&HUFFMAN
 
@@ -277,91 +281,6 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 7 = LZP+TEXT+UTF+BWT+LZP&CM
 
-8 = EXE+RLT+TEXT+UTF&TPAQ
+8 = EXE+RLT+TEXT+UTF+DNA&TPAQ
 
-9 = EXE+RLT+TEXT+UTF&TPAQX
-
-== Bitstream format ==
-
-stream header (once at the beginning of the stream)
-
-| bits        | role                  | value         | comment                                                  |
-| 32          | magic number          | 0x4B414E5A    | 'KANZ'                                                   |
-|  4          | bit stream version    | 5             |                                                          |
-|  1          | block checksum ?      | 0 or 1        |                                                          |
-|  5          | entropy               | see table     | one among 32                                             |
-| 48          | transforms (8*6 bits) | see table     | up to 8 among 64                                         |
-| 28          | block size / 16       | in bytes      |                                                          |
-|  2          | bits for input size   | 0 to 3        | not provided or >= 2^48: 0, <2^16: 1, <2^32: 2, <2^48: 3 |
-|  0,16,32,48 | input size(*)         | 0 to (2^48)-1 | checked by the decompressor                              |
-|  16         | header checksum       | 0 to 65535    | checked by the decompressor                              |
-
-(*) If the input size is not available to the compressor, this field is skipped.
-
-entropy:
-
-* NONE_TYPE    = 0; // No compression
-* HUFFMAN_TYPE = 1; // Huffman
-* FPAQ_TYPE    = 2; // Fast PAQ (order 0)
-* PAQ_TYPE     = 3; // PAQ (Obsolete, not supported)
-* RANGE_TYPE   = 4; // Range
-* ANS0_TYPE    = 5; // Asymmetric Numerical System order 0
-* CM_TYPE      = 6; // Context Model
-* TPAQ_TYPE    = 7; // Tangelo PAQ
-* ANS1_TYPE    = 8; // Asymmetric Numerical System order 1
-* TPAQX_TYPE   = 9; // Tangelo PAQ Extra
-
-transform:
-
-* NONE_TYPE    = 0;  // Copy
-* BWT_TYPE     = 1;  // Burrows Wheeler
-* BWTS_TYPE    = 2;  // Burrows Wheeler Scott
-* LZ_TYPE      = 3;  // Lempel Ziv
-* SNAPPY_TYPE  = 4;  // Snappy (obsolete, not supported)
-* RLT_TYPE     = 5;  // Run Length
-* ZRLT_TYPE    = 6;  // Zero Run Length
-* MTFT_TYPE    = 7;  // Move To Front
-* RANK_TYPE    = 8;  // Rank
-* EXE_TYPE     = 9;  // Codec for executables
-* DICT_TYPE    = 10; // Text codec
-* ROLZ_TYPE    = 11; // ROLZ codec
-* ROLZX_TYPE   = 12; // ROLZ Extra codec
-* SRT_TYPE     = 13; // Sorted Rank
-* LZP_TYPE     = 14; // Lempel Ziv Predict
-* MM_TYPE      = 15; // Multimedia (FSD) codec
-* LZX_TYPE     = 16; // Lempel Ziv Extra
-* UTF_TYPE     = 17; // UTF codec
-* PACK_TYPE    = 18; // Pack codec
-
-
-block header (at the beginning of each block)
-
-| bits    | optional? | role           | comment                                      |
-|  5      | no        | log(cbs) - 3   | block size <= 1GB                            |
-|log(cbs) | no        | cbs            | compressed block size (cbs), if 0 last block |
-| 8*cbs   | no        | block data     | if cbs = 0, no data                          |
-
-block data
-
-| bits    | optional? | role                       | comment                                |
-|  8      | no        | block mode                 | see format below                       |
-|  8      | yes       | block transform skip flags | present if more than 4 transforms only |
-| 8*ds    | no        | data                       | ds = 1+((mode>>5)&0x03)                | 
-|  32     | yes       | block checksum             | XXHash32 checksum                      |
-
-{{{
-// mode | 0b10000000 => copy block
-//      | 0b0yy00000 => size(size(block))-1
-//      | 0b000y0000 => 1 if more than 4 transforms
-//  case 4 transforms or less
-//      | 0b0000yyyy => transform sequence skip flags (1 means skip)
-//  case more than 4 transforms, read next byte
-//      | 0byyyyyyyy => transform sequence skip flags (1 means skip)
-}}}
-
-To decode a block
-* Decode the block header
-* Read the block data
-* Entropy decode the data
-* Run sequentially every inverse transform on the decoded data (except those with a skip flag set to 1)
-* If a checksum was present, compute checksum of the decompressed data and compare with the checksum provided in the bitstream 
+9 = EXE+RLT+TEXT+UTF+DNA&TPAQX
