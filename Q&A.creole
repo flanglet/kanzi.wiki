@@ -131,10 +131,10 @@ Throughput (KB/s): 0
 ```
 
 == How does kanzi ensure data integrity ? ==
-* The bitstream header is CRC checked during decompression.
+* The bitstream header contains a checksum that is verified during decompression.
 * All transforms sanitize parameters coming from the bitstream during decompression.
 * The decompressor checks the size of the output file against the original size stored in the bitstream (when available).
-* A 32 bit CRC is stored for each block when the -x/--checksum command line option is provided.
+* A 32 bit or a 64 bit checksum is stored for each block when the -x/-x32/-x64 command line option is provided.
 
 There is no hash for the whole original file in the bitstream. However, adding a hash is possible with the following trick:
 ```
@@ -155,9 +155,9 @@ be8ddef3d35483622f2fab9a4f812040
 
 == Will kanzi bitstream be backward compatible in future releases ? ==
 
-Yes, the bitstream version is part of the bitstream header and is used during decompression to ensure that old versions can be decompressed.
+Yes, the bitstream version is part of the bitstream header and is used during decompression to ensure that old versions can be decompressed. 
 
-This guarantee only applies to releases. Users can expect incompatibilities or breakage due to bitstream changes in between releases. Therefore, it is recommended to use releases only as a general rule, git snapshots should be restricted to tests.
+This guarantee only applies to releases (and it may exceptionally be broken if necessary to fix a faulty behavior in old releases). Users can expect incompatibilities or breakage due to bitstream changes in between releases. Therefore, it is recommended to use releases only as a general rule, and git snapshots should be restricted to tests.
 
 
 
