@@ -19,13 +19,13 @@ public long compress(byte[] block, int length) throws IOException {
 	OutputStream os = new FileOutputStream("compressed.knz");
 
 	// Create a CompressedOutputStream
-        HashMap<String, Object> ctx = new HashMap<>();
-        ctx.put("transform", "RLT+TEXT");        
-        ctx.put("codec", "HUFFMAN");
-        ctx.put("blockSize", 1024 * 1024);
-        ctx.put("checksum", true);
-        ctx.put("pool", pool); // not necessary if jobs = 1
-        ctx.put("jobs", 4);
+	HashMap<String, Object> ctx = new HashMap<>();
+	ctx.put("transform", "RLT+TEXT");        
+	ctx.put("codec", "HUFFMAN");
+	ctx.put("blockSize", 1024 * 1024);
+	ctx.put("checksum", true);
+	ctx.put("pool", pool); // not necessary if jobs = 1
+	ctx.put("jobs", 4);
 	CompressedOutputStream cos = new CompressedOutputStream(os, ctx);
 
 	// Compress block
@@ -33,7 +33,7 @@ public long compress(byte[] block, int length) throws IOException {
 
 	// Close streams
 	cos.close();
-        os.close();
+	os.close();
 	
 	// Get number of bytes written
 	return cos.getWritten();
@@ -44,9 +44,9 @@ public long decompress(byte[] block, int length) throws IOException {
 	InputStream is = new FileInputStream("compressed.knz");
 
 	// Create a CompressedInputStream
-        HashMap<String, Object> ctx = new HashMap<>();
-        ctx.put("pool", pool); // not necessary if jobs = 1
-        ctx.put("jobs", 4);
+	HashMap<String, Object> ctx = new HashMap<>();
+	ctx.put("pool", pool); // not necessary if jobs = 1
+	ctx.put("jobs", 4);
 	CompressedInputStream cis = new CompressedInputStream(is, ctx);
 
 	// Decompress block
@@ -54,7 +54,7 @@ public long decompress(byte[] block, int length) throws IOException {
 
 	// Close streams
 	cis.close();
-        is.close();
+	is.close();
 
 	// Get number of bytes read
 	return cis.getRead();
