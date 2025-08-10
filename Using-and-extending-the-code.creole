@@ -21,7 +21,7 @@ public long compress(byte[] block, int length) throws IOException {
 	// Create a CompressedOutputStream
 	HashMap<String, Object> ctx = new HashMap<>();
 	ctx.put("transform", "RLT+TEXT");        
-	ctx.put("codec", "HUFFMAN");
+	ctx.put("entropy", "HUFFMAN");
 	ctx.put("blockSize", 1024 * 1024);
 	ctx.put("checksum", 32);
 	ctx.put("pool", pool); // not necessary if jobs = 1
