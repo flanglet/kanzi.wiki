@@ -55,7 +55,6 @@ kanzi
     * util/hash
     * util/sort
                       
-    
 
 Description:
                   
@@ -261,7 +260,9 @@ Several entropy codecs have been implemented (sorted by increasing compression):
 
 * CM: A binary arithmetic codec derived from BCM by Ilya Muravyov. Uses context mixing of counters to generate a prediction. Efficient and decently fast.
 
-* TPAQ: A binary arithmetic codec based initially on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slowest but usually best compression ratio.
+* TPAQ: A binary arithmetic codec based initially on Tangelo 2.4 (itself derived from FPAQ8). Uses context mixing of predictions produced by one layer neural networks. The initial code has been heavily tuned to improve compression ratio and speed. Slow but usually excellent compression ratio.
+
+* TPAQX: Extended TPAQ with more predictions and more memory usage. Slowest but usually best compression ratio.
 
 == Compression levels ==
 
