@@ -1,147 +1,192 @@
-== Introduction ==
 
-A Kanzi bitstream usually starts with a header but can be headless. 
+== Kanzi Bitstream Specification (Version 6) ==
 
-In the latter case, a decompressor must know specific information about the bitstream in order to decompress it: 
-* the bitstream version (less than 16)
-* the block size (between MIN_BITSTREAM_BLOCK_SIZE=1024 and MAX_BITSTREAM_BLOCK_SIZE=1024*0124*1024)
-* the name of the entropy codec
-* the list of names of the transforms (up to 8)
-* the checksum type (0, 32 or 64 as the number of bits).
+This document defines the bitstream format for the Kanzi lossless data compressor.
+A Kanzi bitstream can be either standard (containing a global header) or headless.
 
+=== 1. Introduction ===
+This document specifies the Kanzi bitstream format, which defines how compressed data produced by the Kanzi lossless data compressor is serialized into a binary representation suitable for storage or transmission.
 
-== Bitstream header format ==
+A bitstream is an ordered sequence of bits that is interpreted sequentially from beginning to end. In Kanzi, the bitstream represents a complete compressed data stream and is decoded strictly in forward order.
 
-Except for headless mode, the header is present once at the beginning of the stream. 
+A Kanzi bitstream is composed of the following elements, in order:
 
-The structure of the header for bitstream version 6 is described below.
+* An optional global header, present only in standard mode
 
-| bits        | role                | value         | comment                                                   |  name          |
-| 32          | magic number        | 0x4B414E5A    | 'KANZ'                                                    |                |
-|  4          | bit stream version  | 6             | current version                                          | bsVersion      |
-|  2          | block checksum      | 0 to 2        | 0: no checksum, 1: 32 bit, 2: 64 bits, 3: invalid        | chkSize        |
-|  5          | entropy             | see table     | one among 32                                             | _entropyType   |
-| 48          | transforms          | see table     | up to 8 among 64 (8*6 bits)                              | _transformType |
-| 28          | block size / 16     | 0 to (2^28)-1 | block size in bytes between 1024 and 1024*1024*1024      | _blockSize     |
-|  2          | bits for input size | 0 to 3        | 0: not provided or >= 2^48, 1: <2^16, 2: <2^32, 3: <2^48 | szMask         |
-|  0,16,32,48 | original size(*)    | 0 to (2^48)-1 | if present, checked by the decompressor                  | _outputSize    |
-|  15         | padding             | 0             | reserved for future use                                  |                |
-|  24         | header checksum     | 0 to (2^24)-1 | see formula below, checked by the decompressor           | checksum       |
+* A sequence of one or more compressed blocks
 
-(*) If the input size is not available to the compressor, this field is skipped.
+* A mandatory End of Stream marker
 
-Formula to compute header checksum:
+In standard mode, the global header appears once at the beginning of the bitstream and fully specifies all parameters required to decode the subsequent blocks, including the entropy codec, the list of transforms, the block size, and the checksum type.
+
+In headless mode, the global header is omitted. In this case, the decoder must be configured externally with the same parameters that would otherwise be provided by the header. The structure and interpretation of the compressed blocks are identical in both modes.
+
+Each block is compressed independently and can be decoded without reference to other blocks, except for the shared configuration defined by the global header or the external parameters in headless mode. This block-based design enables streaming operation, parallel decoding, and partial recovery in the presence of data corruption.
+
+Unless explicitly stated otherwise, all multi-byte numeric fields in the bitstream are stored in Big-Endian order, and all numeric values are unsigned.
+
+=== 2. Global Header ===
+
+Except in headless mode, the global header is present once at the beginning of the stream.
+
+All multi-byte values are stored in Big-Endian order.
+
+| Bits | Name | Value | Description |
+| 32 | Magic Number | 0x4B414E5A | 'KANZ' constant |
+| 4 | bsVersion | 6 | Bitstream format version |
+| 2 | chkSize | 0..2 | Block checksum: 0=None, 1=32-bit, 2=64-bit, 3=Reserved |
+| 5 | entropyType | 0..31 | Entropy codec identifier (see Section 5.1) |
+| 48 | transformType | - | Eight 6-bit transform identifiers (see Section 5.2) |
+| 28 | blockSize | - | Block size divided by 16 (1024 to 1GB) |
+| 2 | szMask | 0..3 | Size of the optional output size field |
+| 0,16,32,48 | outputSize | - | Original uncompressed size (present only if szMask != 0) |
+| 15 | Padding | 0 | Reserved for future use (must be 0) |
+| 24 | Checksum | - | Header verification checksum |
+
+==== 2.1 Output Size Encoding ====
+
+The _outputSize field is present only if szMask is non-zero:
+
+szMask = 0: no output size field
+
+szMask = 1: 16-bit output size
+
+szMask = 2: 32-bit output size
+
+szMask = 3: 48-bit output size
+
+The output size represents the total uncompressed size in bytes.
+
+==== 2.2 Header Checksum Calculation ====
+
+The 24-bit header checksum is calculated as follows:
 {{{
-   // bsVersion, _entropyType, _transformType, _outputSize 
-   // and _blockSize are all read from the header (see above)
+      final int crcSize = 24;
+      final int seed = 0x01030507 * bsVersion;
+      final int HASH = 0x1E35A7BD;
+      int cksum = HASH * seed;
+      cksum ^= (HASH * ~chkSize);
+      cksum ^= (HASH * ~this.entropyType);
+      cksum ^= (HASH * (int) (~this.transformType >>> 32));
+      cksum ^= (HASH * (int) ~this.transformType);
+      cksum ^= (HASH * ~this.blockSize);
 
-   uint32 seed = 0x01030507 * uint32(bsVersion);
-   const uint32 HASH = 0x1E35A7BD;
-   uint32 cksum = HASH * seed;
-   cksum ^= (HASH * uint32(~chkSize));
-   cksum ^= (HASH * uint32(~_entropyType));
-   cksum ^= (HASH * uint32((~_transformType) >> 32));
-   cksum ^= (HASH * uint32(~_transformType));
-   cksum ^= (HASH * uint32(~_blockSize));
+      if (szMask > 0) {
+        cksum ^= (HASH * (int) (~this.outputSize >>> 32));
+        cksum ^= (HASH * (int) ~this.outputSize);
+      }
 
-   if (szMask != 0) {
-       cksum ^= (HASH * uint32((~_outputSize) >> 32));
-       cksum ^= (HASH * uint32(~_outputSize));
-   }
-
-   cksum = (cksum >> 23) ^ (cksum >> 3);
-   cksum &= ((1 << 24) - 1);
+      cksum = (cksum >>> 23) ^ (cksum >>> 3);
+      cksum &= ((1 << crcSize) - 1);
 }}}
 
-This checksum must be identical to the 24 bit checksum value at the end of the bitstream header, otherwise the header is corrupted.
+=== 3. Block Format ===
 
+After the global header, one or more blocks follow.
 
+Each block is independently encoded and decoded.
 
-entropy types:
+==== 3.1 Block Header ====
 
-* NONE_TYPE    = 0; // No compression
-* HUFFMAN_TYPE = 1; // Huffman
-* FPAQ_TYPE    = 2; // Fast PAQ (order 0)
-* PAQ_TYPE     = 3; // PAQ (Obsolete, not supported)
-* RANGE_TYPE   = 4; // Range
-* ANS0_TYPE    = 5; // Asymmetric Numerical System order 0
-* CM_TYPE      = 6; // Context Model
-* TPAQ_TYPE    = 7; // Tangelo PAQ
-* ANS1_TYPE    = 8; // Asymmetric Numerical System order 1
-* TPAQX_TYPE   = 9; // Tangelo PAQ Extra
+| Bits | Name | Description |
+| 5 | logSize | Value //L// = log2(compressed_block_size) - 3 |
+| L + 3 | cbs | Compressed block size in bits. If 0, this signals End of Stream |
 
-transform types:
+==== 3.2 Block Data ====
 
-* NONE_TYPE    = 0;  // Copy
-* BWT_TYPE     = 1;  // Burrows Wheeler
-* BWTS_TYPE    = 2;  // Burrows Wheeler Scott
-* LZ_TYPE      = 3;  // Lempel Ziv
-* SNAPPY_TYPE  = 4;  // Snappy (obsolete, not supported)
-* RLT_TYPE     = 5;  // Run Length
-* ZRLT_TYPE    = 6;  // Zero Run Length
-* MTFT_TYPE    = 7;  // Move To Front
-* RANK_TYPE    = 8;  // Rank
-* EXE_TYPE     = 9;  // Codec for executables
-* DICT_TYPE    = 10; // Text codec
-* ROLZ_TYPE    = 11; // ROLZ codec
-* ROLZX_TYPE   = 12; // ROLZ Extra codec
-* SRT_TYPE     = 13; // Sorted Rank
-* LZP_TYPE     = 14; // Lempel Ziv Predict
-* MM_TYPE      = 15; // Multimedia (FSD) codec
-* LZX_TYPE     = 16; // Lempel Ziv Extra
-* UTF_TYPE     = 17; // UTF codec
-* PACK_TYPE    = 18; // Pack codec
-* DNA_TYPE     = 19; // DNA codec
+| Bits | Name | Description |
+| 8 | Mode | Block flags and pre-transform size descriptor (see 3.3) |
+| 0 or 8 | SkipFlags | Present only if bit 4 of Mode is 1 |
+| 8 * ps | DataSize | Encoded size of data before transforms. ps = 1 + ((Mode >> 5) & 0x03) bytes |
+| 0,32,64 | BlockChecksum | XXHash32 or XXHash64 of decompressed data (seed = 0x4B414E5A) |
 
+==== 3.3 Mode Byte and Skip Flags ====
 
-== Block format ==
+The Mode byte is bit-packed as follows:
 
-After the header, one or many blocks must be present.
+Bit 7: Copy block flag
+If set, the block data is stored verbatim (no entropy coding or transforms).
 
-The bitstream must end with an empty block (which signals a valid end of stream).
+Bits 6-5: Pre-transform size field length minus 1 (values 0 to 3)
 
-Each block starts with a header with the following format:
+Bit 4: Skip flags location
 
-| bits    | optional? | role           | comment                                      |
-|  5      | no        | log(cbs) - 3   | block size <= 1GB                            |
-|log(cbs) | no        | cbs            | compressed block size (cbs), if 0 last block |
+** 1: Skip flags are read as the next 8 bits in the bitstream
 
-The compressed block size is 1 << log(cbs) bits.
+** 0: Skip flags are derived from the lower nibble of the Mode byte
 
-The last (empty) block is just one byte: five 0 bits for log(code block size)-3 and three 0 bits for the block size.
+Bits 3-0: Inline skip flags for the first four transforms
 
-Each block header (except for the last empty block) is followed by block data.
+A bit set to 1 indicates that the corresponding transform is skipped.
 
-| bits     | optional? | role                       | comment                                          |
-|  8       | no        | block mode                 | see format below                                 |
-|  8       | yes       | block transform skip flags | only present if more than 4 transforms           |
-|  8*ps    | no        | data                       | pre-transform size ps = 1+((mode>>5)&0x03) bytes | 
-|  0,32,64 | yes       | block checksum             | XXHash32 or XXHash64 block checksum              |
+Skip Flags Resolution: 
 
-The pre-transform size is the size of the data after entropy decoding and before applying inverse transforms.
+If Bit 4 is 0: FinalSkipFlags = (Mode << 4) | 0x0F (Transforms 5 to 8 are implicitly skipped)
 
-{{{
-// mode | 0b1yy0xxxx => copy block
-//      | 0b0yy00000 => size(size(block))-1
-//  case 4 transforms or less
-//      | 0b0001xxxx => transform sequence skip flags (1 means skip)
-//  case more than 4 transforms
-//      | 0b0yy00000 0bxxxxxxxx => transform sequence skip flags in next byte (1 means skip)
-}}}
+If Bit 4 is 1: FinalSkipFlags is the explicitly read 8-bit SkipFlags value
 
-The skipFlag byte contains information about which transforms to apply (starting from the MSB).
+=== 4. Decompression Process ===
 
-Example: 
+For each block:
 
-TEXT+UTF+BWT+RANK+ZRLT 
+Read the block header and extract the compressed block size.
 
-skipFlag = 0b01000111 => process Text (0), skip UTF (1), process BWT, RANK and ZRLT (0).
+If cbs == 0, stop decoding (End of Stream).
 
+Read the Mode byte and determine the FinalSkipFlags.
 
-How to decompress a block:
+If Bit 7 of Mode is set (Copy Block):
 
-* Extract the compressed data size from the block header
-* Read the mode and the block data
-* If the block is a "copy block", just copy the data to the output
-* Else, entropy decode the data, then run sequentially every inverse transform on the decoded data (except those with a skip flag set to 1)
-* If a checksum was present, compute checksum of the decompressed data and compare with the checksum provided in the bitstream 
+** Copy the block payload directly to the output.
+
+Otherwise (Compressed Block):
+
+** Entropy-decode the data using the codec specified in the header.
+
+** Apply inverse transforms sequentially from last to first, skipping transforms whose corresponding bit in FinalSkipFlags is set.
+
+If chkSize > 0 (a block checksum is available), compute the XXHash checksum of the decompressed block and compare it with the BlockChecksum stored in the bitstream.
+
+=== 5. Constants ===
+
+==== 5.1 Entropy Types ====
+| ID | Name |
+| 0 | NONE |
+| 1 | HUFFMAN |
+| 2 | FPAQ |
+| 3 | PAQ (obsolete) |
+| 4 | RANGE |
+| 5 | ANS0 |
+| 6 | CM |
+| 7 | TPAQ |
+| 8 | ANS1 |
+| 9 | TPAQX |
+
+==== 5.2 Transform Types ====
+| ID | Name |
+| 0 | NONE |
+| 1 | BWT |
+| 2 | BWTS |
+| 3 | LZ |
+| 4 | Snappy (obsolete) |
+| 5 | RLT |
+| 6 | ZRLT |
+| 7 | MTFT |
+| 8 | RANK |
+| 9 | EXE |
+| 10 | DICT |
+| 11 | ROLZ |
+| 12 | ROLZX |
+| 13 | SRT |
+| 14 | LZP |
+| 15 | MM |
+| 16 | LZX |
+| 17 | UTF |
+| 18 | PACK |
+| 19 | DNA |
+
+=== 6. End of Stream ===
+
+The bitstream must terminate with an empty block.
+
+This is encoded as a single null byte (0x00), representing 5 zero bits for logSize and 3 zero bits for cbs.
