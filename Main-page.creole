@@ -126,17 +126,16 @@ Java 7 or higher is required.
 
 Usage:
 {{{
-java -jar kanzi.jar --help
+Kanzi 2.5.0 (c) Frederic Langlet
 
-Kanzi 2.4.0 (c) Frederic Langlet
+Usage: java -jar kanzi.jar [-c|-d|-y] [flags and files in any order]
 
-Usage: kanzi [-c|-d] [flags and files in any order]
-
-Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
-         Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
+Options
 
    -h, --help
-        Display this message
+        Display this message.
+        Use in conjunction with -c to print information for compression,
+        or -d to print information for decompression.
 
    -c, --compress
         Compress mode
@@ -144,11 +143,15 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -d, --decompress
         Decompress mode
 
+   -y, --info
+        Print information about the input file or directory.
+
    -i, --input=<inputName>
-        Mandatory name of the input file or directory or 'stdin'
+        Name of the input file or directory or 'stdin'.
         When the source is a directory, all files in it will be processed.
         Provide /. at the end of the directory name to avoid recursion
         (EG: myDir/. => no recursion)
+        If this option is not provided, kanzi reads data from stdin.
 
    -o, --output=<outputName>
         Optional name of the output file or 'none' or 'stdout'.
@@ -156,7 +159,7 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
    -j, --jobs=<jobs>
         Maximum number of jobs the program may start concurrently
         If 0 is provided, use all available cores (maximum is 64).
-        (default is half of available cores).
+        Default is half of available cores (16 on this machine).
 
    -v, --verbose=<level>
         0=silent, 1=default, 2=display details, 3=display configuration,
@@ -169,13 +172,20 @@ Credits: Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
 
    --rm
         Remove the input file after successful (de)compression.
+        Remove the input file after successful decompression.
         If the input is a folder, all processed files under the folder are removed.
 
-   --no-link
-        Skip links
+   --skip-links
+        Do not follow links
 
-   --no-dot-file
+   --skip-dot-files
         Skip dot files
+
+
+Credits
+
+ Matt Mahoney, Yann Collet, Jan Ondrus, Yuta Mori, Ilya Muravyov,
+ Neal Burns, Fabian Giesen, Jarek Duda, Ilya Grebnov
 }}}
 
 Type {{{java -jar kanzi.jar -c -h}}} or {{{java -jar kanzi.jar kanzi -d -h}}} to get help specific to compression or decompression.
