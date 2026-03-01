@@ -32,9 +32,9 @@ EG. -i c:\users\programs\. on Windows
 
 == When processing a folder, can kanzi avoid processing link files or dot files ? ==
 
-Yes, to avoid processing link files, add this option to the command line --no-link
+Yes, to avoid processing link files, add this option to the command line --skip-links
 
-To avoid processing dot files, add this option to the command line --no-dot-file
+To avoid processing dot files, add this option to the command line --skip-dot-files
 
 
 == Does kanzi support pipes and input/output redirection ? ==
@@ -103,7 +103,8 @@ Throughput (KB/s): 384000
 ```
 
 == Can I find information about a compressed file without decompressing? ==
-Yes, just use a combination of options (verbosity, from and to):
+
+Yes. Prior to release 2.5.0, just use a combination of options (verbosity, from and to):
 ```
 java -jar kanzi.jar -d -i /tmp/silesia.tar.knz -f -v 3 --from=1 --to=1
 
@@ -130,11 +131,39 @@ Output size:       0
 Throughput (KB/s): 0
 ```
 
+Since release 2.5.0, there is a dedicated command line option:
+
+```
+java -jar kanzi.jar -y ./folder
+
+|     File Name      |Ver|Check|Block Size|  File Size | Orig. Size | Ratio |
+|mozilla.knz         |  6|   32|   1048576|   18.11 MiB|   48.85 MiB|  0.371|
+|nci.knz             |  6| NONE|   4194304|    7.81 MiB|   32.00 MiB|  0.244|
+|webster.knz         |  6|   32|  16777216|    6.55 MiB|   39.54 MiB|  0.166|
+|sao.knz             |  6| NONE|   4194304|    4.79 MiB|    6.92 MiB|  0.693|
+|samba.knz           |  6| NONE|   4194304|    4.48 MiB|   20.61 MiB|  0.217|
+|x-ray.knz           |  6| NONE|   4194304|    3.80 MiB|    8.08 MiB|  0.470|
+|dickens.knz         |  6|   64|   2097152|    2.79 MiB|    9.72 MiB|  0.287|
+|ooffice.knz         |  6| NONE|   4194304|    2.71 MiB|    5.87 MiB|  0.462|
+|osdb.knz            |  6| NONE|   4194304|    2.53 MiB|    9.62 MiB|  0.263|
+|mr.knz              |  6| NONE|   4194304|    2.27 MiB|    9.51 MiB|  0.238|
+|reymont.knz         |  6| NONE|   4194304|    1.10 MiB|    6.32 MiB|  0.174|
+|xml.knz             |  6| NONE|   4194304|  434.76 KiB|    5.10 MiB|  0.083|
+|book1.knz           |  6| NONE|   4194304|  275.49 KiB|     N/A    |  N/A  |
+
+java -jar kanzi.jar-y mozilla.knz -v 5
+
+|     File Name      |Ver|Check|Block Size|  File Size | Orig. Size | Ratio | Entropy|        Transforms        |
+|mozilla.knz         |  6|   32|   1048576|   18.11 MiB|   48.85 MiB|  0.371| HUFFMAN|      TEXT+UTF+PACK+MM+LZX|
+```
+
 == How does kanzi ensure data integrity ? ==
+
 * The bitstream header contains a checksum that is verified during decompression.
 * All transforms sanitize parameters coming from the bitstream during decompression.
 * The decompressor checks the size of the output file against the original size stored in the bitstream (when available).
 * A 32 bit or a 64 bit checksum is stored for each block when the -x/-x32/-x64 command line option is provided.
+* A valid bitstream always ends with a 0 size block.
 
 There is no hash for the whole original file in the bitstream. However, adding a hash is possible with the following trick:
 ```
@@ -159,6 +188,10 @@ Yes, the bitstream version is part of the bitstream header and is used during de
 
 This guarantee only applies to releases (and it may exceptionally be broken if necessary to fix a faulty behavior in old releases). Users can expect incompatibilities or breakage due to bitstream changes in between releases. Therefore, it is recommended to use releases only as a general rule, and git snapshots should be restricted to tests.
 
+
+== Does kanzi keep file metadata (permissions, dates) ==
+
+No, kanzi is a lossless data compressor, not an archiver.
 
 
 
